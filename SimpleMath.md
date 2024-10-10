@@ -179,8 +179,6 @@ Matrix mView = XMMatrixLookAtLH( eye, target, up );
 
 With the methods ``Matrix::CreateBillboard`` and ``Matrix::CreateConstrainedBillboard`` the handedness is inherent in the default vectors for _cameraForward_, and _objectForward_ which are _right-handed_. You can make them behave _left-handed_ by providing appropriate vectors.
 
-> Both DirectXMath and SimpleMath use row-major matrices, row vectors, and pre-multiplication.
-
 ```cpp
 Vector3 objectPosition, cameraPosition, rotateAxis;
 
@@ -190,6 +188,8 @@ Matrix mView = Matrix::CreateBillboard( objectPosition,
 Matrix mView = Matrix::CreateConstrainedBillboard( objectPosition,
     cameraPosition, rotateAxis, Vector3::Backward, Vector3::Backward );
 ```
+
+> Both DirectXMath and SimpleMath use row-major matrices, row vectors, and pre-multiplication.
 
 # Using with HLSL
 SimpleMath as with DirectXMath uses [row-major ordering](https://wikipedia.org/wiki/Row-major_order) for matrices. This means that elements are stored in memory in the following order:``_11``, ``_12``, ``_13``, ``_14``, ``_21``, ``_22``, etc.
