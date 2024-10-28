@@ -45,6 +45,9 @@ texconv -ft PNG originalSpriteFont.tga
 
 # Commandline options
 
+
+> The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options.
+
 **/CharacterRegion:_region_**
 * Specifies which Unicode (UTF-16) codepoints to include in the font. Can be repeated to include more than one region. If not specified, the default ASCII range 32 (``<space>``) - 126 (``~``) is used.
 
