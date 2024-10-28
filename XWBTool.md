@@ -15,11 +15,11 @@ See [[Audio]], [[WaveBank]]
 
 ``xwbtool.exe`` uses the following command syntax:
 
-    xwbtool [options] [-flist <filename>] <file-name(s)>
+    xwbtool [options] [--file-list <filename>] <file-name(s)>
 
 The file-name parameter indicates the ``.wav`` file(s) to add to the wave bank.
 
-> The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters.
+> The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters. There are 'GNU long options' style command-line parameters that use ``--`` as well.
 
 # Optional Switches Description
 
@@ -27,26 +27,26 @@ The file-name parameter indicates the ``.wav`` file(s) to add to the wave bank.
 
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
 
-**-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
+**-flist _filename_**, **--file-list _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
 **-o _filename_**: Sets output filename for ``.xwb`` file. Otherwise, it defaults to the same base name as the first input ``.wav`` file
 
-**-l**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
+**-l**, **--to-lowercase**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
 
-**-y**: overwrite existing output file if any. By default, the tool will not overwrite a file if it exists.
+**-y**, **--overwrite**: overwrite existing output file if any. By default, the tool will not overwrite a file if it exists.
 
 
 ## Wavebank options
 
-**-s**: Creates as streaming wave bank, otherwise defaults to in-memory wave bank
+**-s**, **--streaming**: Creates as streaming wave bank, otherwise defaults to in-memory wave bank
 
 **-h _filename_**: Generates a C/C++ header file with ``#define`` symbols for each of the sounds in the bank matched to their index
 
-**-c / -nc**: Forces creation or prevents use of compact wave banks. By default, it will try to use a compact wave bank if possible.
+**-c** / **--compact**, **-nc** / **--no-compact**: Forces creation or prevents use of compact wave banks. By default, it will try to use a compact wave bank if possible. If forcing compact and the data is too large, the operation will fail.
 
-**-f**: Includes entry friendly name strings in the wave bank for use with 'string' based versions of WaveBank::Play() and WaveBank::CreateInstance() rather than index-based versions. The 'friendly name' itself is just the 'stem' of the input `.wav` filename.
+**-f**, **--friendly-names**: Includes entry friendly name strings in the wave bank for use with 'string' based versions of WaveBank::Play() and WaveBank::CreateInstance() rather than index-based versions. The 'friendly name' itself is just the 'stem' of the input `.wav` filename.
 
-**-af**: Indicates that streaming wave banks should use 4K alignment rather than DVD (2K) alignment. This is needed to support Advanced Format (4K native) disks with non-buffered I/O reads if there is no support for "512e". See below for more information.
+**-af**, **--advanced-format**: Indicates that streaming wave banks should use 4K alignment rather than DVD (2K) alignment. This is needed to support Advanced Format (4K native) disks with non-buffered I/O reads if there is no support for "512e". See below for more information.
 
 
 # Example usage
