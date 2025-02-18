@@ -186,6 +186,15 @@ Rectangle& operator= (Rectangle&&) = default;
 # DirectXMath Parameter Conventions
 The library uses the [DirectXMath](https://docs.microsoft.com/windows/win32/dxmath/pg-xnamath-internals#Call_Conventions) calling convention types to improve parameter passing of ``XMVECTOR`` and ``XMMATRIX`` types.
 
+# DLL vs. static library
+The generally recommended usage of the *DirectX Tool Kit* is as a static C++ library. For some scenarios, however, DLL usage can be helpful and this is supported through the CMake project via `BUILD_SHARED_LIBS=ON`. The define `DIRECTX_TOOLKIT_API` is used to export/import specific classes & methods.
+
+For classes, the primary method is to export the whole class via `class DIRECTX_TOOLKIT_API X`. For classes using the pImpl idiom, however, we do not want to export the `Impl` class. Therefore, you have to annotate each method with `DIRECTX_TOOLKIT_API` instead of the whole class.
+
+> MinGW has some quirks with `dllimport`, specifically if you use `DIRECTX_TOOLKIT_API` on a method declared inline within the class body, you must add a redundant `inline` keyword (i.e. `DIRECTX_TOOLKIT_API inline`) to the method which is normally not required.
+
+Note you do not dllexport `=default` or `=delete` methods.
+
 # Further Reading
 [Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)  
 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
