@@ -40,14 +40,18 @@ For a classic Windows desktop application you have to do this explicitly:
 # Functions
 
 ## CreateWICTextureFromMemory
-Loads a WIC-supported bitmap file from a memory buffer. It creates a Direct3D 11 resource from it, and optionally a Direct3D 11 shader resource view. Providing the ``ID311DeviceContext`` supports auto-generation of mipmaps.
+Loads a WIC-supported bitmap file from a memory buffer. It creates a Direct3D 11 resource from it, and optionally a Direct3D 11 shader resource view.
 
 ```cpp
 HRESULT CreateWICTextureFromMemory( ID3D11Device* d3dDevice,
    const uint8_t* wicData, size_t wicDataSize,
    ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
    size_t maxsize = 0 );
+```
 
+Providing the ``ID311DeviceContext`` supports auto-generation of mipmaps.
+
+```cpp
 HRESULT CreateWICTextureFromMemory( ID3D11Device* d3dDevice,
    ID3D11DeviceContext* d3dContext,
    const uint8_t* wicData, size_t wicDataSize,
@@ -55,15 +59,34 @@ HRESULT CreateWICTextureFromMemory( ID3D11Device* d3dDevice,
    size_t maxsize = 0 );
 ```
 
+For C++17 or later:
+
+```cpp
+HRESULT CreateWICTextureFromMemory(ID3D11Device* d3dDevice,
+    const std::byte* wicData, size_t wicDataSize,
+    ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
+    size_t maxsize = 0);
+
+HRESULT CreateWICTextureFromMemory(ID3D11Device* d3dDevice,
+   ID3D11DeviceContext* d3dContext,
+    const std::byte* wicData, size_t wicDataSize,
+    ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
+    size_t maxsize = 0);
+```
+
 ## CreateWICTextureFromFile
-Loads a WIC-supported bitmap file from disk, creates a Direct3D 11 resource from it, and optionally a Direct3D 11 shader resource view. Providing the ``ID311DeviceContext`` supports auto-generation of mipmaps.
+Loads a WIC-supported bitmap file from disk, creates a Direct3D 11 resource from it, and optionally a Direct3D 11 shader resource view.
 
 ```cpp
 HRESULT CreateWICTextureFromFile( ID3D11Device* d3dDevice,
    const wchar_t* szFileName,
    ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
    size_t maxsize = 0 );
+```
 
+Providing the ``ID311DeviceContext`` supports auto-generation of mipmaps.
+
+```cpp
 HRESULT CreateWICTextureFromFile( ID3D11Device* d3dDevice,
    ID3D11DeviceContext* d3dContext,
    const wchar_t* szFileName,
@@ -119,6 +142,25 @@ The ``WIC_LOADER_FIT_POW2`` and/or ``WIC_LOADER_MAKE_SQUARE`` flags can be used 
 The ``WIC_LOADER_FORCE_RGBA32`` flag is explained under *Pixel format conversions*.
 
 > The ``loadFlags`` was previously a ``bool forceSRGB``.
+
+For C++17 or later:
+
+```cpp
+HRESULT CreateWICTextureFromMemoryEx(ID3D11Device* d3dDevice,
+   const std::byte* wicData, size_t wicDataSize,
+   size_t maxsize, D3D11_USAGE usage, unsigned int bindFlags,
+   unsigned int cpuAccessFlags, unsigned int miscFlags,
+   WIC_LOADER_FLAGS loadFlags,
+   ID3D11Resource** texture, ID3D11ShaderResourceView** textureView);
+
+HRESULT CreateWICTextureFromMemoryEx(ID3D11Device* d3dDevice,
+   ID3D11DeviceContext* d3dContext,
+   const std::byte* wicData, size_t wicDataSize,
+   size_t maxsize, D3D11_USAGE usage, unsigned int bindFlags,
+   unsigned int cpuAccessFlags, unsigned int miscFlags,
+   WIC_LOADER_FLAGS loadFlags,
+   ID3D11Resource** texture, ID3D11ShaderResourceView** textureView);
+```
 
 # Parameters
 Either _texture_ or _textureView_ can be nullptr, but not both. In most use cases for rendering, you only need the shader resource view (SRV) _textureView_ interface.
@@ -279,11 +321,11 @@ D3D11_TEXTURE2D_DESC desc;
 tex->GetDesc(&desc);
 ```
 
-``desc.Width`` is the texture width in pixels (of the top most mip level)  
-``desc.Height`` is the texture height in pixels (of the top most mip level)  
-``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)  
-``desc.ArraySize`` is the number of textures in the array (or 1 if this not an array)  
-``desc.Format`` is the DXGI format of the texture resource
+* ``desc.Width`` is the texture width in pixels (of the top most mip level)
+* ``desc.Height`` is the texture height in pixels (of the top most mip level)
+* ``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)
+* ``desc.ArraySize`` is the number of textures in the array (or 1 if this not an array)
+* ``desc.Format`` is the DXGI format of the texture resource
 
 # Further reading
 
@@ -291,4 +333,4 @@ tex->GetDesc(&desc);
 
 [Chapter 24. The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear), GPU Gems 3
 
-[Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)   
+[Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)

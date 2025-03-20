@@ -18,14 +18,18 @@ This is a simple light-weight DirectDraw Surface (``.dds``) file loader. This is
 
 # Functions
 ## CreateDDSTextureFromMemory
-Loads a ``.DDS`` file assuming the image of the file is located in a memory buffer. Creates a Direct3D 11 resource and optionally a Direct3D 11 shader resource view. Providing the ``ID311DeviceContext`` supports auto-generation of mipmaps.
+Loads a ``.DDS`` file assuming the image of the file is located in a memory buffer. Creates a Direct3D 11 resource and optionally a Direct3D 11 shader resource view.
 
 ```cpp
 HRESULT CreateDDSTextureFromMemory(ID3D11Device* d3dDevice,
     const uint8_t* ddsData, size_t ddsDataSize,
     ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
     size_t maxsize = 0, DDS_ALPHA_MODE* alphaMode = nullptr);
+```
 
+Providing the ``ID311DeviceContext`` supports auto-generation of mipmaps.
+
+```cpp
 HRESULT CreateDDSTextureFromMemory(ID3D11Device* d3dDevice,
     ID3D11DeviceContext* d3dContext,
     const uint8_t* ddsData, size_t ddsDataSize,
@@ -33,15 +37,34 @@ HRESULT CreateDDSTextureFromMemory(ID3D11Device* d3dDevice,
     size_t maxsize = 0, DDS_ALPHA_MODE* alphaMode = nullptr);
 ```
 
+For C++17 or later:
+
+```cpp
+HRESULT CreateDDSTextureFromMemory(ID3D11Device* d3dDevice,
+    const std::byte* ddsData, size_t ddsDataSize,
+    ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
+    size_t maxsize = 0, DDS_ALPHA_MODE* alphaMode = nullptr) noexcept
+
+HRESULT CreateDDSTextureFromMemory(ID3D11Device* d3dDevice,
+    ID3D11DeviceContext* d3dContext,
+    const std::byte* ddsData, size_t ddsDataSize,
+    ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
+    size_t maxsize = 0, DDS_ALPHA_MODE* alphaMode = nullptr) noexcept
+```
+
 ## CreateDDSTextureFromFile
-Loads a ``.DDS`` file from disk and creates a Direct3D 11 resource and optionally a Direct3D 11 shader resource view. Providing the ``ID311DeviceContext`` supports auto-generation of mipmaps.
+Loads a ``.DDS`` file from disk and creates a Direct3D 11 resource and optionally a Direct3D 11 shader resource view.
 
 ```cpp
 HRESULT CreateDDSTextureFromFile(ID3D11Device* d3dDevice,
     const wchar_t* szFileName,
     ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
     size_t maxsize = 0, DDS_ALPHA_MODE* alphaMode = nullptr);
+```
 
+Providing the ``ID311DeviceContext`` supports auto-generation of mipmaps.
+
+```cpp
 HRESULT CreateDDSTextureFromFile(ID3D11Device* d3dDevice,
     ID3D11DeviceContext* d3dContext,
     const wchar_t* szFileName,
@@ -99,6 +122,27 @@ HRESULT CreateDDSTextureFromFileEx(ID3D11Device* d3dDevice,
 ```
 
 > The ``loadFlags`` parameter was previously ``bool forceSRGB``.
+
+For C++17 or later:
+
+```cpp
+HRESULT CreateDDSTextureFromMemoryEx(ID3D11Device* d3dDevice,
+    const std::byte* ddsData, size_t ddsDataSize,
+    const std::byte* ddsData, size_t ddsDataSize,
+    size_t maxsize, D3D11_USAGE usage, unsigned int bindFlags,
+    unsigned int cpuAccessFlags, unsigned int miscFlags,
+    DDS_LOADER_FLAGS loadFlags,
+    ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
+    DDS_ALPHA_MODE* alphaMode = nullptr);
+
+HRESULT CreateDDSTextureFromMemoryEx(ID3D11Device* d3dDevice,
+    const std::byte* ddsData, size_t ddsDataSize,
+    size_t maxsize, D3D11_USAGE usage, unsigned int bindFlags,
+    unsigned int cpuAccessFlags, unsigned int miscFlags,
+    DDS_LOADER_FLAGS loadFlags,
+    ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
+    DDS_ALPHA_MODE* alphaMode = nullptr);
+```
 
 # Parameters
 Either _texture_ or _textureView_ can be nullptr, but not both.
@@ -351,12 +395,12 @@ default:
 }
 ```
 
-``desc.Width`` is the texture width in pixels (of the top most mip level)  
-``desc.Height`` is the texture height in pixels (of the top most mip level) for 2D and 3D textures  
-``desc.Depth`` is the texture depth (of the top most level) for 3D textures  
-``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)  
-``desc.ArraySize`` is the number of textures in the array (or 1 if this not an array)  
-``desc.Format`` is the DXGI format of the texture resource
+* ``desc.Width`` is the texture width in pixels (of the top most mip level)
+* ``desc.Height`` is the texture height in pixels (of the top most mip level) for 2D and 3D textures
+* ``desc.Depth`` is the texture depth (of the top most level) for 3D textures
+* ``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)
+* ``desc.ArraySize`` is the number of textures in the array (or 1 if this not an array)
+* ``desc.Format`` is the DXGI format of the texture resource
 
 # DDS Files
 This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
@@ -372,4 +416,4 @@ This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
 
 [Chapter 24. The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear), GPU Gems 3
 
-[Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)   
+[Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)

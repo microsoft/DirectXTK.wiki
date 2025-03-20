@@ -21,18 +21,29 @@ These are in the **Xbox** namespace rather than **DirectX**
 These are equivalent to the same functions in _DDSTextureLoader_.
 
 ```cpp
-HRESULT CreateDDSTextureFromMemory( ID3D11DeviceX* d3dDevice,
+HRESULT CreateDDSTextureFromMemory(ID3D11DeviceX* d3dDevice,
     const uint8_t* ddsData, size_t ddsDataSize,
     ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
     void** grfxMemory, DDS_ALPHA_MODE* alphaMode = nullptr,
-    bool forceSRGB = false );
+    bool forceSRGB = false);
 
-HRESULT CreateDDSTextureFromFile( ID3D11DeviceX* d3dDevice,
+HRESULT CreateDDSTextureFromFile(ID3D11DeviceX* d3dDevice,
     const wchar_t* szFileName,
     ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
     void** grfxMemory,
     DDS_ALPHA_MODE* alphaMode = nullptr,
-    bool forceSRGB = false );
+    bool forceSRGB = false);
+```
+
+For C++17 or later:
+
+```cpp
+HRESULT CreateDDSTextureFromMemory(ID3D11DeviceX* d3dDevice,
+    const std::byte* ddsData, size_t ddsDataSize,
+    ID3D11Resource** texture, ID3D11ShaderResourceView** textureView,
+    void** grfxMemory,
+    DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool forceSRGB = false);
 ```
 
 # Parameters
