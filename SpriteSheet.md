@@ -312,7 +312,7 @@ The default _Max size_ of 2048 x 2048 under _Layout_ is suitable for all feature
 
 You can optionally convert the ``PNG`` to a ``DDS`` using DirectXTex's [texconv](https://github.com/Microsoft/DirectXTex/wiki/Texconv) tool or the Visual Studio texture content processor, ideally using BC2 or BC3 for runtime compression. This will result in a larger ``DDS`` file on disk than a ``PNG``, but will use less video memory when loaded. You would use [[DDSTextureLoader]] instead of [[WICTextureLoader]] in this case.
 
-If using ``DDS`` rather than ``PNG`` and premultiplied alpha for your blending, you should leave the **TexturePacker** _Premultiply alpha_ option unchecked and add the *-pmalpha* option to DirectXTex's **texconv** to get the premultipled alpha conversion as part of creating the ``DDS``.
+If using ``DDS`` rather than ``PNG`` and premultiplied alpha for your blending, you should leave the **TexturePacker** _Premultiply alpha_ option unchecked and add the `--premultiplied-alpha` option to DirectXTex's **texconv** to get the premultipled alpha conversion as part of creating the ``DDS``.
 
 In most cases you won't need mipmap levels generated so specify *-m 1* when converting the ``DDS``. If you do want mipmaps levels and want to support all feature levels (i.e. Feature Levesl 9.x), then in your **TexturePacker** project under _Layout / Size constraints_ set it to "POW (Power of 2)" and do not use *-m 1*.
 
@@ -321,7 +321,7 @@ Open a Command Prompt, and change to the directory containing [Texconv.exe](http
 Enter the following command-line after changing to the appropriate directory:
 
 ```
-texconv.exe SpriteSheetSample.png -f BC3_UNORM -m 1 -pmalpha
+texconv.exe SpriteSheetSample.png -f BC3_UNORM -m 1 --premultiplied-alpha
 ```
 
 # Further Development

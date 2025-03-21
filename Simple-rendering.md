@@ -376,10 +376,10 @@ Build and run, and you'll see the 2D triangle drawn with dynamic lighting effect
 ![Screenshot of lit triangle](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTriangleLit.PNG)
 
 ## Technical notes
-* The tangent-space normal map used here was generated from a [height map](https://github.com/Microsoft/DirectXTK/wiki/media/rocks_NM_height.dds) using [texconv](https://github.com/microsoft/DirectXTex/wiki/Texconv)'s ``-nmap`` feature.
+* The tangent-space normal map used here was generated from a [height map](https://github.com/Microsoft/DirectXTK/wiki/media/rocks_NM_height.dds) using [texconv](https://github.com/microsoft/DirectXTex/wiki/Texconv)'s ``--normal-map`` feature.
 
 ```
-texconv rocks_NM_height.dds -nmap l -nmapamp 4
+texconv rocks_NM_height.dds --normal-map l --normal-map-amplitude 4
 ```
 
 * Note this last part of the lesson requires Direct3D [hardware feature level](https://walbourn.github.io/direct3d-feature-levels/) 10.0 or better hardware. This is because [[NormalMapEffect]] along with [[DebugEffect]], [[PBREffect]], and [[PostProcess]] all make use of Shader Model 4.0.
