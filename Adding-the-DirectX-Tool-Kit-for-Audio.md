@@ -18,7 +18,7 @@ If you used [NuGet](https://docs.microsoft.com/nuget/what-is-nuget) when [[Addin
   <td>This package is configured for Windows 8.1, and makes use of XAudio 2.8 for <I>DirectX Tool Kit for Audio</I>.</td>
  </tr>
  <tr>
-  <td>directxtk_desktop_win10<br />directxtk_uwp<br />directxtk12_uwp<br />directxtk12_desktop_2019</td>
+  <td>directxtk_desktop_win10<br />directxtk_uwp<br />directxtk12_uwp<br />directxtk12_desktop_2019<br />directxtk12_desktop_win10</td>
   <td>These packages are configured for Windows 10 and Windows 11, and makes use of <b>XAudio 2.9</b> for <I>DirectX Tool Kit for Audio</I>.</td>
  </tr>
 </table>
@@ -65,11 +65,11 @@ For a desktop application that requires Windows 10 or Windows 11, in your *pch.h
 > For Windows 10 / Windows 11 platforms other than Windows desktop, you do not need to explicitly set ``_WIN32_WINNT`` as it's already set appropriately.
 
 ## XAudio 2.8
-If you are using XAudio 2.8, then your application should be built to require Windows 8.0 or later. In *pch.h* modify the following section:
+If you are using XAudio 2.8, then your application should be built to require Windows 8.1 or later. In *pch.h* modify the following section:
 
 ```cpp
 #include <winsdkver.h>
-#define _WIN32_WINNT 0x0602
+#define _WIN32_WINNT 0x0603
 #include <sdkddkver.h>
 ```
 
