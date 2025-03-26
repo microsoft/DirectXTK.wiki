@@ -227,7 +227,7 @@ The conversion tables are designed so that they prefer to convert to RGB if a co
 WICTextureLoader cannot load ``.TGA``/``.HDR`` files unless the system has a 3rd party WIC codec installed. You must use the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) for ``TGA``/``HDR`` file format support without relying on an add-on WIC codec.
 
 # WIC2
-WIC2 is available on Windows 10, Windows 8.x, and on Windows 7 Service Pack 1 with [KB 2670838](http://support.microsoft.com/kb/2670838) installed.
+WIC2 is available on Windows 11, Windows 10, Windows 8.x, and on Windows 7 Service Pack 1 with [KB 2670838](http://support.microsoft.com/kb/2670838) installed.
 
 * If WIC2 is supported, then it will load the new WIC pixel format ``GUID_WICPixelFormat96bppRGBFloat`` directly as ``DXGI_FORMAT_R32G32B32_FLOAT``. Otherwise the module converts this to ``DXGI_FORMAT_R32G32B32A32_FLOAT``.
 
