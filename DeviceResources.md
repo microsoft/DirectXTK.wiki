@@ -121,9 +121,9 @@ The DeviceResources class methods are intended to be called from the main presen
 # Platform notes
 
 ## Windows desktop apps
-The **DeviceResources** implementation is designed to support Direct3D 11.1 on [Windows 7 Service Pack 1](https://walbourn.github.io/directx-11-1-and-windows-7/), Windows 8.x, or later which provides [significant improvements](https://docs.microsoft.com/windows/win32/direct3d11/direct3d-11-1-features) such as simplified interop with Direct2D/DirectWrite.
+The **DeviceResources** implementation is designed to support Direct3D 11.1 for Windows 8.1 or later which provides [significant improvements](https://docs.microsoft.com/windows/win32/direct3d11/direct3d-11-1-features) such as simplified interop with Direct2D/DirectWrite.
 
-> Older versions of this DeviceResources supported Windows Vista Service Pack 2 and Windows 7 RTM with DirectX 11.0. The implementation has since been changed to require DirectX 11.1 to simplify the code. If you need details on the differences, see [this blog post](https://walbourn.github.io/anatomy-of-direct3d-11-create-device/)
+> Older versions of this DeviceResources supported Windows Vista Service Pack 2 and Windows 7 RTM with DirectX 11.0. The implementation has since been changed to require DirectX 11.1 to simplify the code. If you need details on the differences, see [this blog post](https://walbourn.github.io/anatomy-of-direct3d-11-create-device/). Technically for a minimum of Windows 8.1 we could make use of 11.2.
 
 ## Universal Windows Platform apps
 The UWP version of **DeviceResources** always uses [DirectX 11.3 interfaces](https://docs.microsoft.com/windows/win32/direct3d11/direct3d-11-3-features).
