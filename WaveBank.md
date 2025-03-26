@@ -179,13 +179,11 @@ wb->GetFormat( 2, wfx, 64 );
 Care needs to be taken to ensure that any referenced WaveBank is not deleted while a source voice is actively playing back content from it or has pending buffers referencing it.
 
 # Content support
-XAudio 2.9 on Windows 10 supports PCM, ADPCM, and xWMA.
+XAudio 2.9 on Windows 10/Windows 11 and XAudio2Redist supports PCM, ADPCM, and xWMA.
 
 XAudio 2.8 on Windows 8.x and Windows phone support PCM and ADPCM formats.
 
-XAudio 2.7 on Windows 7 or later via the legacy DirectX End-User Runtime Redistribution (aka DirectSetup) supports PCM, ADPCM, and xWMA.
-
-XAudio on Xbox One supports PCM, ADPCM, and xWMA. Xbox One exclusive app developers can also make use of XMA2.
+XAudio on Xbox One and Xbox Series X\|S supports PCM, ADPCM, and xWMA. Xbox exclusive app developers can also make use of XMA2.
 
 XACT-style wave banks support 8-bit and 16-bit PCM (i.e. not 32-bit IEEE float PCM), ADPCM, xWMA, and XMA2 content.
 
