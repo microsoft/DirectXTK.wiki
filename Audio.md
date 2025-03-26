@@ -260,47 +260,45 @@ Each instance of a SoundEffectInstance will allocate it's own source voice when 
 See [[AudioEngine]] for more information.
 
 # Platform support
-The standard ``DirectXTK.lib`` and all versions of ``DirectXTK12.lib`` include _DirectXTK for Audio_ implemented using XAudio 2.9 which is supported by Windows 10, Windows 11, and Xbox built into the operating system.
+
 
 <table>
  <tr>
-  <td>DirectXTK_Desktop_2022_Win10<br />DirectXTK_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10/Windows 11</td>
+   <td>XAudio 2.9 for Windows 10 & Windows 11</td>
+   <td>DirectXTK_Desktop_2019_Win10<br />DirectXTK_Desktop_2022_Win10<br />DirectXTK_Windows10_2022</td>
  </tr>
  <tr>
-  <td>DirectXTK_Windows10_2022<br />DirectXTK_Windows10_2019</td>
-  <td>Universal Windows Platform (UWP) apps</td>
+   <td>XAudio 2.8 for Windows 8.1 or later (no xWMA support)</td>
+   <td>DirectXTK_Desktop_2019<br />DirectXTK_Desktop_2022</td>
  </tr>
  <tr>
-  <td>DirectXTK_XboxOneXDK_2017<br />DirectXTK_GDK_2019<br />DirectXTK_GDK_2022</td>
-  <td>Xbox apps. <I>This includes support for XMA2 format wave files</I>.</td>
+   <td>XAudio 2.9 for Xbox with XMA2 support</td>
+   <td>DirectXTK_GDK_2019<br />DirectXTK_GDK_2022</td>
  </tr>
 </table>
 
-## XAudio Versions
-To add _DirectXTK for Audio_ support for a Win32 desktop application running on Windows 7 or Windows 8.x, you must add one of the following projects from the ``Audio`` folder of the distribution to your solution and **Add a Reference** to it (see [[DirectXTK]] for more details).
+> XAudio 2.7 support was retired in June 2010. Support for XAudio2Redist is still present in the CMake projects, but is not supported by the Visual Studio projects or NuGet packages as of March 2025.
 
-<table>
- <tr>
-  <td>DirectXTKAudio_Desktop_2022_Win8<br />DirectXTKAudio_Desktop_2019_Win8</td>
-  <td>When targeting Windows 8.x or later, use <code>DirectXTKAudioWin8.lib</code> which is implemented with XAudio 2.8 included in Windows 8 or later. <I>This version does not support xWMA wave files</I>.</td>
- </tr>
- <tr>
-  <td>DirectXTKAudio_Desktop_2022_Win7<br />DirectXTKAudio_Desktop_2019_Win7</td>
-  <td>When targeting Windows 7 Service Pack 1 or later, use <code>DirectXTKAudioWin7.lib</code> which is implemented using the <a href="https://aka.ms/xaudio2redist">XAudio2 Redistribution</a> NuGet package. <I>This is the recommended way to support Windows 7</I>. Using this version requires you add NuGet package <a href="https://www.nuget.org/packages/Microsoft.XAudio2.Redist/">Microsoft.XAudio2.Redist</a> to your project. This version also provides xWMA support even on Windows 8.x.</td>
- </tr>
-</table>
+See the [[Adding the DirectX Tool Kit for Audio]].
 
-> The NuGet package [directxtk_desktop_2019](https://www.nuget.org/packages/directxtk_desktop_2019/) is designed for Windows 7 compatibility for the main library, and the _DirectX Tool Kit for Audio_ uses [XAudio2Redist](https://aka.ms/XAudio2Redist) to support Windows 7 or later.
-
-See the [[Adding the DirectX Tool Kit for Audio]] tutorial for a walk-through of configuring different [XAudio2 Versions](https://docs.microsoft.com/windows/win32/xaudio2/xaudio2-versions).
-
-> It's recommended that you use XAudio 2.9, XAudio 2.8, or the XAudio2Redist. Use of [[XAudio 2.7|Legacy XAudio 2.7 Notes]] and the legacy DirectX SDK is not recommended, and support for this configuration is removed as of the June 2020 release.
+> Use of XAudio 2.7 and the legacy DirectX SDK is not recommended, and support for this configuration is removed as of the June 2020 release.
 
 ## Using the vcpkg C++ library manager
 The _DirectX Tool Kit for Audio_ is also available through the [vcpkg](https://vcpkg.io/) C++ Library Manager.
 
-For Windows 7 or later support, use:
+For Windows 8.1 using XAudio 2.8:
+
+```
+vcpkg install directxtk[xuadio2-8]
+```
+
+For Windows 10 or Windows 11, use XAudio 2.9 support:
+
+```
+vcpkg install directxtk[xaudio2-9]
+```
+
+For XAudio 2.9 on Windows 8.1 or later support via the XAudio2Redist, use:
 
 ```
 vcpkg install directxtk[xaudio2redist]
@@ -312,23 +310,9 @@ For the 64-bit version of the library, use:
 vcpkg install directxtk[xaudio2redist]:x64-windows
 ```
 
-To make use of the **xaudio2redist** port, you must also add to your project CMakeLists.txt:
+> Audio support is already included when building for any ``*-uwp`` or ``xbox-*`` triplet.
 
-```
-target_compile_definitions(${PROJECT_NAME} PRIVATE USING_XAUDIO2_REDIST)
-if (NOT EXISTS "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include/xaudio2redist/xaudio2.h")
-    message(FATAL_ERROR "VCPKG port 'xaudio2redist' required for DirectX Tool Kit for Audio on Windows 7")
-endif()
-target_include_directories(${PROJECT_NAME} PRIVATE ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include/xaudio2redist)
-target_link_directories(${PROJECT_NAME} PRIVATE ${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib)
-target_link_libraries(${PROJECT_NAME} PRIVATE xaudio2_9redist.lib)
-```
-
-> For the **directxtk** port, there are also ``[xaudio2-9]`` and ``[xaudio2-8]`` features available.
-
-> Audio support is already included when building for any ``*-uwp`` triplet or when using the **directxtk12** port.
-
-> When building with the MinGW toolset, you will need to use XAudio2Redist and should explictly link to ``ksguid.lib`` as well.
+> When building with the MinGW toolset, you will need to use **xaudio2redist** for *DirectX Tool Kit for Audio* and should explicitly link to ``ksguid.lib`` as well.
 
 # Content Pipeline
 **Note:** When adding ``.xwb`` files to your Universal Windows Platform app or Xbox One XDK project, you need to manually set the file properties to "Content: Yes" for all configurations to have these files included in your AppX package. ``.wav`` files are automatically detected as a media file and are included as content by default.
@@ -357,6 +341,8 @@ Note that ``IVoiceNotify::OnBufferEnd`` is called from XAudio2's thread, so the 
 [Learning XAudio2](https://walbourn.github.io/learning-xaudio2/)
 
 [XAudio2 and Windows 8](https://walbourn.github.io/xaudio2-and-windows-8/)
+
+[XAudio2 Versions](https://learn.microsoft.com/windows/win32/xaudio2/xaudio2-versions)
 
 [SoundLab](https://github.com/SimonDarksideJ/XNAGameStudio/wiki/SoundLab)
 
