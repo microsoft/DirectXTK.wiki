@@ -63,7 +63,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 <table>
  <tr>
   <td>DirectXTK_Desktop_2022</td>
-  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2022 Community, Professional or higher with the latest installed Windows SDK.</td>
+  <td>Windows desktop applications for Windows 8.1 or later building with VS 2022 Community, Professional or higher with the latest installed Windows SDK.</td>
  </tr>
  <tr>
   <td>DirectXTK_Desktop_2022_Win10</td>
@@ -82,7 +82,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 <table>
  <tr>
   <td>DirectXTK_Desktop_2019</td>
-  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2019 Community, Professional or higher with the latest installed Windows SDK.</td>
+  <td>Windows desktop applications for Windows 8.1 or later building with VS 2019 Community, Professional or higher with the latest installed Windows SDK.</td>
  </tr>
  <tr>
   <td>DirectXTK_Desktop_2019_Win10</td>
@@ -114,7 +114,7 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget
 <table>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk_desktop_2019/">directxtk_desktop_2019</a></td>
-  <td>This NuGet is configured for Windows desktop C++ applications building with VS 2019 or VS 2022 Community/Professional or higher. <I>DirectXTK for Audio</I> in this package uses <a href="https://aka.ms/XAudio2Redist">XAudio2Redist</a> to support Windows 7 or later.</td>
+  <td>This NuGet is configured for Windows desktop C++ applications building with VS 2019 or VS 2022 Community/Professional or higher. <I>DirectXTK for Audio</I> in this package uses <a href="https://aka.ms/XAudio2Redist">XAudio2Redist</a> to support Windows 8.1 or later.</td>
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk_desktop_win10/">directxtk_desktop_win10</a></td>
@@ -165,9 +165,10 @@ The **vcpkg** port supports five optional features. The default is to build with
 
 * ``tools``: Installs MakeSpriteFont and xwbtool command-line tools
 * ``spectre``: Builds the library with Spectre-mitigation enabled
-* ``xaudio2-8`` Use XAudio 2.8 for Windows 8.x or later support
+* ``xaudio2-8`` Use XAudio 2.8 for Windows 8.1 or later support
 * ``xaudio2-9`` Use XAudio 2.9 for Windows 10/Windows 11
-* ``xaudio2redist`` Use the XAudio2Redist for Windows 7 SP1 or later support
+* ``gameinput``: Makes use of GameInput for GamePad, Keyboard, and Mouse.
+* ``xaudio2redist`` Use the XAudio2Redist for Windows 8.1 or later support
 
 ## CMake
 
@@ -196,16 +197,14 @@ The _DirectX Tool Kit_ library assumes your binary is linking with the following
 * For Win32 desktop applications, ``ole32.lib``: Provides ``CoCreateInstance``. For other platforms, this export is in the umbrella library (``WindowsApps.lib``, ``onecore.lib``, etc.).
 
 ### DirectX Tool Kit for Audio
-For "Windows 8.x" or "Windows 10" configurations of the AudioEngine class, you'll need to use ``xaudio2.lib``.
+For "Windows 8.1" or "Windows 10" configurations of the AudioEngine class, you'll need to use ``xaudio2.lib``.
 
 For [XAudio2Redist](https://docs.microsoft.com/windows/win32/xaudio2/xaudio2-redistributable), the [Microsoft.XAudio2.Redist](https://www.nuget.org/packages/Microsoft.XAudio2.Redist/) NuGet package provides the ``xaudio2_9redist.lib``.
 
 ### GamePad
 For "Windows 10" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib`` for Win32 desktop apps. For UWP apps, this is already handled with the umbrella lib ``windowsapp.lib``.
 
-For "Windows 8.x" configurations of the GamePad class using XInput 1.4, you'll need ``xinput.lib``.
-
-For Windows 7 configurations, use ``xinput9_1_0.lib``.
+For "Windows 8.1" configurations of the GamePad class using XInput 1.4, you'll need ``xinput.lib``.
 
 # Content pipeline
 To use the Visual Studio graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
