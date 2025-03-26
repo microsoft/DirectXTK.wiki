@@ -239,5 +239,5 @@ case WM_DEVICECHANGE:
 
 DirectX Tool Kit docs [[Audio]], [[AudioEngine]]
 
-[DirectX Tool Kit for Audio](https://walbourn.github.io/directx-tool-kit-for-audio/)  
+[DirectX Tool Kit for Audio](https://walbourn.github.io/directx-tool-kit-for-audio/)
 [Learning XAudio2](https://walbourn.github.io/learning-xaudio2/)

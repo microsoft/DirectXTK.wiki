@@ -101,8 +101,7 @@ Press F5 to build and run the application It displays the following window:
 This is pretty unlikely on modern versions of Windows.</li>
 <li>Second if it runs fine in <i>Release</i> but fails in <i>Debug</i>, then you likely do not have the
 <a href="https://walbourn.github.io/direct3d-sdk-debug-layer-tricks/">proper DirectX Debug Device</a> installed
-for your operating system.</li>
-</p></details>
+for your operating system.</li></ul></p></details>
 
 > **Xbox**: the background color may be slightly oversaturated. This is because the basic Xbox template uses a backBufferFormat of ``DXGI_FORMAT_B8G8R8A8_UNORM_SRGB``. The DirectXMath Colors values are defined using standard [sRGB](https://wikipedia.org/wiki/SRGB) colorspace which is slightly different. All the colors defines need to be adjusted slightly for the linear RGB colorspace (aka gamma correct rendering) via ``XMColorSRGBToRGB``.
 
