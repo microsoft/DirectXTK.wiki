@@ -119,8 +119,7 @@ Press F5 to build and run the application It displays the following window:
 This is pretty unlikely on modern versions of Windows.</li>
 <li>Second if it runs fine in <i>Release</i> but fails in <i>Debug</i>, then you likely do not have the
 <a href="https://walbourn.github.io/direct3d-sdk-debug-layer-tricks/">proper DirectX Debug Device</a> installed
-for your operating system.</li>
-<li>Finally, if you are on Windows 7 Service Pack 1, you need to have <a href="https://walbourn.github.io/directx-11-1-and-windows-7-update/">KB2670838</a> installed for DirectX 11.1 support.</li></ul></p></details>
+for your operating system.</li></ul></p></details>
 
 > **ARM64**: With the ARM64 compiler installed targeting a Windows on ARM64 device such as a *Microsoft Surface X*, you can build using the ARM64 platform for desktop as well.
 
