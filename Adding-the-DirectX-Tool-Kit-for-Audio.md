@@ -78,7 +78,7 @@ If you are using XAudio 2.8, then your application should be built to require Wi
 <p>If you get runtime errors related to not being able to find <code>XAUDIO2_9REDIST.DLL</code>, then you likely don't have the <b>Microsoft.XAudio2.Redist</b> NuGet package set up for the project that generates the EXE, or you need to include that DLL from the NuGet package in your installer/deployment.</p></details>
 
 # Deployment
-If you are using XAudio 2.8, then your application has a dependency on Windows 8.0 or later. If using XAudio 2.9, your application will only run on Windows 10 or Windows 11 devices.
+If you are using XAudio 2.8, then your application has a dependency on Windows 8 or later. If using XAudio 2.9, your application will only run on Windows 10 or Windows 11 devices.
 
 If you are using the XAudio2 Redistributable, then you will need to include the ``XAUDIO2_9REDIST.DLL`` from the NuGet package as part of your application.
 
