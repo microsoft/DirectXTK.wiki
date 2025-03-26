@@ -289,7 +289,7 @@ The _DirectX Tool Kit for Audio_ is also available through the [vcpkg](https://v
 For Windows 8.1 using XAudio 2.8:
 
 ```
-vcpkg install directxtk[xuadio2-8]
+vcpkg install directxtk[xaudio2-8]
 ```
 
 For Windows 10 or Windows 11, use XAudio 2.9 support:
