@@ -132,19 +132,17 @@ Care needs to be taken to ensure that any referenced SoundEffect is not deleted 
 
 # Content support
 
-XAudio 2.9 on Windows 10 supports PCM, ADPCM, and xWMA.
+XAudio 2.9 on Windows 10/Windows 11 and XAudio2Redist supports PCM, ADPCM, and xWMA.
 
 XAudio 2.8 on Windows 8.x and Windows phone support PCM and ADPCM formats.
 
-XAudio 2.7 on Windows 7 or later via the legacy DirectX End-User Runtime Redistribution (aka DirectSetup) supports PCM, ADPCM, and xWMA.
+XAudio on Xbox One and Xbox Series X\|S supports PCM, ADPCM, and xWMA. Xbox exclusive app developers can also make use of XMA2.
 
-XAudio on Xbox One supports PCM, ADPCM, and xWMA. Xbox One exclusive app developers can also make use of XMA2.
+To compress to ADPCM (a variant of MS-ADPCM) ``.wav`` files, use ``adpcmencode.exe`` from the Windows SDK, Xbox One XDK, Microsoft GDK, or legacy DirectX SDK.
 
-To compress to ADPCM (a variant of MS-ADPCM) ``.wav`` files, use ``adpcmencode.exe`` from the Windows SDK, Xbox One XDK, or legacy DirectX SDK.
+To compress to xWMA ``.wav`` files, use ``xwmaencode.exe`` from the Xbox One XDK, Microsoft GDK, or legacy DirectX SDK.
 
-To compress to xWMA ``.wav`` files, use ``xwmaencode.exe`` from the  Xbox One XDK or legacy DirectX SDK.
-
-To compress to XMA2 ``.wav`` files, use ``xma2encode.exe`` from the Xbox One XDK.
+To compress to XMA2 ``.wav`` files, use ``xma2encode.exe`` from the Xbox One XDK or Microsoft GDK with Xbox Extensions.
 
 # WAV File Format
 
