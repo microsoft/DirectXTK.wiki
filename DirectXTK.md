@@ -118,11 +118,11 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk_desktop_win10/">directxtk_desktop_win10</a></td>
-  <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10 / Windows 11 with VS 2022 Community/Professional or higher. <I>DirectXTK for Audio</I> in this package uses XAudio 2.9 in the Windows SDK.</td>
+  <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10 / Windows 11 with VS 2022 Community/Professional or higher. <I>DirectXTK for Audio</I> in this package uses XAudio 2.9 in the Windows SDK. <i>This packages includes ARM64 binaries.</i></td>
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk_uwp/">directxtk_uwp</a></td>
-  <td>This NuGet is configured for Universal Windows Platform apps for Windows 10 / Windows 11 building with VS 2022 Community/Professional or higher. <I>DirectXTK for Audio</I> in this package uses XAudio 2.9 in the Windows SDK.</td>
+  <td>This NuGet is configured for Universal Windows Platform apps for Windows 10 / Windows 11 building with VS 2022 Community/Professional or higher. <I>DirectXTK for Audio</I> in this package uses XAudio 2.9 in the Windows SDK. <i>This packages includes ARM64 binaries.</i></td>
  </tr>
 </table>
 
