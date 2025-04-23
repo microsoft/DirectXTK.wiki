@@ -170,6 +170,8 @@ The **vcpkg** port supports five optional features. The default is to build with
 * ``gameinput``: Makes use of GameInput for GamePad, Keyboard, and Mouse.
 * ``xaudio2redist`` Use the XAudio2Redist for Windows 8.1 or later support
 
+> If using vcpkg+MSBuild integration and the DLL versions of the libraries (i.e. not the *-static* triplets), you will need to manually define the preprocessor symbol `DIRECTX_TOOLKIT_IMPORT` or you will get link errors. This is automatically set for CMake integration when using CMake targets.
+
 ## CMake
 
 You can reference the *DirectX Tool Kit* CMake package using:
