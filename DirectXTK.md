@@ -67,7 +67,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXTK_Desktop_2022_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2022 Community, Professional or higher with the latest installed Windows SDK. <I>Uses XAudio 2.9 and <code>Windows.Gaming.Input</code></I></td>
+  <td>Windows desktop applications for Windows 10/Windows 11 building with VS 2022 Community, Professional or higher with the latest installed Windows SDK. <I>Uses XAudio 2.9 and <code>Windows.Gaming.Input</code></I></td>
  </tr>
  <tr>
   <td>DirectXTK_Windows10_2022</td>
@@ -75,7 +75,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXTK_GDK_2022</td>
-  <td>Windows 10 games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Windows 10 and Windows 11 games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
 </table>
 
@@ -86,11 +86,11 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXTK_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the latest installed Windows SDK. <I>Uses XAudio 2.9 and <code>Windows.Gaming.Input</code></I></td>
+  <td>Windows desktop applications for Windows 10/Windows 11 building with VS 2019 Community, Professional or higher with the latest installed Windows SDK. <I>Uses XAudio 2.9 and <code>Windows.Gaming.Input</code></I></td>
  </tr>
  <tr>
   <td>DirectXTK_GDK_2019</td>
-  <td>Windows 10 games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Windows 10 and Windows 11 games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
 </table>
 
@@ -197,12 +197,12 @@ The _DirectX Tool Kit_ library assumes your binary is linking with the following
 * For Win32 desktop applications, ``ole32.lib``: Provides ``CoCreateInstance``. For other platforms, this export is in the umbrella library (``WindowsApps.lib``, ``onecore.lib``, etc.).
 
 ### DirectX Tool Kit for Audio
-For "Windows 8.1" or "Windows 10" configurations of the AudioEngine class, you'll need to use ``xaudio2.lib``.
+For Windows configurations of the AudioEngine class, you'll need to use ``xaudio2.lib``.
 
 For [XAudio2Redist](https://docs.microsoft.com/windows/win32/xaudio2/xaudio2-redistributable), the [Microsoft.XAudio2.Redist](https://www.nuget.org/packages/Microsoft.XAudio2.Redist/) NuGet package provides the ``xaudio2_9redist.lib``.
 
 ### GamePad
-For "Windows 10" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib`` for Win32 desktop apps. For UWP apps, this is already handled with the umbrella lib ``windowsapp.lib``.
+For "Windows 10" and "Windows 11" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib`` for Win32 desktop apps. For UWP apps, this is already handled with the umbrella lib ``windowsapp.lib``.
 
 For "Windows 8.1" configurations of the GamePad class using XInput 1.4, you'll need ``xinput.lib``.
 
