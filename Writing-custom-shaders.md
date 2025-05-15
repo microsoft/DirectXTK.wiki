@@ -498,8 +498,6 @@ For this tutorial, we make use of the built-in Visual Studio HLSL build rules wh
 
 ```
 # Build HLSL shaders
-add_custom_target(shaders)
-
 set(HLSL_SHADER_FILES BloomCombine.hlsl BloomExtract.hlsl GaussianBlur.hlsl)
 
 set_source_files_properties(${HLSL_SHADER_FILES} PROPERTIES ShaderType "ps")
@@ -510,15 +508,12 @@ foreach(FILE ${HLSL_SHADER_FILES})
   list(APPEND CSO_SHADER_FILES ${CMAKE_BINARY_DIR}/${FILE_WE}.cso)
   get_source_file_property(shadertype ${FILE} ShaderType)
   get_source_file_property(shadermodel ${FILE} ShaderModel)
-  add_custom_command(TARGET shaders
+  add_custom_command(TARGET ${PROJECT_NAME} PRE_LINK
                      COMMAND fxc.exe /nologo /Emain /T${shadertype}_${shadermodel} $<IF:$<CONFIG:DEBUG>,/Od,/O1> /Zi /Fo ${CMAKE_BINARY_DIR}/${FILE_WE}.cso /Fd ${CMAKE_BINARY_DIR}/${FILE_WE}.pdb ${FILE}
-                     MAIN_DEPENDENCY ${FILE}
                      COMMENT "HLSL ${FILE}"
                      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
                      VERBATIM)
 endforeach(FILE)
-
-add_dependencies(${PROJECT_NAME} shaders)
 
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
                    COMMAND ${CMAKE_COMMAND} -E copy ${CSO_SHADER_FILES} $<TARGET_FILE_DIR:${PROJECT_NAME}>
