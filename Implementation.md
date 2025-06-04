@@ -1,6 +1,10 @@
 |[[DirectXTK]]|[DirectXTK12](https://github.com/microsoft/DirectXTK12/wiki/DirectXTK)|[DirectXTex](https://github.com/microsoft/DirectXTex)|[DirectXMesh](https://github.com/microsoft/DirectXMesh)|
 |---|---|---|---|
 
+# Coding style
+
+The project includes an `.editorconfig` file which enforces basic editor and formatting conventions. There is a GitHub Action running GitHub's *super-linter* to run editorconfig-checker, yamllint, markdownlint, and other tools.
+
 # Compiler conformance
 
 For Visual C++, the projects make use of the default C++11/C++14 mode rather than ``/std:c++17`` mode, although occasionally run a validation pass to confirm it's fully compatible with C++17 (i.e. avoid all use of ``auto_ptr``, ``random_shuffle``, and other deprecated features). The library does not make use of newer C++17 language & library features such as ``string_view``, ``static_assert`` without a message, etc. although that may change in the future. The projects make use of ``/Wall``, ``/permissive-``, ``/Zc:__cplusplus``, and ``/analyze`` to ensure a high-level of C++ conformance.
