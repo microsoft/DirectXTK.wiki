@@ -141,6 +141,9 @@ These NuGet packages are no longer supported.
 ## Using the vcpkg C++ library manager
 The _DirectX Tool Kit_ is also available through the [vcpkg](https://vcpkg.io/) C++ Library Manager.
 
+Using 'manifest-mode' is the recommended way to integrate VCPKG into your project.
+For 'system-wide' use:
+
 ```
 vcpkg install directxtk
 ```
