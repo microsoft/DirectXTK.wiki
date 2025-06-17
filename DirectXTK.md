@@ -142,7 +142,8 @@ These NuGet packages are no longer supported.
 The _DirectX Tool Kit_ is also available through the [vcpkg](https://vcpkg.io/) C++ Library Manager.
 
 Using 'manifest-mode' is the recommended way to integrate VCPKG into your project.
-For 'system-wide' use:
+
+For 'system-wide' access, use:
 
 ```
 vcpkg install directxtk
@@ -189,7 +190,9 @@ If using *vcpkg C++ Package Manager*, then you add the ``CMAKE_TOOLCHAIN_FILE`` 
 
 ![vcpkg toolchain setting](https://github.com/Microsoft/DirectXTK/wiki/images/cmakevcpkg.png)
 
-> There are also ``CMakePresets.json`` files available for the CMake projects on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates) that use the ``VCPKG_ROOT`` environment variable to locate the VCPKG install directory. See the commented out code in ``CMakeLists.txt`` as well.
+With Visual Studio 2022 Update 6 or later, VCPKG is available via **Microsoft.VisualStudio.Component.Vcpkg**. Use of 'manifest-mode' is recommended.
+
+> There are ``CMakePresets.json`` files available for the CMake projects on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates) that use the ``VCPKG_ROOT`` environment variable to locate the VCPKG install directory. See the commented out code in ``CMakeLists.txt`` as well.
 
 ## Dependencies
 
@@ -210,6 +213,8 @@ For [XAudio2Redist](https://docs.microsoft.com/windows/win32/xaudio2/xaudio2-red
 For "Windows 10" and "Windows 11" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib`` for Win32 desktop apps. For UWP apps, this is already handled with the umbrella lib ``windowsapp.lib``.
 
 For "Windows 8.1" configurations of the GamePad class using XInput 1.4, you'll need ``xinput.lib``.
+
+For the "Gaming.Desktop.x64" platform configuration in the Microsoft GDK, the GamePad class uses GameInput 'v0' and links to ``gameinput.lib``.
 
 # Content pipeline
 To use the Visual Studio graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
