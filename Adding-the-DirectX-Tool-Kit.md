@@ -9,20 +9,34 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 * From the drop-down menu, select **Project** / **Manage NuGet Packages...**
 * Select "Browse" on the top tab, and make sure the _Package source_ is set to "nuget.org"
 * In the text search field type "DirectXTK" and hit enter to search for the packages
-* Select the package with the id  **[directxtk_desktop_2019](https://www.nuget.org/packages/directxtk_desktop_2019/)** for Win32 or **[directxtk_uwp](https://www.nuget.org/packages/directxtk_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
+* Select the package with the id  **[directxtk_desktop_2019](https://www.nuget.org/packages/directxtk_desktop_2019/)** for Windows 8.1, **[directxtk_desktop_win10](https://www.nuget.org/packages/directxtk_desktop_win10/)** for Windows 10 or Windows 11, or **[directxtk_uwp](https://www.nuget.org/packages/directxtk_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
 * Select "Install"
 * When finished, close the NuGet Manager
-
-
 
 ![Manage NuGet Packages](https://github.com/Microsoft/DirectXTK/wiki/images/nuget.png)
 
 You can check for updates to the NuGet package by selecting "Updates/All" in the left-hand tree view. If there are updates, select the "DirectX Tool Kit" package, and click on "Update".
 
-> Both **directxtk_desktop_2019** and **directxtk_uwp** supports VS 2022 as well since they are all [binary compatible](https://docs.microsoft.com/cpp/porting/binary-compat-2015-2017).
+> **directxtk_desktop_2019** supports both VS 2019 and VS 2022 as well since they are [binary compatible](https://docs.microsoft.com/cpp/porting/binary-compat-2015-2017). For **directxtk_desktop_win10** or **directxtk_uwp**, use Visual Studio 2022.
+
+# vc Package Manager (VCPKG)
+
+VCPKG supports both MSBuild and CMake integration. VCPKG is included in [Visual Studio 2022](https://devblogs.microsoft.com/cppblog/vcpkg-is-now-included-with-visual-studio/) Update 6 or later. For an example of MSBuild integration using 'manifest mode', see TODO.
+
+Edit the `vcpkg.json` file to have an entry for the *directxtk* port:
+
+```
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "dependencies": [
+    "directxmath",
+    "directxtk"
+  ]
+}
+```
 
 # Project-to-project references
-Another option rather than using NuGet is to use Visual Studio's [project-to-project references](https://devblogs.microsoft.com/cppblog/flexible-project-to-project-references/). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
+Another option is to use Visual Studio's [project-to-project references](https://devblogs.microsoft.com/cppblog/flexible-project-to-project-references/). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
 
 * Extract the [release .zip file](https://github.com/Microsoft/DirectXTK/releases) into a directory relative to the new project you created. For this tutorial, we will assume the ``DirectXTK`` folder is in the same folder as your new project's Visual Studio Solution (``.sln``) file.
 * Right-click on your solution in the Solution Explorer, and select **Add** / **Existing Project...**
@@ -133,6 +147,30 @@ General advice for C++ projects is that you should only add the headers you actu
 ```
 
 > This does not include the _DirectX Tool Kit for Audio_ header ``Audio.h`` which is covered by another [[tutorial|Adding the DirectX Tool Kit for Audio]].
+
+If using VCPKG, you should prefix all the header names with `directxtk`:
+
+```cpp
+#include <directxtk/BufferHelpers.h>
+#include <directxtk/CommonStates.h>
+#include <directxtk/DDSTextureLoader.h>
+#include <directxtk/DirectXHelpers.h>
+#include <directxtk/Effects.h>
+#include <directxtk/GamePad.h>
+#include <directxtk/GeometricPrimitive.h>
+#include <directxtk/GraphicsMemory.h>
+#include <directxtk/Keyboard.h>
+#include <directxtk/Model.h>
+#include <directxtk/Mouse.h>
+#include <directxtk/PostProcess.h>
+#include <directxtk/PrimitiveBatch.h>
+#include <directxtk/ScreenGrab.h>
+#include <directxtk/SimpleMath.h>
+#include <directxtk/SpriteBatch.h>
+#include <directxtk/SpriteFont.h>
+#include <directxtk/VertexTypes.h>
+#include <directxtk/WICTextureLoader.h>
+```
 
 Then finish off the setup by adding a C++ namespace using statement to your **Game.cpp** file to make it a bit easier to use the SimpleMath types:
 
