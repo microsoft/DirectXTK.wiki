@@ -50,6 +50,8 @@ Game --o DeviceResources : m_deviceResources
 * Optional: Check "Place solution and project in the same directory" to keep the directory structure as bit flatter.
 * Select "Create".
 
+> If using Visual Studio 2022 Update 6 or later, you should consider using "Direct3D Win32 Game VCPKG" which will simplify integration of the toolkit later on. You need to have the *vcpkg package manager* component (`Microsoft.VisualStudio.Component.Vcpkg`) installed for this version of the project template.
+
 ![Create New Project](https://github.com/Microsoft/DirectXTK/wiki/images/CreateNewProjectDR2019.PNG)
 
 ## Windows SDK Selection
@@ -91,6 +93,10 @@ While the UWP version will have:
 * Name_TemporaryKey.pfx
 * Assets
   * logo PNG files
+
+The VCPKG version will also have the following:
+* vcpkg.json
+* vcpkg-configuration.json
 
 ## CMake projects
 
