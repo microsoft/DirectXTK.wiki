@@ -21,7 +21,7 @@ You can check for updates to the NuGet package by selecting "Updates/All" in the
 
 # vc Package Manager (VCPKG)
 
-VCPKG supports both MSBuild and CMake integration. VCPKG is included in [Visual Studio 2022](https://devblogs.microsoft.com/cppblog/vcpkg-is-now-included-with-visual-studio/) Update 6 or later. For an example of MSBuild integration using 'manifest mode', see TODO.
+VCPKG supports both MSBuild and CMake integration. VCPKG is included in [Visual Studio 2022](https://devblogs.microsoft.com/cppblog/vcpkg-is-now-included-with-visual-studio/) Update 6 or later. For an example of MSBuild integration using 'manifest mode', see [d3d11game_vcpkg](https://github.com/walbourn/directx-vs-templates/tree/main/d3d11game_vcpkg).
 
 Edit the `vcpkg.json` file to have an entry for the *directxtk* port:
 
