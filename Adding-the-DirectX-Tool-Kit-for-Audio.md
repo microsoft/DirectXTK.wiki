@@ -25,6 +25,46 @@ If you used [NuGet](https://docs.microsoft.com/nuget/what-is-nuget) when [[Addin
 
 Complete the steps in **Adding the headers** below including the additional configuration for *XAudio2 Redistributable* or *XAudio 2.9*.
 
+# vc Package Manager (VCPKG)
+
+VCPKG supports both MSBuild and CMake integration. VCPKG is included in [Visual Studio 2022](https://devblogs.microsoft.com/cppblog/vcpkg-is-now-included-with-visual-studio/) v17.6 or later. For an example of MSBuild integration using 'manifest mode', see [d3d11game_vcpkg](https://github.com/walbourn/directx-vs-templates/tree/main/d3d11game_vcpkg) and [d3d11game_vcpkg](https://github.com/walbourn/directx-vs-templates/tree/main/d3d12game_vcpkg).
+
+Edit the `vcpkg.json` file to have an entry for the *directxtk* port with the audio feature enabled:
+
+```
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "dependencies": [
+    "directxmath",
+    {
+      "name": "directxtk",
+      "default-features": false,
+      "features": [
+        "xaudio2redist"
+      ]
+    },
+  ]
+}
+```
+
+or for DirectX 12, use the *directxtk12* port:
+
+```
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "dependencies": [
+    "directxmath",
+    {
+      "name": "directxtk12",
+      "default-features": false,
+      "features": [
+        "xaudio2-9"
+      ]
+    },
+  ]
+}
+```
+
 # CMake projects
 
 The *DirectX Tool Kit* CMake projects have a build option for different XAudio2 versions. The [vcpkg](https://vcpkg.io/) port for **directxtk** includes three different features: ``[xaudio2redist]``, ``[xaudio2-9]``, and ``[xaudio2-8]``. See [this page](https://github.com/microsoft/DirectXTK/wiki/Audio#using-the-vcpkg-c-library-manager) for details.
@@ -76,6 +116,17 @@ If you are using XAudio 2.8, then your application should be built to require Wi
 <details><summary><i>Click here for troubleshooting advice</i></summary>
 <p>If you get a compilation error related to DirectX SDK headers, then you likely don't have the <b>Microsoft.XAudio2.Redist</b> NuGet package set up for the project that is using <code>Audio.h</code></p>
 <p>If you get runtime errors related to not being able to find <code>XAUDIO2_9REDIST.DLL</code>, then you likely don't have the <b>Microsoft.XAudio2.Redist</b> NuGet package set up for the project that generates the EXE, or you need to include that DLL from the NuGet package in your installer/deployment.</p></details>
+
+## vc Package Manager
+
+If using VCPKG, you should prefix all the header names with `directxtk` or `directxtk12`:
+
+```cpp
+#include <directxtk/Audio.h>
+```
+```cpp
+#include <directxtk12/Audio.h>
+```
 
 # Deployment
 If you are using XAudio 2.8, then your application has a dependency on Windows 8 or later. If using XAudio 2.9, your application will only run on Windows 10 or Windows 11 devices.
