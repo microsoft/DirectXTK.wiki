@@ -53,6 +53,10 @@ Viewport vp(rct); // Creates the viewport [0,0,640,480,0,1]
 
 > Note that the XNA Game Studio equivalent of this function only returned the reduced safe area on Xbox, and returns the full rectangle otherwise on Windows phone and PC. Because the Universal Windows Platform app can share a single binary or set of binaries across many devices, it is up to the app to determine what device it is currently running under. Therefore, this function always returns the reduced safe area and it is up to the app to apply this in the correct circumstances.
 
+# Exceptions
+
+All SimpleMath methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remarks (DirectX 11)
 
 If you include the ``SimpleMath.h`` header after you include ``d3d11.h``, then the Viewport can be converted to and from a ``D3D11_VIEWPORT`` structure.

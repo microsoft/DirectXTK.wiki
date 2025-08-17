@@ -84,6 +84,10 @@ Quaternion q(arr);                // Creates a quaternion [0, 0, 0, 1]
 # Constants
 * **Identity**: The identity quaternion [0, 0, 0, 1]
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remark
 Quaternion can freely convert to and from a ``XMFLOAT4`` and ``XMVECTOR``.
 

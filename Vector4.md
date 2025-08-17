@@ -70,6 +70,10 @@ Vector4 v(arr);        // Creates a vector [1, 2, 3, 4]
 * **UnitZ**: Unit Z vector [0, 0, 1, 0]
 * **UnitW**: Unit W vector [0, 0, 0, 1]
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remark
 Vector4 can freely convert to and from a ``XMFLOAT4`` and ``XMVECTOR``
 

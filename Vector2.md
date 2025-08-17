@@ -69,6 +69,10 @@ Vector2 v(arr);   // Creates a vector [1, 2]
 * **UnitX**: Unit X vector [1, 0]
 * **UnitY**: Unit Y vector [0, 1]
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remark
 Vector2 can freely convert to and from a ``XMFLOAT2`` and ``XMVECTOR`` (the z and w components are lost).
 

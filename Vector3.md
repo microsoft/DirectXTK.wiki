@@ -76,6 +76,10 @@ Vector3 v(arr);     // Creates a vector [1, 2, 3]
 * **Forward**: Forward direction vector for right-handed (RH) coordinates [0, 0, -1]
 * **Backward**: Backward direction vector for right-handed (RH) coordinates [0, 0, 1]
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remark
 Vector3 can freely convert to and from a ``XMFLOAT3`` and ``XMVECTOR`` (the w component is lost).
 

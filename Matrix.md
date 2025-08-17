@@ -120,6 +120,10 @@ Matrix m( arr );           // Creates a matrix [1 2 3 0
 
 * **Identity**: An identity matrix
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remark
 Matrix can freely convert to and from a ``XMFLOAT4X4`` and ``XMMATRIX``.
 

@@ -54,6 +54,10 @@ Color c(arr);                  // Creates opaque white
 * **Modulate**: Blends two colors together
 * **Lerp**: Linearly interpolates between two colors
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remark
 Color can freely convert to and from a ``XMFLOAT4`` and ``XMVECTOR``
 

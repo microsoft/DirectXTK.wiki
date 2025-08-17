@@ -51,6 +51,10 @@ Plane p(arr);                 // Creates a plane in XZ at the origin
 
 > Planes should be transformed by the inverse transpose of the matrix, which for pure rotations results in the same matrix as the original.
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remark
 Plane can freely convert to and from a ``XMFLOAT4`` and ``XMVECTOR``
 

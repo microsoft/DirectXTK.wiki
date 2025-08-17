@@ -255,6 +255,10 @@ With the May 2022 release of the *DirectX Tool Kit*, C++20 spaceship operator (`
 
 The other types in the library inherit from DirectXMath types, so you need to be using DirectXMath 3.17b or later for C++20 spaceship operator support for ``Matrix``, ``Vector2``, etc. See [this blog post](https://walbourn.github.io/directxmath-3.17/).
 
+# Exceptions
+
+All SimpleMath methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remarks
 
 **SimpleMath** is included in the *DirectX Tool Kit* for DX11 / DX12, but the implementation is fully standalone requiring only [DirectXMath](https://github.com/microsoft/DirectXMath). You could use these source files directly in a project if you do not want to use the rest of the toolkit: [SimpleMath.h](https://github.com/microsoft/DirectXTK/blob/main/Inc/SimpleMath.h), [SimpleMath.inl](https://github.com/microsoft/DirectXTK/blob/main/Inc/SimpleMath.inl), and [SimpleMath.cpp](https://github.com/microsoft/DirectXTK/blob/main/Src/SimpleMath.cpp).

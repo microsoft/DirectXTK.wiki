@@ -49,5 +49,9 @@ Rectangle r(10, 20, 100, 200);  // Creates a rectangle with upper-left [10,20]
 
 * **Union**: Computes the union of two rectangles
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Remark
 Rectangle will freely convert to and from a ``RECT``. In UWP and Xbox One apps, you can also convert it to a ``Windows::Foundation::Rect``.

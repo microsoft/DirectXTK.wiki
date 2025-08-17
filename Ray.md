@@ -29,6 +29,10 @@ Ray( Vector3(1,2,3), Vector3(0,1,0 ); // Creates a ray at 1,2,3
 * Comparison operators: ``==`` and ``!=``
 * **Intersects**: Performs intersection tests of the ray against a collision type, a triangle, or a [[Plane]].
 
+# Exceptions
+
+These methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Further reading
 
 [Ray](https://wikipedia.org/wiki/Line_%28geometry%29#Ray)  
