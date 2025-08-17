@@ -32,12 +32,18 @@ class SoundStreamInstance{
 WaveBank --> SoundStreamInstance
 ```
 
+```cpp
+class SoundStreamInstance
+```
+
 # Header
 ```cpp
 #include <Audio.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 The stream instance is created for an entry in a streaming WaveBank (which is returned as a ``std::unique_ptr<SoundStreamInstance>``):
 
@@ -66,13 +72,35 @@ if ( !stream )
 
 > Only 'streaming' WaveBanks are supported. Attempts to create a SoundStreamInstance from an 'in-memory' wavebank will result in a C++ exception. The 'streaming' Wavebank produced by [[xwbtool]] is properly aligned to allow very efficient [non-buffered](https://docs.microsoft.com/windows/win32/fileio/file-buffering) [asynchronous I/O](https://docs.microsoft.com/windows/win32/fileio/synchronous-and-asynchronous-i-o) requests.
 
+## Playing the sound
+
+Unlike *one-shot* sounds, you have full control over playback, looping, volume, and other settings.
+
+Here we start playback of the stream using looping:
+
+```cpp
+stream->Play(true);
+```
+
+You can stop the stream immediately or allow the current loop to finish as we do in this case:
+
+```cpp
+stream->Stop(false);
+```
+
+You can modify properties such as volume, pitch, and pan:
+
+```cpp
+stream->SetVolume(0.5f);
+```
+
 # Instance flags
 
 This is a combination of sound effect instance flags. It defaults to ``SoundEffectInstance_Default``.
 
 See [[Instance flags|SoundEffectInstance#instance-flags]]
 
-#  Playback control
+# Playback control
 
 * **Play** ( bool loop = false ): Starts the playback of the sound. If loops is set to true, it loops continuously. If paused, it resumes playback.
 
@@ -116,6 +144,12 @@ See [[AudioEngine]] for more details.
 * **IsLooped**: Returns true if the sound was played with looping enable.
 
 * **GetState**: Returns ``STOPPED``, ``PLAYING``, or ``PAUSED``.
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::system_error``, or ``std::bad_alloc``.
+
+Properties methods are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

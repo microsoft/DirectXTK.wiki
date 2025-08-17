@@ -7,12 +7,18 @@ Note that the DynamicSoundEffectInstance does not copy the wave data and instead
 
 _You can use direct low-level XAudio2 interfaces to implement your own streaming or procedural sound submission rather than make use of this class._
 
+```
+class DynamicSoundEffectInstance
+```
+
 # Header
 ```cpp
 #include <Audio.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 This class supports integer PCM 8-bit or 16-bit data (defaults to 16-bit) with 1 - 8 interleaved channels.
 
@@ -52,6 +58,26 @@ effect = std::make_unique<DynamicSoundEffectInstance>( audEngine.get(),
     },
     44100, 1, 16,
     SoundEffectInstance_Use3D | SoundEffectInstance_ReverbUseFilters );
+```
+
+## Playing the sound
+
+Here we start playback of the dynamic stream, which will start generating requests to fill the audio buffer.
+
+```cpp
+stream->Play();
+```
+
+You can stop the stream immediately or allow any *tails* to complete:
+
+```cpp
+stream->Stop(false);
+```
+
+You can modify properties such as volume, pitch, and pan:
+
+```cpp
+stream->SetVolume(0.5f);
 ```
 
 # Instance flags
@@ -171,6 +197,12 @@ See [[AudioEngine]] for more details.
 * **GetSampleDurationMS** ( bytes ): Returns duration in milliseconds of a buffer of a given size
 
 * **GetSampleSizeInBytes** ( duration ): Returns size of a buffer for a duration given in milliseconds
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::system_error``, or ``std::bad_alloc``.
+
+Properties and helper methods are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

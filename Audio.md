@@ -108,7 +108,9 @@ X3DAUDIO_EMITTER <|-- AudioEmitter
 #include <Audio.h>
 ```    
 
-# Initialization
+# Usage
+
+## Initialization
 The first step in using DirectXTK for Audio is to create the AudioEngine, which creates an XAudio2 interface, an XAudio2 mastering voice, and other global resources.
 
 ```cpp
@@ -129,7 +131,7 @@ eflags |= AudioEngine_Debug;
 audEngine = std::make_unique<AudioEngine>( eflags );
 ```
 
-# Per-frame processing
+## Per-frame processing
 The application should call ``Update`` every frame to allow for per-frame engine updates, such as one-shot voice management. This could also be done in a worker thread rather than on the main rendering thread.
 
 ```cpp
@@ -145,7 +147,7 @@ if ( !audEngine->Update() )
 
 ``Update`` returns false if no audio is actually playing (either due to there being no audio device on the system at the time AudioEngine was created, or because XAudio2 encountered a Critical Error--typically due to speakers being unplugged). Calls to various DirectXTK for Audio methods can still be made in this state but no actual audio processing will take place. See [[AudioEngine]] for more information.
 
-# Loading and a playing a looping sound
+## Loading and a playing a looping sound
 Creating SoundEffectInstances allows full control over the playback, and are provided with a  dedicated XAudio2 source voice. This allows control of playback, looping, volume control, panning,  and pitch-shifting.
 
 ```cpp
@@ -158,7 +160,7 @@ auto effect = soundEffect->CreateInstance();
 effect->Play( true );
 ```
 
-# Playing one-shots
+## Playing one-shots
 A common way to play sounds is to trigger them in a 'fire-and-forget' mode. This is done by calling ``SoundEffect::Play`` rather than creating a SoundEffectInstance. These use XAudio2 source voices managed by AudioEngine, are cleaned up automatically when they finish playing, and can overlap in time. One-shot sounds cannot be looped or have positional 3D effects.
 
 ```cpp
@@ -170,7 +172,7 @@ soundEffect->Play();
 soundEffect->Play();
 ```
 
-# Applying 3D audio effects to a sound
+## Applying 3D audio effects to a sound
 DirectXTK for Audio supports positional 3D audio with optional environmental reverb effects using X3DAudio.
 
 ```cpp
@@ -207,7 +209,7 @@ effect->Apply3D( listener, emitter );
 
 > ``Apply3D`` assumes the emitter and listener are using right-handed coordinates. You can pass 'false' for the _rhcoords_ parameter which defaults to 'true' if using left-handed coordinates.
 
-# Using wave banks
+## Using wave banks
 Rather than loading individual ``.wav`` files, a more efficient method is to package them into a  "wave bank". This allows for more efficient loading and memory organization. DirectXTK for Audio's WaveBank class can be used to play one-shots or to create SoundEffectInstances from 'in-memory' wave banks.
 
 ```cpp

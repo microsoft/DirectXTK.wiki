@@ -7,12 +7,18 @@ SoundEffect is a container class for wave sample data. This data can then be pla
 
 **Related tutorial:** [[Creating and playing sounds]]
 
+```cpp
+class SoundEffect
+```
+
 # Header
 ```cpp
 #include <Audio.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 The SoundEffect class can be created with two main forms of constructor. The first loads from a ``.wav`` file on disk.
 
@@ -68,7 +74,7 @@ void GenerateSineWave( _Out_writes_(sampleRate) int16_t* data,
 }
 ```
 
-# Play one-shot sounds
+## Play one-shot sounds
 
 To play the sound effect as a 'fire and forget' sound:
 
@@ -86,7 +92,7 @@ soundEffect->Play( volume, pitch, pan );
 * _pitch_ ranges from -1 to +1, playback defaults to 0 (which is no pitch-shifting)
 * _pan_ -1 is fully left, +1 is fully right, and 0 is balanced.
 
-# Playing the sound
+## Playing the sound
 
 To play the sound with full control, looping, and dynamic pitch-shifting/volume control/pan settings:
 
@@ -123,6 +129,12 @@ auto wfx = reinterpret_cast<WAVEFORMATEX*>( formatBuff );
 
 effect->GetFormat( wfx, 64 );
 ```
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, or ``std::bad_alloc``.
+
+Properties methods are marked `noexcept`, and do not throw C++ exceptions.
 
 # Low-level access
 

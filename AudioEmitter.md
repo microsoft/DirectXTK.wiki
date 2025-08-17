@@ -23,6 +23,10 @@ class X3DAUDIO_EMITTER
 X3DAUDIO_EMITTER <|-- AudioEmitter
 ```
 
+```cpp
+struct AudioEmitter : public X3DAUDIO_EMITTER
+```
+
 # Header
 ```cpp
 #include <Audio.h>
@@ -36,7 +40,11 @@ The default constructor creates a point omnidirectional emitter located at 0,0,0
 
 > When using left-handed coordinates, be sure to set ``OrientFront``
 
-# Helpers
+# Fields
+
+All fields are inherited from `X3DAUDIO_EMITTER`.
+
+# Methods
 In addition to setting the members of ``X3DAUDIO_EMITTER`` directly, these helper functions are provided:
 
 * **SetPosition** (XMVECTOR) or (XMFLOAT3): Sets the Position of the emitter.
@@ -57,6 +65,12 @@ In addition to setting the members of ``X3DAUDIO_EMITTER`` directly, these helpe
 * **EnableInverseSquareCurves** sets the volume and LFE to an inverse square fall-off with distance. LPF and reverb curves are set to *nullptr*. This is the behavior for ``X3DAUDIO_EMITTER`` if you pass *nullptr* for these curves. Note: This is the state the default ctor already sets.
  
 * **IsValid**: Validates the member values to ensure they are in a proper range and that all floating-point values are in the 'real' range (i.e. not NAN or INF which are unsupported by X3DAudio). This is useful for debugging and asserts in 'checked' builds.
+
+# Exceptions
+
+Most methods are marked `noexcept`, and do not throw C++ exceptions.
+
+``SetCone`` and ``EnableDefaultMultiChannel`` can throw ``std::invalid_argument``.
 
 # Multi-channel 3D Audio
 X3DAudio supports multi-channel sound sources for 3D audio (i.e. stereo, quad, etc.). The default constructor for AudioEmitter sets the source up for mono (i.e. single-channel), so to use multi-channel sources, you should set the **ChannelCount** member to match the number of channels in your source, and adjust **ChannelRadius** and the **EmitterAzimuths** array as desired.
@@ -103,7 +117,6 @@ Be aware that ``pCone`` is ignored for multi-channel emitters.
 
 # Custom distance curves
 The AudioEmitter constructor sets pVolumeCurve, pLFECurve, pLPFDirectCurve, pLPFReverbCurve, and pReverbCurve to nullptr which uses X3DAudio default curves.  Any custom curve definitions must have a pointer to valid memory at the time Apply3D is called.
-
 
 # Example
 

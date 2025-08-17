@@ -22,6 +22,10 @@ class X3DAUDIO_LISTENER
 X3DAUDIO_LISTENER <|-- AudioListener
 ```
 
+```cpp
+struct AudioListener : public X3DAUDIO_LISTENER
+```
+
 # Header
 ```cpp
 #include <Audio.h>
@@ -33,7 +37,11 @@ The default constructor creates an omnidirectional listener located at 0,0,0 fac
 
 > When using left-handed coordinates, be sure to set ``OrientFront``
 
-# Helpers
+# Fields
+
+All fields are inherited from `X3DAUDIO_LISTENER`.
+
+# Methods
 
 In addition to setting the members of ``X3DAUDIO_LISTENER`` directly, these helper functions are provided:
 
@@ -54,6 +62,12 @@ AudioListener defaults to an omnidirectional listener. To create a sound-cone, s
 * **SetOmnidirectional** sets the ``pCone`` value to nullptr indicating an omnidirectional listener (the default).
 
 * **SetCone** (X3DAUDIO_CONE) sets the ``pCone`` value to point to ``ListenerCone`` and copies the passed in cone parameters.
+
+# Exceptions
+
+Most methods are marked `noexcept`, and do not throw C++ exceptions.
+
+``SetCone`` can throw ``std::invalid_argument``.
 
 # Example
 

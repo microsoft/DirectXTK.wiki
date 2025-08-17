@@ -11,12 +11,18 @@ See [[XWBTool]] for more information on building ``.xwb`` files.
 
 **Related tutorial:** [[Making use of wave banks]]
 
+```cpp
+class WaveBank
+```
+
 # Header
 ```cpp
 #include <Audio.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 ```cpp
 std::unique_ptr<WaveBank> wb;
@@ -27,7 +33,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://wi
 
 Note that in-memory banks may still be loading the wave data asynchronously after the return of this constructor. You can see if the wave data has completed loading by calling **IsPrepared**. If you call **Play** or **CreateInstance** before the wave data has loaded, then the thread will wait until the load is complete before returning.
 
-# Play one-shot sounds
+## Play one-shot sounds
 
 To play a sound in a in-memory wave bank as a 'fire and forget' sound:
 
@@ -68,7 +74,7 @@ Note a C++ exception is thrown if attempting to play a one-shot sound from a str
 
 If the specified index or name is not found, then no one-shot is played and there is no C++ exception thrown.
 
-# Playing the sound
+## Playing the sound
 
 To play a sound from an in-memory wave bank with full control, looping, and dynamic pitch-shifting/volume control/pan settings:
 
@@ -121,7 +127,7 @@ If the specified index or name is not found, then **CreateInstance** returns a '
 
 See [[SoundEffectInstance]].
 
-# Play streaming waves
+## Play streaming waves
 
 To play waves from a streaming wave bank, create a stream instance:
 
@@ -171,6 +177,12 @@ wb->GetFormat( 2, wfx, 64 );
 ```
 
 * **Find** ( const char* name ): Returns the index, or -1 if not found or if there are no entry friendly names present in the wave bank.
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, or ``std::bad_alloc``.
+
+Properties methods are marked `noexcept`, and do not throw C++ exceptions.
 
 # Low-level access
 

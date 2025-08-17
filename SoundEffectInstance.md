@@ -39,12 +39,18 @@ SoundEffect --> SoundEffectInstance
 WaveBank --> SoundEffectInstance
 ```
 
+```cpp
+class SoundEffectInstance
+```
+
 # Header
 ```cpp
 #include <Audio.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 It can be created for an individual sound loaded as a SoundEffect (which is returned as a ``std::unique_ptr<SoundEffectInstance>``)
 
@@ -82,6 +88,28 @@ if ( !effect )
     // Index not found in wave bank
 ```
 
+## Playing the sound
+
+Unlike *one-shot* sounds, you have full control over playback, looping, volume, and other settings.
+
+Here we start playback of the sound using looping:
+
+```cpp
+effect->Play(true);
+```
+
+You can stop the sound immediately or allow the current loop to finish as we do in this case:
+
+```cpp
+effect->Stop(false);
+```
+
+You can modify properties such as volume, pitch, and pan:
+
+```cpp
+effect->SetVolume(0.5f);
+```
+
 # Instance flags
 
 This is a combination of sound effect instance flags. It defaults to ``SoundEffectInstance_Default``.
@@ -111,9 +139,9 @@ This is a combination of sound effect instance flags. It defaults to ``SoundEffe
 
 * **SetVolume** ( float volume ): Sets playback volume. Playback defaults to 1
 
-* **SetPitch** ( float pitch ): Sets a pitch-shift factor. Ranges from -1 to ``+1``, playback defaults to 0 (which is no pitch-shifting). This will trigger a C++ exception if the object was created with ``SoundEffectInstance_NoSetPitch``.
+* **SetPitch** ( float pitch ): Sets a pitch-shift factor. Ranges from ``-1`` to ``+1``, playback defaults to ``0`` (which is no pitch-shifting). This will trigger a C++ exception if the object was created with ``SoundEffectInstance_NoSetPitch``.
 
-* **SetPan** ( float pan ): Sets a pan settings: -1 is fully left, ``+1`` is fully right, and 0 is balanced.
+* **SetPan** ( float pan ): Sets a pan settings: ``-1`` is fully left, ``+1`` is fully right, and ``0`` is balanced.
 
 > Panning is only supported for mono and stereo sources, and will overwrite any ``Apply3D`` settings.
 
@@ -173,3 +201,9 @@ See [[AudioEngine]] for more details.
 * **IsLooped**: Returns true if the sound was played with looping enable.
 
 * **GetState**: Returns ``STOPPED``, ``PLAYING``, or ``PAUSED``.
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, or ``std::bad_alloc``.
+
+Properties methods are marked `noexcept`, and do not throw C++ exceptions.
