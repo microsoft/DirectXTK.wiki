@@ -243,6 +243,12 @@ printf( "\nPlaying: %zu / %zu; Instances %zu; Voices %zu / %zu / %zu / %zu;"
 
 * **IsCriticalError**: Returns true if the audio graph is halted due to a critical error (which also places the engine into 'silent mode')
 
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::out_of_range``, ``std::invalid_argument``, ``std::runtime_error``, ``std::system_error``, or ``std::bad_alloc``.
+
+Properties methods are marked `noexcept`, and do not throw C++ exceptions.
+
 # Low-level interface access
 
 The following methods can be used to obtain the low-level XAudio2 interface objects used by DirectXTK for Audio. Be sure to also use **RegisterNotify**, **UnregisterNotify**, and the ``IVoiceNotify`` interface to get proper notifications from the XAudio2 engine. You should prefer to use **AllocateVoice** to creating your own source voices if possible, and be sure to use **DestroyVoice** to free the source voice if it is not a 'oneshot' voice. One shot voices are managed and cleaned up by ``AudioEngine::Update``.
