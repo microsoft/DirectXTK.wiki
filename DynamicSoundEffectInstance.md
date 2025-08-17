@@ -7,7 +7,7 @@ Note that the DynamicSoundEffectInstance does not copy the wave data and instead
 
 _You can use direct low-level XAudio2 interfaces to implement your own streaming or procedural sound submission rather than make use of this class._
 
-```
+```cpp
 class DynamicSoundEffectInstance
 ```
 
