@@ -5,6 +5,10 @@ This class represents an XAudio2 audio graph, device, and mastering voice. It ma
 
 **Related tutorial:** [[Adding audio to your project]]
 
+```cpp
+class AudioEngine
+```
+
 # Header
 ```cpp
 #include <Audio.h>
