@@ -24,7 +24,7 @@ X3DAUDIO_EMITTER <|-- AudioEmitter
 ```
 
 ```cpp
-struct AudioEmitter : public X3DAUDIO_EMITTER
+struct DirectX::AudioEmitter : public X3DAUDIO_EMITTER
 ```
 
 # Header

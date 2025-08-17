@@ -40,7 +40,7 @@ WaveBank --> SoundEffectInstance
 ```
 
 ```cpp
-class SoundEffectInstance
+class DirectX::SoundEffectInstance
 ```
 
 # Header

@@ -5,6 +5,10 @@ This is a helper for simplified mouse tracking modeled after the XNA Game Studio
 
 ![Microsoft Sculpt Mobile Mouse - Blue](https://github.com/Microsoft/DirectXTK/wiki/images/sculptmobilemouse.jpg)
 
+```cpp
+class DirectX::Mouse
+```
+
 **Related tutorial**: [[Mouse and keyboard input]]
 
 # Header
@@ -12,7 +16,9 @@ This is a helper for simplified mouse tracking modeled after the XNA Game Studio
 #include <Mouse.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 Mouse is a singleton.
 
 ```cpp
@@ -22,9 +28,9 @@ mouse = std::make_unique<Mouse>();
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
-# Integration
+## Integration
 
-## Windows desktop
+### Windows desktop
 The application needs to call **SetWindow** and make calls during the main ``WndProc`` message processing to **ProcessMessage**:
 
 ```cpp
@@ -69,10 +75,10 @@ One additional message is optional depending on desired application behavior. Wh
         return MA_ACTIVATEANDEAT;
 ```
 
-## Universal Windows Platform (UWP) apps
+### Universal Windows Platform (UWP) apps
 You need to call **SetWindow** and **SetDpi** in the appropriate places.
 
-### C++/CX (/ZW)
+#### C++/CX (/ZW)
 
 ```cpp
 void ViewProvider::SetWindow(CoreWindow^ window)
@@ -92,7 +98,7 @@ void ViewProvider::OnDpiChanged(DisplayInformation^ sender, Object^ args)
 }
 ```
 
-### C++/WinRT
+#### C++/WinRT
 
 ```cpp
 void ViewProvider::SetWindow(winrt::Windows::UI::Core::CoreWindow window window)
@@ -117,7 +123,7 @@ void ViewProvider::OnDpiChanged(DisplayInformation const & sender, IInspectable 
 mouse->SetWindow(reinterpret_cast<ABI::Windows::UI::Core::ICoreWindow*>(winrt::get_abi(window)));
 ```
 
-## Xbox
+### Xbox
 
 For Microsoft GDKX when targeting Gaming.Xbox.*.x64, you follow the pattern above for *Windows desktop*, although only a subset of Win32 messages are required (i.e. it does not use ``WM_INPUT``, ``WM_MOUSEHOVER``, or ``WM_MOUSEACTIVATE``):
 
@@ -168,7 +174,7 @@ For the Xbox One XDK, you follow the pattern above for *Universal Windows Platfo
 Mouse::SetDpi((width == 3840) ? 192.f : 96.f);
 ```
 
-# Basic use
+## Basic use
 
 **GetState** queries the current state of the mouse.
 
@@ -185,7 +191,7 @@ XMFLOAT2 mousePosInPixels( float(m.x), float(m.y) );
 
 > Since Mouse is a singleton, you can make use of the static method **Get** if desired: ``auto state = Mouse::Get().GetState()``
 
-## State structure
+# State structure
 
 | Mouse::State field | Description |
 |---|---|
@@ -278,6 +284,14 @@ else if (tracker.leftButton == Mouse::ButtonStateTracker::ButtonState::RELEASED)
 The system cursor is shown by default on Windows desktop systems. Mouse will hide the cursor when using relative mode, but restores it when returning to absolute mode.
 
 The property **IsVisible** can be checked at any time. Use **SetVisible** to hide/show the cursor while in absolute mode.
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::logic_error``, ``std::system_error``, or ``std::bad_alloc``.
+
+All methods of ``ButtonStateTracker`` are marked `noexcept`, and do not throw C++ exceptions.
+
+``ResetScrollWheelValue``, ``EndOfInputFrame``, and ``IsVisible`` are also marked `noexcept`.
 
 # Remark
 

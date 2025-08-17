@@ -33,7 +33,7 @@ WaveBank --> SoundStreamInstance
 ```
 
 ```cpp
-class SoundStreamInstance
+class DirectX::SoundStreamInstance
 ```
 
 # Header

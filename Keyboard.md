@@ -7,12 +7,18 @@ This is a helper for simplified keyboard state tracking modeled after the XNA Ga
 
 **Related tutorial**: [[Mouse and keyboard input]]
 
+```cpp
+class DirectX::Keyboard
+```
+
 # Header
 ```cpp
 #include <Keyboard.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 Keyboard is a singleton.
 
 ```cpp
@@ -22,9 +28,9 @@ keyboard = std::make_unique<Keyboard>();
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
-# Integration
+## Integration
 
-## Windows desktop
+### Windows desktop
 For Windows desktop applications, the application needs to make the appropriate calls during the main **WndProc** message processing:
 
 ```cpp
@@ -69,10 +75,10 @@ You also want the following in your ``WndProc`` to avoid getting a 'beep' sound 
         return MAKELRESULT(0, MNC_CLOSE);
 ```
 
-## Universal Windows Platform (UWP) apps
+### Universal Windows Platform (UWP) apps
 For Universal Windows Platform apps, you need to call **SetWindow** in the appropriate place.
 
-### C++/CX (/ZW)
+#### C++/CX (/ZW)
 
 ```cpp
 void ViewProvider::SetWindow(CoreWindow^ window)
@@ -81,7 +87,7 @@ void ViewProvider::SetWindow(CoreWindow^ window)
 }
 ```
 
-### C++/WinRT
+#### C++/WinRT
 
 ```cpp
 void ViewProvider::SetWindow(winrt::Windows::UI::Core::CoreWindow window window)
@@ -96,13 +102,13 @@ void ViewProvider::SetWindow(winrt::Windows::UI::Core::CoreWindow window window)
 keyboard->SetWindow(reinterpret_cast<ABI::Windows::UI::Core::ICoreWindow*>(winrt::get_abi(window)));
 ```
 
-## Xbox
+### Xbox
 
 For Microsoft GDKX when targeting Gaming.Xbox.*.x64, no additional integration is required.
 
 For the Xbox One XDK, you follow the pattern above for *Universal Windows Platform (UWP) apps*.
 
-# Basic use
+## Basic use
 
 **GetState** queries the current state of the keyboard.
 
@@ -188,6 +194,14 @@ The ``released`` member of the state tracker indicates each key that was just we
 You can determine which keys are 'down' vs. 'up' by looking at the original ``Keyboard::GetState`` to get the equivalent of the Mouse/GamePad ``HELD`` vs. ``UP`` tracker states.
 
 > When resuming from a pause or suspend, be sure to call **Reset** on the tracker object to clear the state history.
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::logic_error``, or ``std::bad_alloc``.
+
+All methods of ``KeyboardStateTracker`` and ``State`` are marked `noexcept`, and do not throw C++ exceptions.
+
+``ProcessMessage`` is also marked ``noexcept`` when present.
 
 # Threading model
 The Keyboard class should be thread-safe with the exception of the **ProcessMessage** which should only be called in your windows message loop.

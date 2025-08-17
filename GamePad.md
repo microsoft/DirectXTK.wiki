@@ -7,12 +7,18 @@ This is a helper for simplified access to gamepad controllers modeled after the 
 
 **Related tutorial:** [[Game controller input]]
 
+```cpp
+class DirectX::GamePad
+```
+
 # Header
 ```cpp
 #include <GamePad.h>
 ```
 
-# Initialization
+# Usage
+
+#Initialization
 GamePad is a singleton.
 
 ```cpp
@@ -22,7 +28,7 @@ gamepad = std::make_unique<GamePad>();
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
-# Basic use
+## Basic use
 **GetState** queries the controller status given a _player_ index. If connected, it returns the status of the buttons (A, B, X, Y, left & right stick, left & right shoulder, back, and start), the directional pad (DPAD), the left & right thumb sticks, and the left & right triggers.
 
 ```cpp
@@ -66,7 +72,32 @@ The valid range for _player_ is 0 to ``GamePad::MAX_PLAYER_COUNT - 1``. Outside 
 
 > Since GamePad is a singleton, you can make use of the static method **Get** if desired: ``auto state = GamePad::Get().GetState()``
 
-## State structure
+## Vibration
+Many controllers include vibration motors to provide force-feedback to the user, which can be controlled with **SetVibration** and the _player_ index. The motor values range from 0 to 1.
+
+```cpp
+if ( gamePad->SetVibration( 0, 0.5f, 0.25f ) )
+    // If true, the vibration was successfully set.
+```
+
+## Device capabilities
+The GamePad class provides a simplified model for the device capabilities.
+
+```cpp
+auto caps = gamePad->GetCapabilities( 0 );
+if ( caps.IsConnected() )
+{
+    if ( caps.gamepadType == GamePad::Capabilities::FLIGHT_STICK )
+        // Use specific controller layout based on a flight stick controller
+    else
+        // Default to treating any unknown type as a standard gamepad
+}
+```
+
+> Much of the information reported in ``XINPUT_CAPABILITIES`` is omitted. This is because much of it is unreliable (see below), but also because the actionable information is entirely captured by the gamepadType subtype.
+
+
+# State structure
 
 | GamePad::State field | Description |
 |---|---|
@@ -104,30 +135,6 @@ auto state = gamePad->GetState( 0, GamePad::DEAD_ZONE_CIRCULAR );
 ```
 
 See [Shawn's blog](http://www.shawnhargreaves.com/blog/gamepads-suck.html) for details.
-
-# Vibration
-Many controllers include vibration motors to provide force-feedback to the user, which can be controlled with **SetVibration** and the _player_ index. The motor values range from 0 to 1.
-
-```cpp
-if ( gamePad->SetVibration( 0, 0.5f, 0.25f ) )
-    // If true, the vibration was successfully set.
-```
-
-# Device capabilities
-The GamePad class provides a simplified model for the device capabilities.
-
-```cpp
-auto caps = gamePad->GetCapabilities( 0 );
-if ( caps.IsConnected() )
-{
-    if ( caps.gamepadType == GamePad::Capabilities::FLIGHT_STICK )
-        // Use specific controller layout based on a flight stick controller
-    else
-        // Default to treating any unknown type as a standard gamepad
-}
-```
-
-> Much of the information reported in ``XINPUT_CAPABILITIES`` is omitted. This is because much of it is unreliable (see below), but also because the actionable information is entirely captured by the gamepadType subtype.
 
 # Application focus
 Unlike mouse or keyboard input on Windows, XInput has 'global' focus when reading the game controller. Therefore, applications should ignore the input when in the background. To implement this, you can call the following method when you lose focus, which will shut off any active vibration and then return 'neutral' data for all connected gamepads.
@@ -194,6 +201,12 @@ if ( state.IsConnected() )
 
 If you are using multiple controllers, remember each 'player' needs their own instance of the ``GamePad::ButtonStateTracker``.
 
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::runtime_error``, ``std::logic_error``, ``std::system_error``, or ``std::bad_alloc``.
+
+All methods of ``ButtonStateTracker``, ``Capabilities``, and ``State`` are marked `noexcept`, and do not throw C++ exceptions.
+
 # Threading model
 The GamePad class provides no special synchronization above the underlying API. XInput on Windows is thread-safe through a internal global lock, so performance is best when only a single thread accesses the controller.
 
@@ -235,7 +248,7 @@ For Microsoft GDK, this class is implemented using _GameInput_ interfaces rather
 * ``c_MergedInput`` is supported for ``GetState``
 * ``Capabilities::id`` is ``APP_LOCAL_DEVICE_ID``. The VID and PID are returned as reported by GameInput.
 
-GameInput is supported for Xbox One and Xbox Series X|S using the Microsoft GDK. GameInput is supported on Windows PC as of the June 2022 release of the Microsoft GDK.
+GameInput is supported for Xbox One and Xbox Series X|S using the Microsoft GDK. GameInput is supported on Windows PC as of the June 2022 release of the Microsoft GDK. The latest version for PC is available via a [NuGet package](https://www.nuget.org/packages/Microsoft.GameInput/) or [vcpkg](https://github.com/microsoft/vcpkg/tree/master/ports/gameinput) port.
 
 ## Xbox One (Windows.Xbox.Input)
 On Xbox One using the legacy Xbox One XDK, this class is implemented using the _Windows.Xbox.Input_ interfaces rather than XInput. It is abstracted to return the same structures. Here are a few notes:

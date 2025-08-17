@@ -12,7 +12,7 @@ See [[XWBTool]] for more information on building ``.xwb`` files.
 **Related tutorial:** [[Making use of wave banks]]
 
 ```cpp
-class WaveBank
+class DirectX::WaveBank
 ```
 
 # Header

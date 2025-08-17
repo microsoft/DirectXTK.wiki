@@ -23,7 +23,7 @@ X3DAUDIO_LISTENER <|-- AudioListener
 ```
 
 ```cpp
-struct AudioListener : public X3DAUDIO_LISTENER
+struct DirectX::AudioListener : public X3DAUDIO_LISTENER
 ```
 
 # Header

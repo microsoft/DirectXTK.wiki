@@ -8,7 +8,7 @@ SoundEffect is a container class for wave sample data. This data can then be pla
 **Related tutorial:** [[Creating and playing sounds]]
 
 ```cpp
-class SoundEffect
+class DirectX::SoundEffect
 ```
 
 # Header
