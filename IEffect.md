@@ -51,7 +51,13 @@ IEffect --> IEffectFog
 IEffect --> IEffectSkinning
 ```
 
-# Drawing
+```cpp
+class DirectX::IEffect;
+```
+
+# Usage
+
+## Drawing
 The **Apply** method is used to set up a device context for drawing with the effect. This includes setting up the appropriate vertex and pixel shaders (and potentially other shader stages as well), and updating and setting the required constant buffer(s) consumed by these shaders.
 
 The caller is assumed to handle setting the appropriate input layout, vertex and index buffer, primitive topology, blend state, depth-stencil state, and rasterizer state. Texturing effects will also set the shader resources needed for the texturing modes it supports, but assumes the caller has set up the appropriate samplers.
@@ -89,7 +95,7 @@ deviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 deviceContext->DrawIndexed(mIndexCount, 0, 0);
 ```
 
-# Input Layouts
+## Input Layouts
 Direct3D 11 requires that an input layout is used that matches the signature of the vertex shader used for rendering.  Since effect instances are dynamic and use many different shaders depending on various settings, this requires that the caller have access to the correct vertex shader code to create the input layout. The **GetVertexShaderBytecode** method handles this request.
 
 ```cpp
@@ -121,23 +127,43 @@ For the built-in effects, the trigger for needing to create a new layout would b
 
 All built-in effects require the ``SV_Position`` semantic.
 
-## AlphaTestEffect
-This effect requires ``TEXCOORD0``, and ``COLOR`` if per-vertex colors are enabled.
+|Effect|Layout requirements|
+|---|---|
+|AlphaTestEffect|This effect requires ``TEXCOORD0`` and ``COLOR`` if per-vertex colors are enabled.|
+|BasicEffect|This effect requires ``NORMAL`` if lighting is enabled, ``COLOR`` if per-vertex colors are enabled, and ``TEXCOORD0`` if texturing is enabled.|
+|DebugEffect|This effect requires ``NORMAL`` and ``TEXCOORD0``. If per-vertex colors are enabled, it also requires ``COLOR``.|
+|DGSLEffect|This effect requires ``NORMAL``, ``TANGENT``, and ``TEXCOORD0``.|
+|DualTextureEffect|This effect requires ``TEXCOORD0`` and ``TEXCOORD1``.|
+|EnvironmentMapEffect|This effect requires ``NORMAL`` and ``TEXCOORD0``.|
+|NormalMapEffect|This effect requires ``NORMAL`` , ``TEXCOORD0``, and ``TANGENT``. If per-vertex colors are enabled, it also requires ``COLOR``.|
+|PBREffect|This effect requires ``NORMAL`` and ``TEXCOORD0``.|
+|SkinnedDGSLEffect|This effect requires ``NORMAL``, ``TANGENT``, ``TEXCOORD0``, ``BLENDINDICES``, and ``BLENDWEIGHT``.|
+|SkinnedEffect|This effect requires ``NORMAL``, ``TEXCOORD0``, ``BLENDINDICES``, and ``BLENDWEIGHT``.|
+|SkinnedNormalMapEffect|This effect requires ``NORMAL`` , ``TEXCOORD0``, ``TANGENT``, ``BLENDINDICES``, and ``BLENDWEIGHT``. If per-vertex colors are enabled, it also requires ``COLOR``.|
+|SkinnedPBREffect|This effect requires ``NORMAL``, ``TEXCOORD0``, ``BLENDINDICES``, and ``BLENDWEIGHT``.|
 
-## BasicEffect
-This effect requires ``NORMAL`` if lighting is enabled, ``COLOR`` if per-vertex colors are enabled, and ``TEXCOORD0`` if texturing is enabled.
+# Implementing the interface
 
-## DGSLEffect
-This effect requires ``NORMAL``, ``TANGENT``, and ``TEXCOORD0``. If _enableSkinning_ is true, it also requires ``BLENDINDICES`` and ``BLENDWEIGHT``.
+These methods must be defined by classes that implement this interface:
 
-## DualTextureEffect
-This effect requires ``TEXCOORD0`` and ``TEXCOORD1``.
+```cpp
+void __cdecl Apply(_In_ ID3D11DeviceContext* deviceContext) override;
 
-## EnvironmentMapEffect
-This effect requires ``NORMAL`` and ``TEXCOORD0``.
+void __cdecl GetVertexShaderBytecode(
+    _Out_ void const** pShaderByteCode,
+    _Out_ size_t* pByteCodeLength) override;
+```
 
-## NormalMapEffect
-This effect requires ``NORMAL`` , ``TEXCOORD0`` and ``TANGENT``. If per-vertex colors are enabled, it also requires ``COLOR``.
+> The interface supports move semantics, but not copy semantics.
 
-## SkinnedEffect
-This effect requires ``NORMAL``, ``TEXCOORD0``, ``BLENDINDICES`` and ``BLENDWEIGHT``.
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::logic_error``, or ``std::bad_alloc``.
+
+> Effect implementations may throw additional exceptions defined in ``<stdexcept>`` or ``<system_error>``.
+
+# Remarks
+
+An `IEffect` in _DirectX Tool Kit for DX11_ typically owns a `ID3D11VertexShader` and `ID3D11PixelShader` object, often caching shared versions of these objects for efficiency. They also typically own one or more `ID3D11Buffer` constant buffer objects.
+
+> Built-in effects have all their shader code integrated into the library, so no shader files are needed at runtime, although effects such as `DGSLEffect` require additional compiled shader object files (`.cso`) at runtime.

@@ -39,6 +39,13 @@ DualTextureEffect --|> IEffectMatrices
 DualTextureEffect --|> IEffectFog
 ```
 
+```cpp
+class DirectX::DualTextureEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -76,6 +83,12 @@ This effect requires ``SV_Position``, ``TEXCOORD0``, and  ``TEXCOORD1``. It requ
 * **SetTexture**: Associates a texture shader resource view with the effect. Can be set to nullptr to remove a reference. This uses the sampler in slot 0. Can optionally include an alpha channel as well.
 
 * **SetTexture2**: Associates a texture shader resource view with the effect. Can be set to nullptr to remove a reference. This uses the sampler in slot 1.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc``.
+
+The property methods of this implementation do not throw C++ exceptions.
 
 # Remarks
 

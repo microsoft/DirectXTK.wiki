@@ -1,7 +1,7 @@
 |[[DirectXTK]]|[[Effects]]|
 |---|---|
 
-﻿This is a helper object primarily used by the [[Model]] loader implementations to provide sharing of material instances of [[Effects]] and textures. This can be used standalone as well, and allows access to any existing ‘materials’ definitions already created.
+This is a helper object primarily used by the [[Model]] loader implementations to provide sharing of material instances of [[Effects]] and textures. This can be used standalone as well, and allows access to any existing 'materials' definitions already created.
 
 It uses a simple case-sensitive string-based (wide-character) map for finding effect and texture instances that have already been created by the factory, which avoid duplication of texture and effect resources in complex models and scenes.
 
@@ -20,12 +20,66 @@ class DGSLEffectFactory
 DGSLEffectFactory --> IEffectFactory
 ```
 
+```cpp
+class DirectX::IEffectFactory
+```
+
+```cpp
+struct IEffectFactory::EffectInfo
+{
+    const wchar_t*      name;
+    bool                perVertexColor;
+    bool                enableSkinning;
+    bool                enableDualTexture;
+    bool                enableNormalMaps;
+    bool                biasedVertexNormals;
+    float               specularPower;
+    float               alpha;
+    XMFLOAT3            ambientColor;
+    XMFLOAT3            diffuseColor;
+    XMFLOAT3            specularColor;
+    XMFLOAT3            emissiveColor;
+    const wchar_t*      diffuseTexture;
+    const wchar_t*      specularTexture;
+    const wchar_t*      normalTexture;
+    const wchar_t*      emissiveTexture;
+
+    EffectInfo();
+}
+```
+
+```cpp
+class DirectX::EffectFactory : public DirectX::IEffectFactory
+```
+
+```cpp
+struct DGSLEffectFactory::DGSLEffectInfo : public IEffectFactory::EffectInfo
+{
+    static constexpr int BaseTextureOffset = 4;
+
+    const wchar_t* textures[DGSLEffect::MaxTextures - BaseTextureOffset];
+    const wchar_t* pixelShader;
+
+    DGSLEffectInfo();
+}
+```
+
+```cpp
+class DirectX::DGSLEffectFactory : public DirectX::IEffectFactory
+```
+
+```cpp
+class DirectX::PBREffectFactory : public DirectX::IEffectFactory
+```
+
 # Header
 ```cpp
 #include <Effects.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 The **EffectFactory**, **DGSLEffectFactory**, and **PBREffectFactory** constructor require a Direct3D 11 device.
 
 ```cpp
@@ -49,7 +103,7 @@ fxFactory = std::make_unique<PBREffectFactory>( device );
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-# Creating effects
+## Creating effects
 Fill out the ``EffectInfo`` structure, then call **CreateEffect** to obtain an [[Effects]] instance. If the _info.name_ string is provided then any already created effect from the factory that has the same name will be returned as a shared instance rather than a new instance created. If there is a name match, then all the other parameters in the ``EffectInfo`` are ignored.
 
 Otherwise a new effect is created from the provided EffectInfo parameters, and **CreateTexture** is called automatically if the _info.diffuseTexture_, _info.specularTexture_, _info.normalTexture_ , and/or _info.emissiveTexture_ strings are provided. Remember that the use of a texture or _info.perVertexColor_ will result in a varying the input layout requirements for the resulting Effect.
@@ -75,7 +129,7 @@ These are kept in distinct 'sharing' lists since they have different input layou
 
 > ``NormalMapEffect`` or ``SkinnedNormalMapEffect`` are only created if the material defines a normal map texture, _info.enableNormalMaps_ is set, and **EnableNormalMapEffect** is true (the default).
 
-# Creating DGSL Effects
+## Creating DGSL Effects
 The **DGSLEffectFactory** extends the standard EffectFactory with support for the Visual Studio Shader Designer (DGSL) system used by ``.CMO`` files. It creates instances of [[DGSLEffect]] or [[SkinnedDGSLEffect|DGSLEffect]]. It also supports sharing the pixel shader instances required for DGSL shaders through the **CreatePixelShader** method.
 
 ```cpp
@@ -96,7 +150,7 @@ The DGSLEffect built-in supports the three default materials for all feature lev
 
 _DGSLEffect_ instances with and without skinning are kept in distinct 'sharing' lists since they have different input layout requirements.
 
-# Creating PBR Effects
+## Creating PBR Effects
 The **PBREffectFactory** replaces the standard EffectFactory. It creates instances of [[PBREffect]], and is intended for use with the ``.SDKMESH`` version 2 file variant which defines PBR materials. If _info.enableSkinning_ is true, it creates instances of [[SkinnedPBREffect|PBREffect]].
 
 ```cpp
@@ -121,7 +175,7 @@ You can also optionally provide an emissive channel texture as ``info.emissiveTe
 
 > Note that the resulting effects still need to have Image-Based-Lighting textures assigned which is typically done as part of rendering.
 
-# Creating textures
+## Creating textures
 **CreateTexture** assumes the name given is the filename of the texture to load. If the name string provided matches an already returned texture from the factory, then the existing shader resource view is returned rather than a new texture instance being created. If the name contains the extension ``.dds``, then [[DDSTextureLoader]] is used to create the texture and return the shader resource view, otherwise it will attempt to use [[WICTextureLoader]].  The device context is not used by the DDSTextureLoader, only by the WICTextureLoader or can be null to skip auto-gen of mipmaps.
 
 ```cpp
@@ -163,6 +217,29 @@ fxFactory->ReleaseCache();
 * **EnableNormalMapEffect** is used to determine if **NormalMapEffect** or **SkinnedNormalMapEffect** is used for models containing normal-map textures. This defaults to true (unless the device has a Direct3D 9.x Feature Level). If set to false, it will use **BasicEffect** or **SkinnedEffect** instead for these materials.
 
 * **EnableForceSRGB** is used to determine if textures have "force SRGB" set to true for the loaders or not. This defaults to false.
+
+# Implementing the interface
+
+These methods must be defined by classes that implement this interface:
+
+```cpp
+std::shared_ptr<IEffect> __cdecl CreateEffect(
+    _In_ const EffectInfo& info,
+    _In_opt_ ID3D11DeviceContext* deviceContext) override;
+
+void __cdecl CreateTexture(
+    _In_z_ const wchar_t* name,
+    _In_opt_ ID3D11DeviceContext* deviceContext,
+    _Outptr_ ID3D11ShaderResourceView** textureView) override;
+```
+
+> The interface supports move semantics, but not copy semantics.
+
+# Exceptions
+
+Error reporting uses standard C++ exceptions ``std::invalid_argument``, ``std::runtime_error``, ``std::system_error``, and ``std::bad_alloc``.
+
+Most accessor methods are marked `noexcept`, and do not throw C++ exceptions.
 
 # Threading model
 Creation of resources is fully asynchronous, so you can create many effects and textures at the same time. **CreateEffect** and **CreateTexture** take an optional immediate device context for use when loading WIC-based textures to make use of auto-generated mipmaps. Since use of a device context is not ‘free threaded’, an internal lock is used to keep multiple instances of the WIC loader from being used at the same time, but the user must still take precautions to ensure other users of the immediate context or Present do not occur while loading WIC textures and setting up auto-gen mipmaps.

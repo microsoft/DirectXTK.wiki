@@ -3,6 +3,8 @@
 
 This is a native Direct3D 11 implementation of the built-in AlphaTestEffect from XNA Game Studio 4 (``Microsoft.Xna.Framework.Graphics.AlphaTestEffect``) which supports per-pixel alpha testing, vertex color, and fogging.
 
+See also [[Effects]]
+
 ```mermaid
 classDiagram
 class IEffect{
@@ -38,6 +40,13 @@ AlphaTestEffect --|> IEffectMatrices
 AlphaTestEffect --|> IEffectFog
 ```
 
+```cpp
+class DirectX::AlphaTestEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -66,9 +75,28 @@ This effect requires ``SV_Position`` and ``TEXCOORD0``. It also requires ``COLOR
 
 * **SetTexture**: Associates a texture shader resource view with the effect. Can be set to nullptr to remove a reference.
 
-* **SetAlphaFunction**: Sets the alpha comparison function. See [D3D11_COMPARISON_FUNC](https://docs.microsoft.com/windows/win32/api/d3d11/ne-d3d11-d3d11_comparison_func).
+* **SetAlphaFunction**: Sets the alpha comparison function.
+
+|[D3D11_COMPARISON_FUNC](https://docs.microsoft.com/windows/win32/api/d3d11/ne-d3d11-d3d11_comparison_func)|
+|---|
+|D3D11_COMPARISON_FUNC_LESS|
+|D3D11_COMPARISON_FUNC_LESS_EQUAL|
+|D3D11_COMPARISON_FUNC_GREATER_EQUAL|
+|D3D11_COMPARISON_FUNC_GREATER|
+|D3D11_COMPARISON_FUNC_EQUAL|
+|D3D11_COMPARISON_FUNC_NOT_EQUAL|
+|D3D11_COMPARISON_FUNC_NEVER|
+|D3D11_COMPARISON_FUNC_ALWAYS|
 
 * **SetReferenceAlpha**: Sets the alpha reference value for the test.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc``.
+
+``Apply`` can throw ``std::runtime_error`` for an invalid alpha comparison function.
+
+The property methods of this implementation do not throw C++ exceptions.
 
 # Remarks
 

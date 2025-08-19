@@ -39,6 +39,12 @@ DebugEffect --|> IEffect
 DebugEffect --|> IEffectMatrices
 ```
 
+```cpp
+class DirectX::DebugEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -97,6 +103,14 @@ If instancing is enabled, this effect also requires these vertex elements:
 * **SetBiasedVertexNormals**: Enables support for compressed vertex normals which require ``*2 - 1`` biasing at runtime such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
 * **SetInstancingEnabled**: Enables support for per-vertex instancing by adding a per-vertex ``XMFLOAT3X4`` transform matrix.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc`` or ``std::runtime_error`` if the Direct3D feature level is lower than 10.0.
+
+The method ``SetMode`` can throw ``std::invalid_argument``.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Feature Level Notes
 

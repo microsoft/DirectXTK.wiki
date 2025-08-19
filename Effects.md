@@ -26,7 +26,7 @@ See also [[EffectFactory]]
 ```mermaid
 classDiagram
 class IEffect{
-    <<Interface>> 
+    <<Interface>>
     +Apply()
     +GetVertexShaderBytecode()
 }
@@ -97,7 +97,9 @@ PBREffect <|-- SkinnedPBREffect
 #include <Effects.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 The built-in effect constructors requires a Direct3D 11 device.
 
 ```cpp
@@ -107,7 +109,7 @@ effect = std::make_unique<BasicEffect>(device);
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-# Set effect parameters
+## Set effect parameters
 
 ```cpp
 effect->SetWorld(world);
@@ -130,7 +132,7 @@ The built-in effects default to a standard lighting and color set
 
 The **EnableDefaultLighting** method sets up a standard three light setup (key, fill, and back) with some ambient light and some soft specular highlights.
 
-# Draw using the effect
+## Draw using the effect
 
 ```cpp
 effect->Apply(deviceContext);
@@ -144,7 +146,7 @@ deviceContext->PSSetSamplers(...);
 deviceContext->DrawIndexed(...);
 ```
 
-# Input layout
+## Input layout
 
 To create an input layout matching the effect vertex shader input signature:
 
@@ -224,6 +226,12 @@ Most built-in shaders are compiled using the ``vs_4_0_level_9_1`` and ``ps_4_0_l
 The [[PostProcess]], [[DebugEffect]], [[NormalMapEffect]], and [[PBREffect]] use ``vs_4_0`` and ``ps_4_0`` profiles and therefore require Direct3D hardware feature level 10.0 or better. Dual-parabolic environment map support in [[EnvironmentMapEffect]] requires 10.0 or better due to the use of texture arrays.
 
 The compiled shaders are integrated into the DirectXTK library to avoid the need for runtime compilation, shader reflection, or deploying compiled shader binary files (``.cso``).
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::logic_error``, or ``std::bad_alloc``.
+
+> Effect implementations may throw additional exceptions defined in ``<stdexcept>`` or ``<system_error>``.
 
 # Threading model
 

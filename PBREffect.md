@@ -62,6 +62,19 @@ PBREffect <|-- SkinnedPBREffect
 SkinnedPBREffect --|> IEffectSkinning
 ```
 
+```cpp
+class DirectX::PBREffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectLights
+```
+
+```cpp
+class DirectX::SkinnedPBREffect :
+    public DirectX::PBREffect,
+    public DirectX::IEffectSkinning
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -135,6 +148,16 @@ If skinning is used, the vertex layout requires ``BLENDINDICES`` and ``BLENDWEIG
 > ``PBREffect`` does *not* support both instancing and velocity generation at the same time.
 
 * **SetRenderTargetSizeInPixels**: Used to set the pixel size of the render target when generating velocity buffers.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc`` or ``std::runtime_error`` if the Direct3D feature level is lower than 10.0.
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, ``SetLightSpecularColor``, ``SetWeightsPerVertex``, and ``SetBoneTransforms`` can throw ``std::invalid_argument``.
+
+The ``SetInstancingEnabled`` and ``SetVelocityGeneration`` methods can throw ``std::invalid_argument`` if an attempt to enable instancing with *SkinnedPBREffect* is made.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Remarks
 

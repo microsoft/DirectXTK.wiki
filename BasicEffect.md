@@ -58,6 +58,14 @@ BasicEffect --|> IEffectLights
 BasicEffect --|> IEffectFog
 ```
 
+```cpp
+class DirectX::BasicEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectLights,
+    public DirectX::IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -103,6 +111,20 @@ This effect requires ``SV_Position``, ``NORMAL`` if lighting is enabled, ``COLOR
 * **SetTexture**: Associates a texture shader resource view with the effect. Can be set to nullptr to remove a reference. Can optionally include an alpha channel as well.
 
 * **SetBiasedVertexNormals**: Enables support for compressed vertex normals which require ``*2 - 1`` biasing at runtime such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc``.
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, and ``SetLightSpecularColor`` can throw ``std::invalid_argument``.
+
+The other property methods of this implementation do not throw C++ exceptions.
+
+# Remarks
+
+This effect implements the classic diffuse [Lambertian](https://wikipedia.org/wiki/Lambertian_reflectance) shading with [Phong](https://wikipedia.org/wiki/Phong_reflection_model) specular highlights lighting model.
+
+See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d9/lights-and-materials)
 
 # Example
 Here is an example of creating and using a basic effect instance:
@@ -160,12 +182,6 @@ When dealing with lost device (if required):
 ```cpp
 basicEffect.reset();
 ```
-
-# Remarks
-
-This effect implements the classic diffuse [Lambertian](https://wikipedia.org/wiki/Lambertian_reflectance) shading with [Phong](https://wikipedia.org/wiki/Phong_reflection_model) specular highlights lighting model.
-
-See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d9/lights-and-materials)
 
 # Further reading
 

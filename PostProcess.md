@@ -31,12 +31,18 @@ class ToneMapPostProcess{
 IPostProcess <|-- ToneMapPostProcess
 ```
 
+```cpp
+class DirectX::IPostProcess
+```
+
 # Header
 ```cpp
 #include "PostProcess.h"
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 The built-in post-processors typically require only the device.
 
@@ -44,7 +50,7 @@ The built-in post-processors typically require only the device.
 postProcess = std::make_unique<BasicPostProcess>(device);
 ```
 
-# Usage
+## Setup
 
 To make use of post-processing, you typically render the scene to a offscreen render texture.
 
@@ -68,6 +74,8 @@ DX::ThrowIfFailed(
 ));
 ```
 
+## Rendering
+
 Instead of rendering to the usual render target that is created as part of the DXGI swap chain, you set the offscreen texture as your scene render target:
 
 ```cpp
@@ -88,18 +96,6 @@ postProcess->Process(context);
 In some cases, you will perform several post-processing passes between various off-screen render targets before applying the final pass to the swapchain render target for presentation.
 
 > You can make use of the [[RenderTexture]] helper to manage the offscreen render target.
-
-# Interface
-
-The post-processing system provides a ``IPostProcess`` interface to simplify use. The only method in this interface is ``Process`` which is expected to execute the post-processing pass with the result placed in the currently bound render target.
-
-```cpp
-void Process(
-    ID3D11DeviceContext* deviceContext,
-    std::function<void()> setCustomState = nullptr);
-```
-
-**Process** relies on the correct render target already being set on the context, as well the correct viewport and scissor rects.
 
 # Custom render states
 
@@ -177,6 +173,26 @@ dualPostProcess->Process(context);
 The built-in post-processing shaders rely on Direct3D hardware feature level 10.0 or greater. This allows the vertex shader to self-generate a full-screen rectangle without requiring any vertex buffer to be bound using the built-in ``SV_VertexId`` system value.  Applications should either have a minimum supported feature level of 10.0 or greater, or provide a run-time fallback (perhaps turning off post-processing effects or making use of simplified effects via [[SpriteBatch]] instead).
 
 [Direct3D feature levels](https://docs.microsoft.com/windows/win32/direct3d11/overviews-direct3d-11-devices-downlevel-intro)
+
+# Implementing the interface
+
+This method must be defined by classes that implement this interface:
+
+```cpp
+void __cdecl Process(
+    _In_ ID3D11DeviceContext* deviceContext,
+    _In_ std::function<void __cdecl()> setCustomState = nullptr) override;
+```
+
+**Process** relies on the correct render target already being set on the context, as well the correct viewport and scissor rects.
+
+> The interface supports move semantics, but not copy semantics.
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::logic_error``, or ``std::bad_alloc``.
+
+> PostProcess implementations may throw additional exceptions defined in ``<stdexcept>`` or ``<system_error>``.
 
 # Threading model
 

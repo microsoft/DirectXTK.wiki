@@ -63,6 +63,14 @@ EnvironmentMapEffect --|> IEffectLights
 EnvironmentMapEffect --|> IEffectFog
 ```
 
+```cpp
+class DirectX::EnvironmentMapEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectLights,
+    public DirectX::IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -120,6 +128,16 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 * **SetFresnelFactor**: Sets the Frensel factor for the environment map. Defaults to 1. Can be set to 0 to disable the Fresnel factor.
 
 * **SetBiasedVertexNormals**: Enables support for compressed vertex normals which require ``*2 - 1`` biasing at runtime such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc``.
+
+The method ``SetMode`` can throw ``std::invalid_argument``. It can also throw ``std::runtime_error`` if attempting to use **Mapping_DualParabola** on a Direct3D feature level below 10.0.
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, and ``SetLightSpecularColor`` can throw ``std::invalid_argument``.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Remarks
 EnvironmentMapEffect computes all specular effects using the cubemap and specular factor, and always performs vertex or per-pixel lighting. Calling ``SetLightingEnabled(false);`` on an instance of **EnvironmentMapEffect** will throw a C++ exception. Calls to the **SetLightSpecularColor** method are ignored.

@@ -67,6 +67,20 @@ NormalMapEffect <|-- SkinnedNormalMapEffect
 SkinnedNormalMapEffect --|> IEffectSkinning
 ```
 
+```cpp
+class DirectX::NormalMapEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectLights,
+    public DirectX::IEffectFog
+```
+
+```cpp
+class DirectX::SkinnedNormalMapEffect :
+    public DirectX::NormalMapEffect,
+    public DirectX::IEffectSkinning
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -133,6 +147,16 @@ If skinning is used, the vertex layout requires ``BLENDINDICES`` and ``BLENDWEIG
 * **SetBiasedVertexNormals**: Enables support for compressed vertex normals which require ``*2 - 1`` biasing at runtime such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
 * **SetInstancingEnabled**: Enables support for per-vertex instancing by adding a per-vertex ``XMFLOAT3X4`` transform matrix.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc`` or ``std::runtime_error`` if the Direct3D feature level is lower than 10.0.
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, ``SetLightSpecularColor``, ``SetWeightsPerVertex``, and ``SetBoneTransforms`` can throw ``std::invalid_argument``.
+
+The methods ``SetVertexColorEnabled`` and ``SetInstancingEnabled`` can throw ``std::invalid_argument`` if used with *SkinnedNormalMapEffect*.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Normal maps
 The normal-mapping textures used by this effect are tangent-space normal maps as opposed to object-space normal maps.

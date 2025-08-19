@@ -64,6 +64,13 @@ DGSLEffect <|-- SkinnedDGSLEffect
 SkinnedDGSLEffect --|> IEffectSkinning
 ```
 
+```cpp
+class DirectX::DGSLEffect :
+    public IEffect,
+    public IEffectMatrices,
+    public IEffectLights
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -138,6 +145,12 @@ The DGSLEffect includes built-in support for the three default materials: _Unlit
 Visual Studio Shader Designer (DGSL) ``.DGSL.CSO`` files support Feature Level 10.0+.
 
 The [[DGSLEffectFactory|EffectFactory]] automatically attempts to locate a suitably named standard ``.CSO`` on Feature Level 9.x which is a manually created fall-back shader. The method for creating these fall-back shaders is to use "Export to HLSL..." from the Visual Studio Shader Designer, then modify that ``.hlsl`` file so it will successfully compile with ``ps_4_0_level_9_1`` or ``ps_4_0_level_9_3`` (whichever is your minimum supported feature level).
+
+# Exceptions
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, and ``SetLightSpecularColor`` can throw ``std::invalid_argument``.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Remarks
 
