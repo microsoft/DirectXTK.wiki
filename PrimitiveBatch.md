@@ -13,12 +13,20 @@ PrimitiveBatch is responsible for setting the vertex buffer, index buffer, and p
 
 **Related tutorial:** [[Simple rendering]]
 
+```cpp
+template<typename TVertex>
+class DirectX::PrimitiveBatch<T> :
+    public Private::PrimitiveBatchBase
+```
+
 # Header
 ```cpp
 #include <PrimitiveBatch.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 Initialize a PrimitiveBatch for drawing ``VertexPositionColor`` data
 
@@ -37,7 +45,7 @@ PrimitiveBatch<T>( ID3D11DeviceContext* deviceContext,
     size_t maxVertices = DefaultBatchSize)
 ```
 
-# Effect and Input Layout
+## Effect and Input Layout
 
 Setting up a BasicEffect:
 
@@ -82,7 +90,7 @@ DX::ThrowIfFailed(
 > Note that we enabled ``SetVertexColorEnabled`` on the [[BasicEffect]] before we created our input layout. This ensures the effect itself selects a shader that actually uses the per vertex color element of ``VertexPositionColor``.
 
 
-# Drawing
+## Drawing
 
 ```cpp
 m_states = std::make_unique<CommonStates>(device);
@@ -132,6 +140,10 @@ In order to support [all feature levels](https://docs.microsoft.com/windows/win3
 Keep in mind there is a feature-level based limit on the maximum number of primitives in a single draw call, so the overall batch size needs to be under this limit. To support all feature levels, this should be 65535 or less lines or triangles in a single 'draw batch'.
 
 [Direct3D Feature Levels](https://aka.ms/Apsgrj)
+
+# Exceptions
+
+Error reporting using standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::logic_error``, ``std::out_of_range``, or ``std::bad_alloc``.
 
 # Threading model
 

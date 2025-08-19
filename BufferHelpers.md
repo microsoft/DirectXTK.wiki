@@ -189,3 +189,15 @@ auto buffer = cbuffer.GetBuffer();
 deviceContextX->VSSetPlacementConstantBuffer(0, buffer, grfxMemory);
 deviceContextX->PSSetPlacementConstantBuffer(0, buffer, grfxMemory);
 ```
+
+# Returns
+
+The functions that return `HRESULT` report success or failure (``E_INVALIDARG``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, or an error code from Direct3D).
+
+# Exceptions
+
+``ConstantBuffer::Create`` can throw standard C++ exceptions ``std:exception`` or ``std::invalid_argument``.
+
+``ConstantBuffer::SetData`` can throw ``std::bad_alloc`` on Xbox.
+
+Most functions in this header are marked `noexcept`, and do not throw C++ exceptions.

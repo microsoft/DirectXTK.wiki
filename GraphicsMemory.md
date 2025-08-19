@@ -5,12 +5,18 @@ This class is used for the Xbox One platform to manage video memory allocations.
 
 **Related tutorial:** [Adding the DirectX Tool Kit](https://github.com/microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit#graphics-memory)
 
+```cpp
+class DirectX::GraphicsMemory
+```
+
 # Header
 ```cpp
 #include <GraphicsMemory.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 The graphics memory helper is a singleton. It needs explicit initialization because it requires the device and the backbuffer count provided when you set up your swapchain.
 
 ```cpp
@@ -20,7 +26,7 @@ graphicsMemory = std::make_unique<GraphicsMemory>(device, backBufferCount);
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
-# Present
+## Present
 The graphics memory helper manages memory allocation for 'in-flight' data shared between the CPU and GPU. After each frame is rendered, the application needs to call **Commit** to let the manager know that a frame's worth of video memory has been sent to the GPU. This allows the manager to check to see if a previous frame's data is complete and can be released.
 
 ```cpp
@@ -30,6 +36,10 @@ graphicsMemory->Commit();
 ```
 
 > Since GraphicsMemory is a singleton, you can make use of the static method **Get** if desired: ``GraphicsMemory::Get().Commit()``
+
+# Exceptions
+
+Error reporting with standard C++ exceptions ``std::logic_error`` or ``std::bad_alloc``.
 
 # Threading model
 

@@ -5,12 +5,18 @@ The CommonStates class is a factory which simplifies setting the most common com
 
 **Related tutorial:** [[Sprites and textures]]
 
+```cpp
+class DirectX::CommonStates
+```
+
 # Header
 ```cpp
 #include <CommonStates.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 The CommonStates constructor requires a Direct3D 11 device.
 
@@ -21,7 +27,7 @@ states = std::make_unique<CommonStates>(device);
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-# Using this helper to set device state
+## Using this helper to set device state
 
 ```cpp
 deviceContext->OMSetBlendState(states->Opaque(), Colors::Black, 0xFFFFFFFF);
@@ -105,6 +111,10 @@ Remember that ??SetSamplers() actually takes an _array_ of sampler state objects
 All common states work with all feature levels. ``Anisotropic*`` uses a *MaxAnisotropy* of 2 on Feature Level 9.1. On all other feature levels is uses 16 (``D3D11_MAX_MAXANISOTROPY``).
 
 [Direct3D feature levels](https://docs.microsoft.com/windows/win32/direct3d11/overviews-direct3d-11-devices-downlevel-intro)
+
+# Exceptions
+
+Error reporting uses the standard C++ exception ``std::exception``, ``std::invalid_argument``, or ``std::bad_alloc``.
 
 # Remarks
 

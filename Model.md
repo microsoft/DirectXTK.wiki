@@ -52,12 +52,18 @@ Model --o ModelMesh : meshes
 ModelMesh --o ModelMeshPart : meshParts
 ```
 
+```cpp
+class DirectX::Model
+```
+
 # Header
 ```cpp
 #include <Model.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 Model instances can be loaded from either ``.CMO``, ``.SDKMESH``, or ``.VBO`` files, or from custom file formats. The Model loaders take an [[IEffectFactory|EffectFactory]] instance to facilitate the sharing of Effects and textures between models. The default _EffectFactory_ always returns built-in [[BasicEffect]], [[SkinnedEffect]], [[DualTextureEffect]], or [[NormalMapEffect]] instances. The _DGSLEffectFactory_ can be used with ``.CMO`` files to load Visual Studio Shader Designer (DGSL) shaders through [[DGSLEffect]] instances.
 
 Visual Studio 2012 or later include a built-in content pipeline that can generate ``.CMO`` files from an Autodesk ``.FBX``, as well as ``.DDS`` texture files from various bitmap image formats, as part of the build process. See the Visual Studio 3D Starter Kit for details ([Windows 8.1](http://aka.ms/vs3dkitwin), [Windows 8.0](http://aka.ms/vs3dkitwin80)).
@@ -88,7 +94,7 @@ auto ship = Model::CreateFromVBO( device, L"ship.vbo" );
 
 A Model instance also contains a name (a wide-character string) for tracking and application logic. Model can be copied to create a new Model instance which will have shared references to the same set of ModelMesh instances (i.e. a 'shallow' copy).
 
-# Simple drawing
+## Simple drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
 
 ```cpp
@@ -101,7 +107,7 @@ tiny->Draw( context, states, local, view, projection );
 
 There are optional parameters for rendering in wireframe and to provide a custom state override callback.
 
-# Rigid-body animation
+## Rigid-body animation
 There is an overload of **Draw** which takes an array of transformation matrices. The *boneIndex* in each ModelMesh is used to index into this array to combine with the _world_ matrix for positioning. This is typically used for rigid-body animation using [[ModelBone]] data.
 
 ```cpp
@@ -144,7 +150,7 @@ tank->CopyAbsoluteBoneTransforms(nbones, animBones.get(), bones.get());
 tank->Draw(context, states, nbones, bones.get(), world, view, projection);
 ```
 
-# Skinned animation drawing
+## Skinned animation drawing
 The **DrawSkinned** method is used to draw with skinned effects--i.e. with effects that support the [[IEffectSkinning]] interface. This is typically used for skinned animation using [[ModelBone]] data.
 
 ```cpp
@@ -313,6 +319,12 @@ auto ship = Model::CreateFromVBO( device, L"ship.vbo", effect );
 ```
 
 > ``CMO``, ``SDKMESH`` and ``VBO`` are 'uncompressed' formats meaning that all the vertex buffer and index buffer data is the same size on disk as it is in memory. For simple applications, samples, and demos this is perfectly acceptable. For very large models, however, the disk-space usage becomes a concern. For more, see [Compressing assets](https://github.com/microsoft/DirectXTK12/wiki/Compressing-assets).
+
+# Exceptions
+
+Error reporting using standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, or ``std::bad_alloc``.
+
+The mesh file loaders can also throw ``std::overflow_error`` or ``std::system_error``.
 
 # Threading model
 The ModelMeshPart is tied to a device, but not a device context. This means that Model creation/loading is 'free threaded'. Drawing can be done on the immediate context or by a deferred context, but keep in mind device contexts are not 'free threaded'. See [[EffectFactory]] for some additional notes.

@@ -18,6 +18,10 @@ This is a helper for drawing simple geometric shapes including texture coordinat
 
 **Related tutorial:** [[3D shapes]]
 
+```cpp
+class DirectX::GeometricPrimitive
+```
+
 # Header
 ```cpp
 #include <GeometricPrimitive.h>
@@ -344,6 +348,10 @@ In order to support [all feature levels](https://docs.microsoft.com/windows/win3
 Feature Level 9.1 is also limited to a maximum of 65535 primitives in a single draw. This rules out using extremely large numbers for the tessellation factor, although the exact limit depends on the shape implementation.
 
 Note that these shapes tend to duplicate rather than share vertices in order to provide the 'face-normal' lighting expected of sharp geometry.
+
+# Exceptions
+
+Create methods can throw ``std::exception``, ``std::invalid_argument``, ``std::out_of_range``, or ``std::bad_alloc``.
 
 # Threading model
 Each GeometricPrimitive instance only supports drawing from one thread at a time, but you can simultaneously submit primitives on multiple threads if you create a separate GeometricPrimitive instance per Direct3D 11 deferred context.

@@ -7,12 +7,18 @@ This is a native Direct3D 11 implementation of the SpriteBatch helper from XNA G
 
 **Related tutorials:** [[Sprites and textures]], [[More tricks with sprites]], [[Writing custom shaders]]
 
+```cpp
+class DirectX::SpriteBatch
+```
+
 # Header
 ```cpp
 #include <SpriteBatch.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 The SpriteBatch class requires a Direct3D 11 device context for drawing.
 
 ```cpp
@@ -22,7 +28,7 @@ spriteBatch = std::make_unique<SpriteBatch>(deviceContext);
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-# Simple drawing
+## Simple drawing
 
 ```cpp
 spriteBatch->Begin();
@@ -256,6 +262,10 @@ The techniques described in the ``SpriteEffects`` sample for XNA Game Studio als
 The implementation in SpriteBatch uses dynamic vertex buffers with 4 vertices per sprite, which works on all feature levels. The submission maximum batch size (2048) is within the limits of Feature Level 9.1's requirement to use 16-bit indices (``DXGI_FORMAT_R16_UINT``) and the maximum primitives per batch limit of 65535. This is robust and works well for the typical scale of usage for sprite batch.
 
 For more extreme usage scenarios (large particle systems, star fields, etc.), writing a custom sprite implementation is likely the better solution over using SpriteBatch. With Feature Level 9.3, you can make use of instancing, and on Feature Level 10.0+ you can make use of the [geometry shader to implement point-sprites](http://code.msdn.microsoft.com/Direct3D-sprite-sample-2db07382)
+
+# Exceptions
+
+Error reporting using standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::logic_error``, or ``std::bad_alloc``.
 
 # Threading model
 Creation is fully asynchronous, so you can instantiate multiple SpriteBatch instances at the same time on different threads. Each SpriteBatch instance only supports drawing from one thread at a time, but you can simultaneously submit sprites on multiple threads if you create a separate SpriteBatch instance per Direct3D 11 deferred context.

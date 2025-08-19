@@ -5,6 +5,10 @@ This class is part of the [[Model]] hierarchy. The purpose of this class is to b
 
 > ModelMesh uses a collection of ``std::unique_ptr`` instances to ModelMeshPart since submeshes are not typically shared between mesh instances. Submeshes can easily share Direct3D 11 resources (index buffers, vertex buffers, effects, etc.) which are individually reference counted.
 
+```cpp
+class DirectX::ModelMeshPart
+```
+
 # Header
 ```cpp
 #include <Model.h>
@@ -158,3 +162,7 @@ If any ModelMeshPart uses adjacency (i.e. _ModelMeshPart::primitiveType_ equals 
 Keep in mind that there are maximum primitive count limits per ModelMeshPart based on feature level as well (65535 for Feature Level 9.1, 1048575 or Feature Level 9.2 and 9.3, and 4294967295 for Feature Level 10.0 or greater).
 
 Remember that instanced drawing require Feature Level 9.3 or later.
+
+# Exceptions
+
+The `Draw` method can throw ``std::runtime_error``.

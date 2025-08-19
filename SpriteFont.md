@@ -9,12 +9,18 @@ This is a native Direct3D 11 implementation of a bitmap font renderer, similar t
 
 **Related tutorial:** [[Drawing text]]
 
+```cpp
+class DirectX::SpriteFont
+```
+
 # Header
 ```cpp
 #include <SpriteFont.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 The SpriteFont class requires a [[SpriteBatch]] instance and a ``.spritefont`` bitmap file.
 
@@ -30,7 +36,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://wi
 
 > You create one ``SpriteFont`` instance per font style & point-size you want to use to render with. You can use the same ``SpriteBatch`` or use several ``SpriteBatch`` instances if desired. Be sure to read the _Threading model_ notes for [[SpriteBatch]].
 
-# Simple drawing
+## Simple drawing
 
 ```cpp
 spriteBatch->Begin();
@@ -141,6 +147,12 @@ Code for rendering text mixed with the Xbox controller button spritefont, see [[
 The Sprite Font implementation is compatible with all feature levels. The primary limitation is on the size of the sprite sheet texture which should fit into the limits for [known feature levels](https://docs.microsoft.com/windows/win32/direct3d11/overviews-direct3d-11-devices-downlevel-intro) (i.e. to support all feature levels, it should be no larger than 2048 x 2048; if you target feature level 9.3 or later you can use 4096 x 4096, etc.).
 
 > You are of course free to use a larger texture as long as you set your application's minimum supported feature level as appropriate. [[MakeSpriteFont]] will emit warnings if your captured font texture exceeds the various feature level size thresholds.
+
+# Exceptions
+
+Error reporting using standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::system_error``, ``std::overflow_error``, or ``std::bad_alloc``.
+
+``GetLineSpacing`` and ``GetDefaultCharacter``  are marked `noexcept`, and do not throw C++ exceptions.
 
 # Threading model
 

@@ -140,7 +140,6 @@ for( size_t j = 0; j < 128; ++j )
 }
 ```
 
-
 # Xbox-specific
 
 A number of DirectX APIs use the COM parameter pattern of ``(..., REFIID riid, LPVOID *ppv)``. In these cases, the ``IID_PPV_ARGS`` macro is often employed such as the following:
@@ -161,3 +160,10 @@ In order to simplify coding that is portable to both 'stock' PC and 'monolithic'
 
 > Note that ``IID_PPV_ARGS`` is still used on Xbox for COM APIs like the Windows Imaging Component (WIC).
 
+# Exceptions
+
+The ``MapGuard`` ctor can throw ```std:exception```.
+
+The other functions in this header are marked `noexcept`, and do not throw C++ exceptions.
+
+> The ``d3d11.h`` helpers do not throw C++ exceptions, but are old enough they are missing ``noexcept``.
