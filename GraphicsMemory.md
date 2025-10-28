@@ -54,4 +54,4 @@ Allocation of memory resources is fully asynchronous, but should be sync'd once-
 # Platform Notes
 Use of this class is only required for the Xbox One with DirectX 11--it's required for all platforms with [DirectX Tool Kit for DX12](https://github.com/Microsoft/DirectXTK12). If you fail to create the singleton, an exception is thrown when using classes that make use of dynamic memory allocation for constant buffers, dynamic index buffers, and dynamic vertex buffers notably all [[Effects]], [[PrimitiveBatch]], and [[SpriteBatch]].
 
-For other Direct3D 11 platforms including Windows desktop and Universal Windows Platform apps, the use of this class is entirely optional. If created, the class performs a 'no-op' and does nothing. The ``Allocate`` class will always return nullptr.
+For other Direct3D 11 platforms including Windows desktop and Universal Windows Platform apps, the use of this class is entirely optional. If created, the class performs a 'no-op' and does nothing. The ``Allocate`` method will always return nullptr in this case.
