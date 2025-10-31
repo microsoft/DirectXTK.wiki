@@ -12,4 +12,6 @@ This is a list of known released games/projects that make use of _DirectX Tool K
 
 [Frentic](https://www.microsoft.com/en-us/p/frenetic/9ph82x54pqt0) (2002). Gameplay video on [YouTube](https://www.youtube.com/watch?v=hK5uK-H_9uU).
 
+[Bit ESC](https://www.xbox.com/en-us/games/store/bit-esc/9nlfrhpfm4vt) (2025)
+
 > If you have a shipped game that uses _DirectX Tool Kit_ (DX11 or DX12), please file an issue to get it added here. Be sure to include the product link.
