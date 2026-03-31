@@ -49,7 +49,7 @@ using namespace DirectX;
 * [[XWBTool]] - builds ``.xwb`` XACT-style wave banks for use with WaveBank class
 
 # Building
-This code is designed to build with Visual Studio 2019 or later. It requires the Windows SDK (19041) or later for functionality such as the DirectXMath library and the DXGI 1.2 headers.
+This code is designed to build with Visual Studio 2022 or later. It requires the Windows SDK (19041) or later for functionality such as the DirectXMath library and the DXGI 1.2 headers.
 
 These components are designed to work without requiring any content from the DirectX SDK. For details, see [Where is the DirectX SDK?](https://docs.microsoft.com/windows/win32/directx-sdk--august-2009-), [Where is the DirectX SDK (2021 Edition)?](https://aka.ms/dxsdk), and [The Zombie DirectX SDK](https://aka.ms/AA4gfea).
 
@@ -59,6 +59,13 @@ The required Direct3D shaders are built as headers in `Src\Shader\Compiled\*.inc
 # Adding to a VS solution
 ## Using project-to-project references
 In your application's solution, right-click on the Solution and use **Add \ Existing Project...** to add the appropriate ``.vcxproj`` file to your solution.
+
+<table>
+ <tr>
+  <td>DirectXTK_Desktop_2026</td>
+  <td>Windows desktop applications for Windows 10 or later building with VS 2026 Community, Professional or higher with the latest installed Windows SDK.</td>
+ </tr>
+</table>
 
 <table>
  <tr>
@@ -75,26 +82,15 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXTK_GDK_2022</td>
-  <td>Windows 10 and Windows 11 games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Windows 10 and Windows 11 games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a> for x64.</td>
+ </tr>
+ <tr>
+  <td>DirectXTK_GDKW_2022</td>
+  <td>Windows 10 and Windows 11 games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a> for x64 or ARM64.</td>
  </tr>
 </table>
 
-<table>
- <tr>
-  <td>DirectXTK_Desktop_2019</td>
-  <td>Windows desktop applications for Windows 8.1 or later building with VS 2019 Community, Professional or higher with the latest installed Windows SDK.</td>
- </tr>
- <tr>
-  <td>DirectXTK_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10/Windows 11 building with VS 2019 Community, Professional or higher with the latest installed Windows SDK. <I>Uses XAudio 2.9 and <code>Windows.Gaming.Input</code></I></td>
- </tr>
- <tr>
-  <td>DirectXTK_GDK_2019</td>
-  <td>Windows 10 and Windows 11 games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
- </tr>
-</table>
-
-> For VS 2019, use of the [16.11](https://walbourn.github.io/vs-2019-update-11/) is required as all previous versions are no longer supported.
+> For VS 2022, use of the [17.12](https://walbourn.github.io/vs-2022-update-12/) is required as all previous versions are no longer supported.
 
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the DirectXTK project name and click OK. For a Universal Windows Platform (UWP) app or Xbox One solution, you may need to set _Reference Assembly Output_ to false since DirectXTK is a static C++ library and not a WinRT component.
 
@@ -113,10 +109,6 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget
 
 <table>
  <tr>
-  <td><a href="https://www.nuget.org/packages/directxtk_desktop_2019/">directxtk_desktop_2019</a></td>
-  <td>This NuGet is configured for Windows desktop C++ applications building with VS 2019 or VS 2022 Community/Professional or higher. <I>DirectXTK for Audio</I> in this package uses <a href="https://aka.ms/XAudio2Redist">XAudio2Redist</a> to support Windows 8.1 or later.</td>
- </tr>
- <tr>
   <td><a href="https://www.nuget.org/packages/directxtk_desktop_win10/">directxtk_desktop_win10</a></td>
   <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10 / Windows 11 with VS 2022 Community/Professional or higher. <I>DirectXTK for Audio</I> in this package uses XAudio 2.9 in the Windows SDK. <i>This packages includes ARM64 binaries.</i></td>
  </tr>
@@ -131,6 +123,7 @@ You should use the NuGet interface to check for updates if you have an older ver
 ### Archived
 These NuGet packages are no longer supported.
 
+* [Windows desktop app using VS 2019](https://www.nuget.org/packages/directxtk_desktop_2019)
 * [Windows desktop app using VS 2017](https://www.nuget.org/packages/directxtk_desktop_2017)
 * [Windows desktop app using VS 2015](https://www.nuget.org/packages/directxtk_desktop_2015)
 * [Windows desktop app using VS 2013](https://www.nuget.org/packages/directxtk_desktop_2013)
