@@ -26,7 +26,7 @@ std::unique_ptr<GamePad> gamepad;
 gamepad = std::make_unique<GamePad>();
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
 ## Basic use
 **GetState** queries the controller status given a _player_ index. If connected, it returns the status of the buttons (A, B, X, Y, left & right stick, left & right shoulder, back, and start), the directional pad (DPAD), the left & right thumb sticks, and the left & right triggers.
@@ -134,7 +134,7 @@ For example:
 auto state = gamePad->GetState( 0, GamePad::DEAD_ZONE_CIRCULAR );
 ```
 
-See [Shawn's blog](http://www.shawnhargreaves.com/blog/gamepads-suck.html) for details.
+See [Shawn's blog](https://www.shawnhargreaves.com/blog/gamepads-suck.html) for details.
 
 # Application focus
 Unlike mouse or keyboard input on Windows, XInput has 'global' focus when reading the game controller. Therefore, applications should ignore the input when in the background. To implement this, you can call the following method when you lose focus, which will shut off any active vibration and then return 'neutral' data for all connected gamepads.
@@ -238,7 +238,7 @@ Note that subtype capabilities information is somewhat unreliable down-level dep
 
 XInput supports controllers compatible with the Xbox 360 Common Controller for Windows, the Xbox 360 Wireless Receiver for Windows, and the Xbox One Controller.
 
-Vibration settings for the trigger impulse motors (``leftTrigger``, ``rightTrigger``) on the [Xbox One Controller](http://support.xbox.com/en-US/xbox-one/accessories/controller-pc-compatibility) are not supported by XInput--this is supported by ``Windows.Gaming.Input`` APIs. The "View" button is reported as the "Back" button, and the "Menu" button is reported as the "Start" button.
+Vibration settings for the trigger impulse motors (``leftTrigger``, ``rightTrigger``) on the [Xbox One Controller](https://support.xbox.com/en-US/xbox-one/accessories/controller-pc-compatibility) are not supported by XInput--this is supported by ``Windows.Gaming.Input`` APIs. The "View" button is reported as the "Back" button, and the "Menu" button is reported as the "Start" button.
 
 ## GameInput
 For Microsoft GDK, this class is implemented using _GameInput_ interfaces rather than XInput. It is abstracted to return the same structures. Here are a few notes:

@@ -144,7 +144,7 @@ hr = SaveWICTextureToFile( immContext.Get(), backBuffer.Get(),
 
 # sRGB vs. Linear Color Space
 
-With the modern presentation [flip models](http://aka.ms/dxgiflipmodel), you don't actually use ``DXGI_FORMAT_*_SRGB`` with the backbuffer format. You only use it with the render target view if doing gamma-correct rendering. Therefore, when writing ``PNG`` screenshots directly from the swapchain backbuffer you can end up with a washed-out image. You solve this by using the optional parameter _forceSRGB_  to influence the image metadata:
+With the modern presentation [flip models](https://aka.ms/dxgiflipmodel), you don't actually use ``DXGI_FORMAT_*_SRGB`` with the backbuffer format. You only use it with the render target view if doing gamma-correct rendering. Therefore, when writing ``PNG`` screenshots directly from the swapchain backbuffer you can end up with a washed-out image. You solve this by using the optional parameter _forceSRGB_  to influence the image metadata:
 
 ```cpp
 hr = SaveWICTextureToFile( immContext.Get(), backBuffer.Get(),

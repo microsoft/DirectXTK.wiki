@@ -24,7 +24,7 @@ XAudio2 requires COM be initialized as a prerequisite using ``Windows::Foundatio
 hr = CoInitializeEx( nullptr, COINIT_MULTITHREADED );
 ```
 
-All _DirectXTK for Audio_ components require an AudioEngine instance. For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
+All _DirectXTK for Audio_ components require an AudioEngine instance. For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
 ```cpp
 std::unique_ptr<AudioEngine> audEngine;
@@ -154,7 +154,7 @@ Or you can make use of [IMMNotificationClient](https://docs.microsoft.com/window
 
 You can be informed of new audio devices by using the WinRT class DeviceWatcher in the ``Windows.Device.Enumeration`` namespace.
 
-[Device Enumeration Sample](http://code.msdn.microsoft.com/windowsapps/Device-Enumeration-Sample-a6e45169)  
+[Device Enumeration Sample](https://code.msdn.microsoft.com/windowsapps/Device-Enumeration-Sample-a6e45169)  
 [DeviceEnumerationAndPairing](https://github.com/Microsoft/Windows-universal-samples/tree/main/Samples/DeviceEnumerationAndPairing)
 
 # Per-frame processing

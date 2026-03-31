@@ -76,7 +76,7 @@ This effect implements skinning for the DGSL pipeline.
 > In older versions of *DirectX Tool Kit*, skinning was directly implemented by **DGSLEffect** with a ctor parameter. In the current library, the DGSL effect only supports skinning if it's a **SkinnedDGSLEffect** instance.
 
 ## SkinnedEffect
-See [Built-in effects, permutations, and performance](http://www.shawnhargreaves.com/blog/built-in-effects-permutations-and-performance.html) for performance costs of the various shader permutations.
+See [Built-in effects, permutations, and performance](https://www.shawnhargreaves.com/blog/built-in-effects-permutations-and-performance.html) for performance costs of the various shader permutations.
 
 ## SkinnedNormalMapEffect, SkinnedPBREffect
 These built-in effects also support skinning.

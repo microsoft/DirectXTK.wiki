@@ -240,7 +240,7 @@ and the resulting metadata [SpriteSheetSample.txt](https://github.com/Microsoft/
     # Sprite sheet data for MonoGame.
     #
     # To learn how to import these sprites into your MonoGame project visit:
-    # http://www.codeandweb.com/texturepacker/monogame
+    # https://www.codeandweb.com/texturepacker/monogame
     #
     # Sprite sheet: SpriteSheetSample.png (204 x 200)
     # $TexturePacker:SmartUpdate:0368b25d54aeeee939136b8605cf8eb5:68e5ed36fde793856b1138fb021ac1d9:f18d998871cf5eafdd9feca9b014994a$

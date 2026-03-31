@@ -35,7 +35,7 @@ Avoid using Windows "portability" types except when dealing directly with Win32 
 
 # Strongly-typed enum bitmask flags
 
-To provide type-safe bitmask flags, we make use of the ``DEFINE_ENUM_FLAG_OPERATORS`` macro (in winnt.h) to make an enum work as you'd expect for bitmask flags based on recommendations in the [C+ standard](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3485.pdf) under *17.5.2.1.3 Bitmask types*.
+To provide type-safe bitmask flags, we make use of the ``DEFINE_ENUM_FLAG_OPERATORS`` macro (in winnt.h) to make an enum work as you'd expect for bitmask flags based on recommendations in the [C+ standard](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3485.pdf) under *17.5.2.1.3 Bitmask types*.
 
 The impact to client code is minimal, but mostly means you can't pass a ``0`` literal and must use the defined default value like ``WIC_LOADER_DEFAULT``.
 
@@ -59,7 +59,7 @@ See [this blog post](https://walbourn.github.io/modern-c++-bitmask-types/).
 
 # Unicode
 
-The Modern C++ recommendation is to use [UTF-8 Everywhere](http://utf8everywhere.org/) except where specifically interacting with Win32 or Windows Runtime APIs which require converting to ``wchar_t`` (UTF-16LE).
+The Modern C++ recommendation is to use [UTF-8 Everywhere](https://utf8everywhere.org/) except where specifically interacting with Win32 or Windows Runtime APIs which require converting to ``wchar_t`` (UTF-16LE).
 
 * Always explicitly call the "W" or "A" versions of Win32 APIs. Prefer to convert from UTF-8 at the point of call.
 * Do not rely on the macros to select "W" vs. "A", but always build with ``UNICODE`` and ``_UNICODE`` defined for safety.
@@ -105,7 +105,7 @@ if ((sampleRate < XAUDIO2_MIN_SAMPLE_RATE) || (sampleRate > XAUDIO2_MAX_SAMPLE_R
 The _DirectX Toolkit_ library makes extensive use of SAL2 annotations (``_In_``, ``_Outptr_opt_``, etc.) which greatly improves the accuracy of the Visual C++ static code analysis (also known as PREFAST). The standard Windows headers ``#define`` them all to empty strings if not building with ``/analyze``, so they have no effect on code-generation.
 
 # The pImpl idiom
-DirectXTK's implementation makes extensive use of the [pImpl idiom](http://wikipedia.org/wiki/Opaque_pointer). This keeps the public headers slim and minimizes inter-module dependencies.
+DirectXTK's implementation makes extensive use of the [pImpl idiom](https://wikipedia.org/wiki/Opaque_pointer). This keeps the public headers slim and minimizes inter-module dependencies.
 
 ```cpp
 // SpriteBatch.h public header

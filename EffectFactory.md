@@ -101,7 +101,7 @@ std::unique_ptr<PBREffectFactory> fxFactory;
 fxFactory = std::make_unique<PBREffectFactory>( device );
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 ## Creating effects
 Fill out the ``EffectInfo`` structure, then call **CreateEffect** to obtain an [[Effects]] instance. If the _info.name_ string is provided then any already created effect from the factory that has the same name will be returned as a shared instance rather than a new instance created. If there is a name match, then all the other parameters in the ``EffectInfo`` are ignored.
@@ -142,7 +142,7 @@ info.pixelShader = L"lambert.dgsl.cso";
 auto effect = fxFactory->CreateDGSLEffect( info, deviceContext );
 ```
 
-Because Visual Studio Shader Designer (DGSL) ``.DGSL.CSO`` files only support Feature Level 10.0+, the _DGSLEffectFactory_ automatically uses a ``.CSO`` of the same name instead which is assumed to be a manually created fall-back shader compiled for Feature Level 9.x. This is the same technique as is used by the [Visual Studio 3D Starter Kit](http://code.msdn.microsoft.com/windowsapps/Visual-Studio-3D-Starter-455a15f1).
+Because Visual Studio Shader Designer (DGSL) ``.DGSL.CSO`` files only support Feature Level 10.0+, the _DGSLEffectFactory_ automatically uses a ``.CSO`` of the same name instead which is assumed to be a manually created fall-back shader compiled for Feature Level 9.x. This is the same technique as is used by the [Visual Studio 3D Starter Kit](https://code.msdn.microsoft.com/windowsapps/Visual-Studio-3D-Starter-455a15f1).
 
 > You can use the _DGSLEffectFactory_ with ``SDKMESH`` models as long as they include the required TANGENT Information in their vertex decls. These models do not define DGSL pixel shaders as part of their material definition, so these models will always use the default materials (_Unlit_, _Lambert_, or _Phong_).
 

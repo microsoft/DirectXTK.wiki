@@ -1,25 +1,25 @@
 # Channel9
 
-[From XNA to DirectX/DirectXTK, a Bizzy Bee conversion series](http://channel9.msdn.com/coding4fun/blog/From-XNA-to-DirectXDirectXTK-a-Bizzy-Bee-conversion-series)
+[From XNA to DirectX/DirectXTK, a Bizzy Bee conversion series](https://channel9.msdn.com/coding4fun/blog/From-XNA-to-DirectXDirectXTK-a-Bizzy-Bee-conversion-series)
 
 # Shawn Hargreaves Blog
-[Windows Phone 8.1](http://www.shawnhargreaves.com/blog/windows-phone-8-1.html)
+[Windows Phone 8.1](https://www.shawnhargreaves.com/blog/windows-phone-8-1.html)
 
-[DirectXTK now does audio as well as graphics](http://www.shawnhargreaves.com/blog/directxtk-now-does-audio-as-well-as-graphics.html)
+[DirectXTK now does audio as well as graphics](https://www.shawnhargreaves.com/blog/directxtk-now-does-audio-as-well-as-graphics.html)
 
-[DirectXTK now supports loading and drawing 3D models](http://www.shawnhargreaves.com/blog/directxtk-now-supports-loading-and-drawing-3d-models.html)
+[DirectXTK now supports loading and drawing 3D models](https://www.shawnhargreaves.com/blog/directxtk-now-supports-loading-and-drawing-3d-models.html)
 
-[SimpleMath - a simplified wrapper for DirectXMath](http://www.shawnhargreaves.com/blog/simplemath-a-simplified-wrapper-for-directxmath.html)
+[SimpleMath - a simplified wrapper for DirectXMath](https://www.shawnhargreaves.com/blog/simplemath-a-simplified-wrapper-for-directxmath.html)
 
-[DirectX Tool Kit now supports Windows Phone](http://www.shawnhargreaves.com/blog/directx-tool-kit-now-supports-windows-phone-8.html)
+[DirectX Tool Kit now supports Windows Phone](https://www.shawnhargreaves.com/blog/directx-tool-kit-now-supports-windows-phone-8.html)
 
-[DirectXTK PrimitiveBatch helper makes it easy to draw user primitives with D3D11](http://www.shawnhargreaves.com/blog/directxtk-primitivebatch-helper-makes-it-easy-to-draw-user-primitives-with-d3d11.html)
+[DirectXTK PrimitiveBatch helper makes it easy to draw user primitives with D3D11](https://www.shawnhargreaves.com/blog/directxtk-primitivebatch-helper-makes-it-easy-to-draw-user-primitives-with-d3d11.html)
 
-[DirectXTK October 2012 release](http://www.shawnhargreaves.com/blog/directxtk-october-2012-release.html)
+[DirectXTK October 2012 release](https://www.shawnhargreaves.com/blog/directxtk-october-2012-release.html)
 
-[DirectXTK now includes SpriteFont](http://www.shawnhargreaves.com/blog/directxtk-now-includes-spritefont.html)
+[DirectXTK now includes SpriteFont](https://www.shawnhargreaves.com/blog/directxtk-now-includes-spritefont.html)
 
-[SpriteBatch and BasicEffect for C++ Direct3D 11](http://www.shawnhargreaves.com/blog/spritebatch-and-basiceffect-for-c-direct3d-11.html)
+[SpriteBatch and BasicEffect for C++ Direct3D 11](https://www.shawnhargreaves.com/blog/spritebatch-and-basiceffect-for-c-direct3d-11.html)
 
 # DirectX SDK and Games for Windows Blog
 [Where is the DirectX SDK (2021 Edition)?](https://walbourn.github.io/where-is-the-directx-sdk-2021-edition/)

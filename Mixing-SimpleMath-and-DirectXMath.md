@@ -27,7 +27,7 @@ m_proj = XMMatrixPerspectiveFovLH( XM_PI / 4.f,
 
 Many 'handed' _DirectX Tool Kit_ functions take a bool parameter _rhcoords_ that defaults to true. You should pass false when using left-handed view coordinates.
 
-[Right-hand Rule](http://wikipedia.org/wiki/Right-hand_rule)
+[Right-hand Rule](https://wikipedia.org/wiki/Right-hand_rule)
 
 # Constants
 

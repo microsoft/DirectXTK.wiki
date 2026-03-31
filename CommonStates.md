@@ -25,7 +25,7 @@ std::unique_ptr<CommonStates> states;
 states = std::make_unique<CommonStates>(device);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 ## Using this helper to set device state
 
@@ -270,10 +270,10 @@ CD3D11_SAMPLER_DESC desc(D3D11_FILTER_ANISOTROPIC,
 
 # Further reading
 
-[State objects in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/state-objects-in-xna-game-studio-4-0.html)
+[State objects in XNA Game Studio 4.0](https://www.shawnhargreaves.com/blog/state-objects-in-xna-game-studio-4-0.html)
 
-[Premultiplied alpha](http://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
-[Premultiplied alpha and image composition](http://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  
-[Premultiplied alpha in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/premultiplied-alpha-in-xna-game-studio-4-0.html)
+[Premultiplied alpha](https://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
+[Premultiplied alpha and image composition](https://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  
+[Premultiplied alpha in XNA Game Studio 4.0](https://www.shawnhargreaves.com/blog/premultiplied-alpha-in-xna-game-studio-4-0.html)
 
 [Depth sorting alpha blended objects](https://shawnhargreaves.com/blog/depth-sorting-alpha-blended-objects.html)

@@ -24,11 +24,11 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXTK_GDK_2022</td>
-  <td>Windows 10 and Windows 11 games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a> for x64.</td>
+  <td>Windows 10 and Windows 11 games building with VS 2022 using the <a href="https://aka.ms/gamedevdocs">Microsoft GDK</a> for x64.</td>
  </tr>
  <tr>
   <td>DirectXTK_GDKW_2022</td>
-  <td>Windows 10 and Windows 11 games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a> for x64 or ARM64.</td>
+  <td>Windows 10 and Windows 11 games building with VS 2022 using the <a href="https://aka.ms/gamedevdocs">Microsoft GDK</a> for x64 or ARM64.</td>
  </tr>
 </table>
 

@@ -59,7 +59,7 @@ std::unique_ptr<DualTextureEffect> effect;
 effect = std::make_unique<DualTextureEffect>(device);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 # Interfaces
 
@@ -109,4 +109,4 @@ This effect requires a texture sampler in both slots 0 and 1. [[GeometricPrimiti
 
 # Further reading
 
-[DualTextureEffect]( http://www.shawnhargreaves.com/blog/dualtextureeffect.html)  
+[DualTextureEffect]( https://www.shawnhargreaves.com/blog/dualtextureeffect.html)  

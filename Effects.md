@@ -107,7 +107,7 @@ std::unique_ptr<BasicEffect> effect;
 effect = std::make_unique<BasicEffect>(device);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 ## Set effect parameters
 
@@ -267,9 +267,9 @@ The built-in effects make use of the following states:
 
 # Further reading
 
-[New built-in effects in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/new-built-in-effects-in-xna-game-studio-4-0.html)
+[New built-in effects in XNA Game Studio 4.0](https://www.shawnhargreaves.com/blog/new-built-in-effects-in-xna-game-studio-4-0.html)
 
-[Built-in effects, permutations, and performance](http://www.shawnhargreaves.com/blog/built-in-effects-permutations-and-performance.html)
+[Built-in effects, permutations, and performance](https://www.shawnhargreaves.com/blog/built-in-effects-permutations-and-performance.html)
 
 [HLSL, FXC, and D3DCompile](https://walbourn.github.io/hlsl-fxc-and-d3dcompile/)
 

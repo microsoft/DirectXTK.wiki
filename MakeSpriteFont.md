@@ -121,7 +121,7 @@ If you are wanting to render an 'extended ASCII' string with SpriteFont, you nee
     /characterregion:0x2588 /characterregion:0x258C /characterregion:0x2590-0x2593
     /characterregion:0x25A0 consolas.spritefont
 
-[ASCII Extended PC](http://ascii-table.com/ascii-extended-pc-list.php)
+[ASCII Extended PC](https://ascii-table.com/ascii-extended-pc-list.php)
 
 # Feature Levels
 
@@ -133,4 +133,4 @@ To aid in debugging, here is a [simple console program](https://raw.githubuserco
 
 # Further reading
 
-[Knapsack problem](http://wikipedia.org/wiki/Knapsack_problem)
+[Knapsack problem](https://wikipedia.org/wiki/Knapsack_problem)

@@ -199,4 +199,4 @@ To support Windows phone, you need feature level 9.3, and to target Surface RT y
 DirectX Tool Kit docs [[Effects]]  
 [Using 3-D Assets in Your Game or App](https://docs.microsoft.com/visualstudio/designers/using-3-d-assets-in-your-game-or-app)  
 [Working with Shaders](https://docs.microsoft.com/visualstudio/designers/working-with-shaders)  
-[Visual Studio 3D Starter Kit (Windows 8.1)](http://aka.ms/vs3dkitwin)
+[Visual Studio 3D Starter Kit (Windows 8.1)](https://aka.ms/vs3dkitwin)

@@ -260,7 +260,7 @@ DDSTextureLoader performs no run-time conversions. Therefore, it only loads DDS 
 | D3DFMT_A32B32G32R32F | DXGI_FORMAT_R32G32B32A32_FLOAT |
 | "DX10" | DDS_HEADER_DXT10.dxgiFormat |
 
-If there is not a direct mapping to a DXGI supported format, the function fails. You can make use of the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) or ``texconv`` tool to convert legacy Direct3D9 ``.DDS`` files to a supported format. Legacy formats which require conversion include:
+If there is not a direct mapping to a DXGI supported format, the function fails. You can make use of the [DirectXTex library](https://go.microsoft.com/fwlink/?LinkId=248926) or ``texconv`` tool to convert legacy Direct3D9 ``.DDS`` files to a supported format. Legacy formats which require conversion include:
 
 | D3DFMT | Notes |
 |--------|-------|
@@ -420,7 +420,7 @@ This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
 
 [Direct3D Feature Levels](https://aka.ms/Apsgrj)
 
-[Linear-Space Lighting (i.e. Gamma)](http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/)
+[Linear-Space Lighting (i.e. Gamma)](https://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/)
 
 [Chapter 24. The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear), GPU Gems 3
 

@@ -26,7 +26,7 @@ std::unique_ptr<SpriteBatch> spriteBatch;
 spriteBatch = std::make_unique<SpriteBatch>(deviceContext);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 ## Simple drawing
 
@@ -58,10 +58,10 @@ When drawing scenes with multiple depth layers, ``SpriteSortMode_BackToFront`` o
 
 Multiple SpriteBatch instances are lightweight. It is reasonable to  create several, Begin them at the same time with different sort modes, submit sprites to different batches in arbitrary orders as you traverse a scene, then End the batches in whatever order you want these groups of sprites to be drawn.
 
-[SpriteBatch and SpriteSortMode](http://www.shawnhargreaves.com/blog/spritebatch-and-spritesortmode.html)  
-[SpriteBatch sorting part 2](http://www.shawnhargreaves.com/blog/spritebatch-sorting-part-2.html)  
-[Return of the SpriteBatch: sorting part 3](http://www.shawnhargreaves.com/blog/return-of-the-spritebatch-sorting-part-3.html)  
-[SpriteSortMode.Immediate in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/spritesortmode-immediate-in-xna-game-studio-4-0.html)
+[SpriteBatch and SpriteSortMode](https://www.shawnhargreaves.com/blog/spritebatch-and-spritesortmode.html)  
+[SpriteBatch sorting part 2](https://www.shawnhargreaves.com/blog/spritebatch-sorting-part-2.html)  
+[Return of the SpriteBatch: sorting part 3](https://www.shawnhargreaves.com/blog/return-of-the-spritebatch-sorting-part-3.html)  
+[SpriteSortMode.Immediate in XNA Game Studio 4.0](https://www.shawnhargreaves.com/blog/spritesortmode-immediate-in-xna-game-studio-4-0.html)
 
 # Alpha blending
 Alpha blending defaults to using premultiplied alpha. To make use of 'straight' alpha textures, provide a blend state object to Begin.
@@ -248,10 +248,10 @@ The [[SpriteSheet]] class demonstrates drawing sprites from a sprite sheet (aka 
 ## Post processing effects
 The techniques described for XNA Game Studio will work with the C++ SpriteBatch.
 
-[Bloom on Windows Phone]( http://www.shawnhargreaves.com/blog/bloom-on-windows-phone.html)  
-[Postprocessing effects on WP7, Part I](http://www.catalinzima.com/2012/10/postprocessing-effects-on-wp7-part-i/)  
-[Postprocessing effects on WP7, Part II](http://www.catalinzima.com/2012/10/postprocessing-effects-on-wp7-part-ii/)  
-[Postprocessing effects on WP7, Part III](http://www.catalinzima.com/2012/10/postprocessing-effects-on-wp7-part-iii/)  
+[Bloom on Windows Phone]( https://www.shawnhargreaves.com/blog/bloom-on-windows-phone.html)  
+[Postprocessing effects on WP7, Part I](https://www.catalinzima.com/2012/10/postprocessing-effects-on-wp7-part-i/)  
+[Postprocessing effects on WP7, Part II](https://www.catalinzima.com/2012/10/postprocessing-effects-on-wp7-part-ii/)  
+[Postprocessing effects on WP7, Part III](https://www.catalinzima.com/2012/10/postprocessing-effects-on-wp7-part-iii/)  
 
 > For Direct3D Feature Level 10.0 or better hardware, these are better done using [[PostProcess]]
 
@@ -261,7 +261,7 @@ The techniques described in the ``SpriteEffects`` sample for XNA Game Studio als
 # Feature Level Notes
 The implementation in SpriteBatch uses dynamic vertex buffers with 4 vertices per sprite, which works on all feature levels. The submission maximum batch size (2048) is within the limits of Feature Level 9.1's requirement to use 16-bit indices (``DXGI_FORMAT_R16_UINT``) and the maximum primitives per batch limit of 65535. This is robust and works well for the typical scale of usage for sprite batch.
 
-For more extreme usage scenarios (large particle systems, star fields, etc.), writing a custom sprite implementation is likely the better solution over using SpriteBatch. With Feature Level 9.3, you can make use of instancing, and on Feature Level 10.0+ you can make use of the [geometry shader to implement point-sprites](http://code.msdn.microsoft.com/Direct3D-sprite-sample-2db07382)
+For more extreme usage scenarios (large particle systems, star fields, etc.), writing a custom sprite implementation is likely the better solution over using SpriteBatch. With Feature Level 9.3, you can make use of instancing, and on Feature Level 10.0+ you can make use of the [geometry shader to implement point-sprites](https://code.msdn.microsoft.com/Direct3D-sprite-sample-2db07382)
 
 # Exceptions
 
@@ -321,12 +321,12 @@ spriteBatch->SetViewport(viewPort);
 ```
 
 # Further reading
-[SpriteBatch and BasicEffect for C++ Direct3D 11](http://www.shawnhargreaves.com/blog/spritebatch-and-basiceffect-for-c-direct3d-11.html)
+[SpriteBatch and BasicEffect for C++ Direct3D 11](https://www.shawnhargreaves.com/blog/spritebatch-and-basiceffect-for-c-direct3d-11.html)
 
-[Premultiplied alpha](http://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
-[Premultiplied alpha and image composition](http://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  
-[Premultiplied alpha in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/premultiplied-alpha-in-xna-game-studio-4-0.html)
+[Premultiplied alpha](https://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
+[Premultiplied alpha and image composition](https://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  
+[Premultiplied alpha in XNA Game Studio 4.0](https://www.shawnhargreaves.com/blog/premultiplied-alpha-in-xna-game-studio-4-0.html)
 
-[SpriteBatch and custom blend modes](http://www.shawnhargreaves.com/blog/spritebatch-and-custom-blend-modes.html)
+[SpriteBatch and custom blend modes](https://www.shawnhargreaves.com/blog/spritebatch-and-custom-blend-modes.html)
 
-[Is SpriteBatch Turing complete?](http://www.shawnhargreaves.com/blog/is-spritebatch-turing-complete.html)
+[Is SpriteBatch Turing complete?](https://www.shawnhargreaves.com/blog/is-spritebatch-turing-complete.html)

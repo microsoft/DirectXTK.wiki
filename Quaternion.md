@@ -94,13 +94,13 @@ Quaternion can freely convert to and from a ``XMFLOAT4`` and ``XMVECTOR``.
 # Further Reading
 [Quaternions and spatial rotation](https://wikipedia.org/wiki/Quaternions_and_spatial_rotation)  
 
-Jonathan Blow, "Understanding Slerp, Then Not Using It", The Inner Product, April 2004 [link](http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/)
+Jonathan Blow, "Understanding Slerp, Then Not Using It", The Inner Product, April 2004 [link](https://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/)
 
-David Eberly, "Quaternion Algebra and Calculus" [link](http://www.geometrictools.com/Documentation/Quaternions.pdf)
+David Eberly, "Quaternion Algebra and Calculus" [link](https://www.geometrictools.com/Documentation/Quaternions.pdf)
 
 Sam Melax, "The Shortest Arc Quaternion", Game Programming Gems, Charles River Media (2000).
 
-Ken Shoemake, "Quaternions", Department of Computer and Information Science, University of Pennsylvania [link](http://www.cs.ucr.edu/~vbz/resources/quatut.pdf)
+Ken Shoemake, "Quaternions", Department of Computer and Information Science, University of Pennsylvania [link](https://www.cs.ucr.edu/~vbz/resources/quatut.pdf)
 
 # See also
 

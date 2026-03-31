@@ -12,7 +12,7 @@ Source assets for models are often stored in Autodesk FBX, Wavefront OBJ, or sim
 
 Visual Studio has a built-in system for converting a Wavefront OBJ or Autodesk FBX as part of the build process to a CMO, which you can read about [here](https://docs.microsoft.com/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
 
-For this tutorial, we will make of use of the [DirectXMesh](http://go.microsoft.com/fwlink/?LinkID=324981) **meshconvert** command-line tool.  Start by saving [cup._obj](https://github.com/Microsoft/DirectXTK/wiki/media/cup._obj), [cup.mtl](https://github.com/Microsoft/DirectXTK/wiki/media/cup.mtl), and [cup.jpg](https://github.com/Microsoft/DirectXTK/wiki/images/cup.jpg) into your new project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "cup.jpg" and click "OK".
+For this tutorial, we will make of use of the [DirectXMesh](https://go.microsoft.com/fwlink/?LinkID=324981) **meshconvert** command-line tool.  Start by saving [cup._obj](https://github.com/Microsoft/DirectXTK/wiki/media/cup._obj), [cup.mtl](https://github.com/Microsoft/DirectXTK/wiki/media/cup.mtl), and [cup.jpg](https://github.com/Microsoft/DirectXTK/wiki/images/cup.jpg) into your new project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "cup.jpg" and click "OK".
 
 1. Download the [Meshconvert.exe](https://github.com/microsoft/DirectXMesh/releases/latest/download/meshconvert.exe) from the _DirectXMesh_ site save the EXE into your project's folder.
 1. Open a Command Prompt and then change to your project's folder.
@@ -29,7 +29,7 @@ Then from the top menu in Visual Studio select **Project** / **Add Existing Item
 
 ## Technical notes
 * The switch ``-cmo`` selects the Visual Studio Compiled Mesh Object runtime format as the output. The **meshconvert** command-line tool also supports ``-sdkmesh``, ``-sdkmesh2``, and ``-vbo``. See [Geometry formats](https://directxmesh.codeplex.com/wikipage?title=Geometry%20formats) for more information.
-* The switch ``-nodds`` causes any texture file name references in the material information of the source file to stay in their original file format (such as ``.png`` or ``.jpg``). Otherwise, it assumes you will be converting all the needed texture files to a ``.dds`` which can be done via [DirectXTex](http://go.microsoft.com/fwlink/?LinkId=248926) **texconv** command-line tool.
+* The switch ``-nodds`` causes any texture file name references in the material information of the source file to stay in their original file format (such as ``.png`` or ``.jpg``). Otherwise, it assumes you will be converting all the needed texture files to a ``.dds`` which can be done via [DirectXTex](https://go.microsoft.com/fwlink/?LinkId=248926) **texconv** command-line tool.
 * The switch ``--flip-z`` inverts the z axis. Since [[SimpleMath]] and these tutorials assume we are using _right-handed viewing coordinates_ and the model was created using _left-handed viewing coordinates_ we have to flip them to get the text in the texture to appear correctly.
 * The switch `-y` indicates that it is ok to overwrite the output file in case you run it multiple times.
 
@@ -170,7 +170,7 @@ Build and run to get our cup with a colored light, per-pixel rather than vertex 
 ## Technical notes
 Here we've made use to two C++ concepts:
 * The ``dynamic_cast`` operator allows us to safely determine if an effect in the model supports [[lighting|IEffectLights]] and/or [[fog|IEffectFog]] using the C++ run-time type checking. If the [[IEffect]] instance does not support the desired interface, the cast returns a nullptr and our code will skip those settings.
-* This also used a _lambda function_ (aka anonymous function) of the form ``[](IEffect* effect){ ... }`` which is a [new C++11 syntax](http://en.cppreference.com/w/cpp/language/lambda). We could have used a C-style call-back function, but this syntax is more direct.
+* This also used a _lambda function_ (aka anonymous function) of the form ``[](IEffect* effect){ ... }`` which is a [new C++11 syntax](https://en.cppreference.com/w/cpp/language/lambda). We could have used a C-style call-back function, but this syntax is more direct.
 
 # Using DGSL shaders for the model
 

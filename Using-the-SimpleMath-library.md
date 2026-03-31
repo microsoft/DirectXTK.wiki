@@ -7,7 +7,7 @@ This lesson introduces the reader to the SimpleMath game and graphics math libra
 
 The *DirectX Tool Kit* tutorials assume a basic understanding of the classic "world -> view -> projection" [graphics pipeline](https://wikipedia.org/wiki/Graphics_pipeline), [transformation matricies](https://wikipedia.org/wiki/Transformation_matrix), and in particular the classic [affine transformations](https://wikipedia.org/wiki/Affine_transformation) of *translation*, *scaling*, and *rotation*.
 
-A great resource for learning more about the essential math of graphics programming, see [Essential Math for Games Programmers](http://www.essentialmath.com/).
+A great resource for learning more about the essential math of graphics programming, see [Essential Math for Games Programmers](https://www.essentialmath.com/).
 
 # Coordinate system
 Consistent with the original XNA Game Framework C# math library, SimpleMath assumes a [right-handed](https://wikipedia.org/wiki/Right-hand_rule) coordinate system, with the positive z-axis pointing toward the observer when the positive x-axis is pointing to the right, and the positive y-axis is pointing up.
@@ -126,7 +126,7 @@ A 32-bit floating-point number ranges from ``–3.402823e38`` to ``+3.402823e38`
 # Further reading
 DirectX Tool Kit docs [[SimpleMath]]  
 
-[SimpleMath - a simplified wrapper for DirectXMath](http://www.shawnhargreaves.com/blog/simplemath-a-simplified-wrapper-for-directxmath.html)
+[SimpleMath - a simplified wrapper for DirectXMath](https://www.shawnhargreaves.com/blog/simplemath-a-simplified-wrapper-for-directxmath.html)
 
 [DirectXMath](https://github.com/Microsoft/DirectXMath/wiki) project wiki
 

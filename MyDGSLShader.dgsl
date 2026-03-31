@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<DirectedGraph DgslVersion="3" xmlns="http://schemas.microsoft.com/vs/2009/dgml">
+<DirectedGraph DgslVersion="3" xmlns="https://schemas.microsoft.com/vs/2009/dgml">
   <Nodes>
     <Node Category="Element" Group="Expanded" Id="Microsoft.VisualStudio.DSD.Root[1]" Label="Root" LabelResId="3300" TypeId="Microsoft.VisualStudio.DSD.Root" />
     <Node Category="Trait" Data="False" DataType="Bool" Id="Microsoft.VisualStudio.DSD.Root[1].PropertyWindowShowElementName" Label="PropertyWindowShowElementName" LabelResId="PropertyWindowShowElementName" />

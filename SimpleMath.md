@@ -215,7 +215,7 @@ It is fairly easy to use SimpleMath in place of BasicMath, but keep in mind that
 * float4
 * float4x4
 
-If you like the HLSL-like type names, you could use SimpleMath in place of BasicMath.h by adding a [type alias](http://en.cppreference.com/w/cpp/language/type_alias):
+If you like the HLSL-like type names, you could use SimpleMath in place of BasicMath.h by adding a [type alias](https://en.cppreference.com/w/cpp/language/type_alias):
 
 ```cpp
 using float2 = DirectX::SimpleMath::Vector2;
@@ -270,4 +270,4 @@ If you are looking for an equivalent to the D3DXmath ``D3DXCreateMatrixStack`` /
 # Further Reading
 [DirectXMath](https://github.com/Microsoft/DirectXMath/wiki) project wiki
 
-[SimpleMath - a simplified wrapper for DirectXMath]( http://www.shawnhargreaves.com/blog/simplemath-a-simplified-wrapper-for-directxmath.html)
+[SimpleMath - a simplified wrapper for DirectXMath]( https://www.shawnhargreaves.com/blog/simplemath-a-simplified-wrapper-for-directxmath.html)

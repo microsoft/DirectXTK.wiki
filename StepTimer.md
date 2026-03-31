@@ -86,5 +86,5 @@ Ticks are stored in unsigned 64-bit integers and second values are stored in ``d
 [StepTimer.h](https://raw.githubusercontent.com/walbourn/directx-vs-templates/main/d3d12game_win32_dr/StepTimer.h)
 
 # Further reading
-[Understanding GameTime](http://www.shawnhargreaves.com/blog/understanding-gametime.html)  
+[Understanding GameTime](https://www.shawnhargreaves.com/blog/understanding-gametime.html)  
 [Understanding Game Time Revisited](https://walbourn.github.io/understanding-game-time-revisited/)  
