@@ -9,7 +9,7 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 * From the drop-down menu, select **Project** / **Manage NuGet Packages...**
 * Select "Browse" on the top tab, and make sure the _Package source_ is set to "nuget.org"
 * In the text search field type "DirectXTK" and hit enter to search for the packages
-* Select the package with the id  **[directxtk_desktop_2019](https://www.nuget.org/packages/directxtk_desktop_2019/)** for Windows 8.1, **[directxtk_desktop_win10](https://www.nuget.org/packages/directxtk_desktop_win10/)** for Windows 10 or Windows 11, or **[directxtk_uwp](https://www.nuget.org/packages/directxtk_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
+* Select the package with the id  **[directxtk_desktop_win10](https://www.nuget.org/packages/directxtk_desktop_win10/)** or **[directxtk_uwp](https://www.nuget.org/packages/directxtk_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
 * Select "Install"
 * When finished, close the NuGet Manager
 
@@ -17,7 +17,7 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 
 You can check for updates to the NuGet package by selecting "Updates/All" in the left-hand tree view. If there are updates, select the "DirectX Tool Kit" package, and click on "Update".
 
-> **directxtk_desktop_2019** supports both VS 2019 and VS 2022 as well since they are [binary compatible](https://docs.microsoft.com/cpp/porting/binary-compat-2015-2017). For **directxtk_desktop_win10** or **directxtk_uwp**, use Visual Studio 2022.
+> **directxtk12_desktop_win10** supports both VS 2022 and VS 2026 since they are [binary compatible](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017?view=msvc-170).
 
 # vc Package Manager (VCPKG)
 
@@ -53,7 +53,7 @@ Another option is to use Visual Studio's [project-to-project references](https:/
 
 ![Additional Includes](https://github.com/Microsoft/DirectXTK/wiki/images/AdditionalIncludes.png)
 
-For more information see [[DirectXTK]] under _Adding to a VS solution_.
+For more information see [[Integration]] under _Adding to a VS solution_.
 
 > For Xbox One XDK apps, you have to use project-to-project references instead of NuGet to ensure the built library matches the XDK edition specific headers and shader generation.
 
