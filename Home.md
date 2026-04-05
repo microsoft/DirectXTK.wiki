@@ -4,7 +4,7 @@ https://go.microsoft.com/fwlink/?LinkId=248929
 
 [![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXTK/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXTK?style=for-the-badge)](https://github.com/microsoft/DirectXTK/releases/latest)
 
-[![Nuget UWP](https://img.shields.io/nuget/dt/directxtk_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk_uwp/) [![Nuget Win32](https://img.shields.io/nuget/dt/directxtk_desktop_2019?label=NuGet%20%28Win32%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk_desktop_2019/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxtk_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk_desktop_win10/)
+[![Nuget UWP](https://img.shields.io/nuget/dt/directxtk_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk_uwp/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxtk_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk_desktop_win10/)
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK?style=for-the-badge) ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTK?style=for-the-badge)
 
@@ -55,8 +55,8 @@ A version of _DirectX Tool Kit for DirectX 12_ is available on [GitHub](https://
 # NuGet
 
 DirectX Tool Kit is also available from the NuGet Gallery:
-- [Windows desktop app using VS 2022 for Windows 10](https://www.nuget.org/packages/directxtk_desktop_win10/) *includes ARM64*
-- [Universal Windows Platform apps using VS 2019 or VS 2022](https://www.nuget.org/packages/directxtk_uwp/)
+- [Windows desktop app using VS 2022 or VS 2026 for Windows 10](https://www.nuget.org/packages/directxtk_desktop_win10/) *includes ARM64*
+- [Universal Windows Platform apps using VS 2022](https://www.nuget.org/packages/directxtk_uwp/)
 
 # vcpkg C++ Package Manager
 
