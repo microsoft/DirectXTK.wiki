@@ -192,7 +192,7 @@ Care needs to be taken to ensure that any referenced WaveBank is not deleted whi
 
 # Remarks
 
-The **GetPrivateData** method is used by the implementation and should not be used by client applications.
+The **GetPrivateData** method is used by the implementation and should not be used by client applications. All behavior of this method is subject to change.
 
 # Content support
 XAudio 2.9 on Windows 10/Windows 11 and XAudio2Redist supports PCM, ADPCM, and xWMA.
