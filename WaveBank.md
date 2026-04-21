@@ -190,6 +190,10 @@ Properties methods are marked `noexcept`, and do not throw C++ exceptions.
 
 Care needs to be taken to ensure that any referenced WaveBank is not deleted while a source voice is actively playing back content from it or has pending buffers referencing it.
 
+# Remarks
+
+The **GetPrivateData** method is used by the implementation and should not be used by client applications.
+
 # Content support
 XAudio 2.9 on Windows 10/Windows 11 and XAudio2Redist supports PCM, ADPCM, and xWMA.
 
