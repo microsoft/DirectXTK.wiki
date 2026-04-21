@@ -11,6 +11,14 @@ See [[SpriteFont]]
 
 **Related tutorial:** [[Drawing text]]
 
+# Installation
+
+```
+winget install Microsoft.DirectX.ToolKit.MakeSpriteFont
+```
+
+> MakeSpriteFont can be built from source in this project as well.
+
 # TrueType
 Open a Command Prompt, and change to the directory containing ``MakeSpriteFont.exe`` (i.e. ``...\DirectXTK\MakeSpriteFont\bin\Release``)
 
