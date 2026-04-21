@@ -11,6 +11,14 @@ See [[Audio]], [[WaveBank]]
 
 **Related tutorial**: [[Making use of wave banks]]
 
+# Installation
+
+```
+winget install Microsoft.DirectX.ToolKit.XWBTool
+```
+
+> xwbtool can be built from source in this project as well.
+
 # Synax
 
 ``xwbtool.exe`` uses the following command syntax:
