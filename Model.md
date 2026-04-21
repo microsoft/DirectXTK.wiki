@@ -294,14 +294,46 @@ See [Geometry formats](https://github.com/Microsoft/DirectXMesh/wiki/Geometry-fo
 ## SDKMESH
 The ``.SDKMESH`` [Samples Content Exporter](https://aka.ms/dxsdkcontentexporter) uses Autodesk FBX 2013.3.1 or later.
 
+```cpp
+static std::unique_ptr<Model> CreateFromSDKMESH(
+    ID3D11Device* device,
+    const uint8_t* meshData, size_t dataSize,
+    IEffectFactory& fxFactory,
+    ModelLoaderFlags flags = ModelLoader_Clockwise);
+    // There is a std::byte* overload for C++17 as well
+
+static std::unique_ptr<Model> CreateFromSDKMESH(
+    ID3D11Device* device,
+    const wchar_t* szFileName,
+    IEffectFactory& fxFactory,
+    ModelLoaderFlags flags = ModelLoader_Clockwise);
+```
+
 ## CMO
-The VS 2012 and 2013 ``.CMO`` exporter uses Autodesk FBX 2013.1. VS 2015 uses Autodesk FBX 2015.1. Recommended settings for exporting an FBX as a CMO include:
+The VS 2012 and 2013 ``.CMO`` exporter uses Autodesk FBX 2013.1. VS 2015 uses Autodesk FBX 2015.1. VS 2022 17.9.3 removed this feature. Recommended settings for exporting an FBX as a CMO include:
 
 * Geometry: Smoothing Groups, TurboSmooth, Convert Deforming Dummies to Bones, Preserve edge orientation
 * Animation: Bake Animation (Start=0, End=100, Step=1), Deformations, Skins, Morphs
 * Units: Automatic
 * Axis conversion: Y-up
 * FBX File Format: Binary, FBX 2013
+
+```cpp
+static std::unique_ptr<Model> CreateFromCMO(
+    ID3D11Device* device,
+    const uint8_t* meshData, size_t dataSize,
+    IEffectFactory& fxFactory,
+    ModelLoaderFlags flags = ModelLoader_CounterClockwise,
+    size_t* animsOffset = nullptr);
+    // There is a std::byte* overload for C++17 as well
+
+static std::unique_ptr<Model> CreateFromCMO(
+    ID3D11Device* device,
+    const wchar_t* szFileName,
+    IEffectFactory& fxFactory,
+    ModelLoaderFlags flags = ModelLoader_CounterClockwise,
+    size_t* animsOffset = nullptr);
+```
 
 ## VBO
 A ``.VBO`` file does not contain any material or attribute information. The loader will create a default untextured BasicEffect when loading the model, or you can provide your own instance to use:
@@ -316,6 +348,21 @@ effect->SetTexture(defaultTex.Get());
 effect->SetEnvironmentMap(cubeMap.Get());
 
 auto ship = Model::CreateFromVBO( device, L"ship.vbo", effect );
+```
+
+```cpp
+static std::unique_ptr<Model> CreateFromVBO(
+    ID3D11Device* device,
+    const uint8_t* meshData, size_t dataSize,
+    std::shared_ptr<IEffect> ieffect = nullptr,
+    ModelLoaderFlags flags = ModelLoader_Clockwise);
+    // There is a std::byte* overload for C++17 as well
+
+static std::unique_ptr<Model> CreateFromVBO(
+    ID3D11Device* device,
+    const wchar_t* szFileName,
+    std::shared_ptr<IEffect> ieffect = nullptr,
+    ModelLoaderFlags flags = ModelLoader_Clockwise);
 ```
 
 > ``CMO``, ``SDKMESH`` and ``VBO`` are 'uncompressed' formats meaning that all the vertex buffer and index buffer data is the same size on disk as it is in memory. For simple applications, samples, and demos this is perfectly acceptable. For very large models, however, the disk-space usage becomes a concern. For more, see [Compressing assets](https://github.com/microsoft/DirectXTK12/wiki/Compressing-assets).
