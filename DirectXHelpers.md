@@ -51,9 +51,15 @@ public:
         unsigned int mapFlags );
     ~MapGuard();
     uint8_t* get() const;
-    uint8_t* get(size_t slice) const;
-    uint8_t* scanline(size_t row) const;
-    uint8_t* scanline(size_t slice, size_t row) const;
+    uint8_t* get(size_t slice) const noexcept;
+    uint8_t* scanline(size_t row) const noexcept;
+    uint8_t* scanline(size_t slice, size_t row) const noexcept;
+
+    template<typename T>
+    void copy(T const* data, size_t count) noexcept;
+
+    template<typename T>
+    void copy(T const& data) noexcept;
 }
 ```
 
