@@ -66,7 +66,7 @@ class DirectX::Model
 ## Initialization
 Model instances can be loaded from either ``.CMO``, ``.SDKMESH``, or ``.VBO`` files, or from custom file formats. The Model loaders take an [[IEffectFactory|EffectFactory]] instance to facilitate the sharing of Effects and textures between models. The default _EffectFactory_ always returns built-in [[BasicEffect]], [[SkinnedEffect]], [[DualTextureEffect]], or [[NormalMapEffect]] instances. The _DGSLEffectFactory_ can be used with ``.CMO`` files to load Visual Studio Shader Designer (DGSL) shaders through [[DGSLEffect]] instances.
 
-Visual Studio 2012 or later include a built-in content pipeline that can generate ``.CMO`` files from an Autodesk ``.FBX``, as well as ``.DDS`` texture files from various bitmap image formats, as part of the build process. See the Visual Studio 3D Starter Kit for details ([Windows 8.1](https://aka.ms/vs3dkitwin), [Windows 8.0](https://aka.ms/vs3dkitwin80)).
+Visual Studio 2012 - Visual Studio 2022 (17.9.2) include a built-in content pipeline that can generate ``.CMO`` files from an Autodesk ``.FBX``, as well as ``.DDS`` texture files from various bitmap image formats, as part of the build process. See the Visual Studio 3D Starter Kit for details ([Windows 8.1](https://aka.ms/vs3dkitwin), [Windows 8.0](https://aka.ms/vs3dkitwin80)).
 
 ```cpp
 m_fx = std::make_unique<DGSLEffectFactory>(device);
