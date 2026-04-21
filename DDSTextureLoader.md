@@ -81,7 +81,7 @@ These versions provide explicit control over the created resource's usage, bindi
 
 * For auto-gen mipmaps, the default binding flags are ``D3D11_BIND_SHADER_RESOURCE`` | ``D3D11_BIND_RENDER_TARGET`` and miscellaneous flags is set to ``D3D11_RESOURCE_MISC_GENERATE_MIPS``.
 
-There is also a _loadFlags_ parameter. The flags are ``DDS_LOADER_DEFAULT``, ``DDS_LOADER_FORCE_SRGB``, and ``DDS_LOADER_IGNORE_SRGB``.
+There is also a _loadFlags_ parameter. The flags are ``DDS_LOADER_DEFAULT``, ``DDS_LOADER_FORCE_SRGB``, ``DDS_LOADER_IGNORE_SRGB``, and ``DDS_LOADER_IGNORE_MIPS``.
 
 Note that the _maxsize_ parameter is not at the end of the parameter list like it is in the non-Ex version.
 
