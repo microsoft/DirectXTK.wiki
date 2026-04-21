@@ -237,7 +237,9 @@ printf( "\nPlaying: %zu / %zu; Instances %zu; Voices %zu / %zu / %zu / %zu;"
 
 * **GetChannelMask**: Returns the output channel mask
 
-* **GetOutputChannels**: Returns the number of output channels
+* **GetOutputSampleRate**: Returns the sample rate going into the mastering voice
+
+* **GetOutputChannels**: Returns the number of output channels going into the mastering voice
 
 * **IsAudioDevicePresent**: Returns true if the audio graph is operating normally, false if in 'silent mode'
 
