@@ -247,6 +247,7 @@ For Microsoft GDK, this class is implemented using _GameInput_ interfaces rather
 * ``MAX_PLAYER_COUNT`` is 8 rather than 4
 * ``c_MergedInput`` is supported for ``GetState``
 * ``Capabilities::id`` is ``APP_LOCAL_DEVICE_ID``. The VID and PID are returned as reported by GameInput.
+* ``RegisterEvents`` and ``GetDevice`` methods are also available.
 
 GameInput is supported for Xbox One and Xbox Series X|S using the Microsoft GDK. GameInput is supported on Windows PC as of the June 2022 release of the Microsoft GDK. The latest version for PC is available via a [NuGet package](https://www.nuget.org/packages/Microsoft.GameInput/) or [vcpkg](https://github.com/microsoft/vcpkg/tree/master/ports/gameinput) port.
 
