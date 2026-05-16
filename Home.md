@@ -21,6 +21,7 @@ https://go.microsoft.com/fwlink/?LinkId=248929
 ![Azure DevOps test suite build VS 2022](https://img.shields.io/azure-devops/build/mscodehub/ab27a052-7f0e-4cba-9bec-d298c5942ab9/2149?label=BUILD%20%28TEST%20SUITE%20VS%202022%29&style=for-the-badge)
 ![GitHub Actions Workflow Build Verification Test x64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/bvt.yml?style=for-the-badge&label=BVT%20(x64))
 ![GitHub Actions Workflow Build Verification Test arm64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/arm64bvt.yml?style=for-the-badge&label=BVT%20(ARM64))
+![GitHub Actions Workflow Super-Linter](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/lint.yml?style=for-the-badge&label=LINT)
 
 ![Azure DevOps SimpleMath only test suite build WSL GCC 11](https://img.shields.io/azure-devops/build/mscodehub/ab27a052-7f0e-4cba-9bec-d298c5942ab9/2151?label=BUILD%20%28SIMPLEMATH%20GCC%2011%29&style=for-the-badge)
 ![Azure DevOps SimpleMath only test suite build WSL GCC 13](https://img.shields.io/azure-devops/build/mscodehub/ab27a052-7f0e-4cba-9bec-d298c5942ab9/3449?label=BUILD%20%28SIMPLEMATH%20GCC%209%29&style=for-the-badge)
