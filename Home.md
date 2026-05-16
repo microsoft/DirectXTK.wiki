@@ -9,6 +9,9 @@ https://go.microsoft.com/fwlink/?LinkId=248929
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK?style=for-the-badge) ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTK?style=for-the-badge)
 
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/ab27a052-7f0e-4cba-9bec-d298c5942ab9/2142?label=BUILD%20%28VS%202022%29&style=for-the-badge)
+![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/test.yml?style=for-the-badge&label=BUILD%20(VS%202026))
+![GitHub Actions native arm64 build](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/arm64.yml?style=for-the-badge&label=BUILD%20(ARM64))
+
 ![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/ab27a052-7f0e-4cba-9bec-d298c5942ab9/2144?label=BUILD%20%28GDK%20VS%202022%29&style=for-the-badge)
 
 ![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/ab27a052-7f0e-4cba-9bec-d298c5942ab9/2145?label=BUILD%20%28CMake%29&style=for-the-badge)
