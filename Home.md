@@ -6,7 +6,9 @@ https://go.microsoft.com/fwlink/?LinkId=248929
 
 [![Nuget UWP](https://img.shields.io/nuget/dt/directxtk_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk_uwp/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxtk_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk_desktop_win10/)
 
-![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK?style=for-the-badge) ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTK?style=for-the-badge)
+![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK?style=for-the-badge)
+![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTK?style=for-the-badge)
+![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtk?style=for-the-badge)
 
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/ab27a052-7f0e-4cba-9bec-d298c5942ab9/2142?label=BUILD%20%28VS%202022%29&style=for-the-badge)
 ![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/test.yml?style=for-the-badge&label=BUILD%20(VS%202026))
