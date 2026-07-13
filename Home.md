@@ -45,6 +45,10 @@ For some recent changes to this project, see [this blog post](https://walbourn.g
 
 [[DirectXTK]] library
 
+[[MakeSpriteFont]] utility
+
+[[XWBTool]] utility
+
 [[Samples]]
 
 [[Game Gallery]]
