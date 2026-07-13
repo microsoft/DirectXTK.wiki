@@ -11,7 +11,7 @@ https://go.microsoft.com/fwlink/?LinkId=248929
 ![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtk?style=for-the-badge)
 ![WinGet Package Version](https://img.shields.io/winget/v/Microsoft.DirectX.ToolKit.MakeSpriteFont?style=for-the-badge&label=winget)
 
-![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/test.yml?style=for-the-badge&label=BUILD%20(VS%202026))
+![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/test.yml?style=for-the-badge&label=BUILD%20(VS%202022/2026))
 ![GitHub Actions native arm64 build](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/arm64.yml?style=for-the-badge&label=BUILD%20(ARM64))
 
 ![GitHub Actions Workflow Build Verification Test x64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK/bvt.yml?style=for-the-badge&label=BVT%20(x64))
