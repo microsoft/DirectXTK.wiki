@@ -44,10 +44,6 @@ using namespace DirectX;
 * [[WICTextureLoader]] - WIC-based image file texture loader
 * [[XboxDDSTextureLoader]] - DDSTextureLoader variant for Xbox One exclusive app developers
 
-# Tools
-* [[MakeSpriteFont]] - builds ``.spritefont`` data files for use with SpriteFont class
-* [[XWBTool]] - builds ``.xwb`` XACT-style wave banks for use with WaveBank class
-
 # Building
 This code is designed to build with Visual Studio 2022 or later. It requires the Windows SDK (19041) or later for functionality such as the DirectXMath library and the DXGI 1.2 headers.
 
