@@ -43,7 +43,7 @@ For some recent changes to this project, see [this blog post](https://walbourn.g
 
 [[Integration]]
 
-[[DirectXTK]] library
+[[DirectXTK]] for DirectX 11 library
 
 [[MakeSpriteFont]] utility
 
