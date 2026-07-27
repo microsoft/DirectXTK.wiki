@@ -156,7 +156,7 @@ The methods `SetSpecularThreshold`, `SetMode`, `SetCelShaderBands`, `SetRimLight
 
 # Remarks
 
-The cel and Gooch shading only uses 1 light, and material capture lighting all comes from the matcap texture.
+The cel and Gooch shading always uses 1 directional light, and material capture lighting all comes from the matcap texture.
 
 `SetLightingEnabled`, `SetPerPixelLighting`, `SetAmbientLightColor`, `SetLightEnabled`, `SetLightDiffuseColor`, and `SetLightSpecularColor` are not implemented by this effect.
 
