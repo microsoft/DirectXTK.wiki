@@ -23,6 +23,7 @@ using namespace DirectX;
      * [[AlphaTestEffect]], [[BasicEffect]], [[DualTextureEffect]], [[EnvironmentMapEffect]], [[SkinnedEffect]]
      * [[NormalMapEffect]], [[SkinnedNormalMapEffect|NormalMapEffect]]
      * [[PBREffect]], [[SkinnedPBREffect|PBREffect]]
+     * [[NPREffect]], [[SkinnedNPREffect|NPREffect]]
      * [[DebugEffect]]
      * [[DGSLEffect]], [[SkinnedDGSLEffect|DGSLEffect]]
 * [[GamePad]] - gamepad controller helper using XInput or Windows.Gaming.Input
