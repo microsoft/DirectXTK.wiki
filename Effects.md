@@ -14,6 +14,7 @@ DirectX Tool Kit also includes the following built-in effects:
 * [[SkinnedNormalMapEffect|NormalMapEffect]] which extends ``SkinnedEffect`` to support normal maps and optional specular map.
 * [[PBREffect]] which implements a Disney-style (Roughness/Metalness workflow) Physically-Based Renderer effect using image-based lighting. This effect also supports GPU instancing.
 * [[SkinnedPBREffect|PBREffect]] which extends ``SkinnedEffect`` to support PBR.
+* [[NPREffect]] is a non-photorealistic effect which implements cel/toon shading, Gooch shading, and material capture (MatCap) lighting. This effect also supports GPU instancing.
 * [[DebugEffect]] which implements debugging shaders such as visualization of normals, tangents, and bi-tangents as well as supporting hemispherical ambient lighting. This effect also supports GPU instancing.
 * [[DGSLEffect]] and [[SkinnedDGSLEffect|DGSLEffect]] which support the [Visual Studio Shader Designer](https://docs.microsoft.com/visualstudio/designers/shader-designer) (DGSL) content pipeline with up to 8 textures.
 
