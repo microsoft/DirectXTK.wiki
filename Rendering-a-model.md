@@ -198,7 +198,9 @@ The lack of fog is because our "cup.cmo" makes use of the default built-in DGSL 
 
 # More to explore
 
-* The Model class can also be used with a Physically-Based Rendering pipeline via [[PBREffectFactory|EffectFactory]]. See [[Physically-based rendering]] for more information.
+* The Model class can also be used with a Physically-Based Rendering (PBR) pipeline via [[PBREffectFactory|EffectFactory]]. See [[Physically-based rendering]] for more information.
+
+* The Model class can also be used with a Non-Photorealistic Rendering (NPR) pipeline via [[NPREffectFactory|EffectFactory]].
 
 **Next lesson:** [[Animating using model bones]]
 

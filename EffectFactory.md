@@ -12,12 +12,31 @@ class IEffectFactory{
     +CreateEffect()
     +CreateTexture()
 }
-class EffectFactory
-EffectFactory --> IEffectFactory
-class PBREffectFactory
-PBREffectFactory --> IEffectFactory
-class DGSLEffectFactory
+class DGSLEffectFactory{
+    +CreatePixelShader
+    +SetSharing
+    +SetDirectory
+}
 DGSLEffectFactory --> IEffectFactory
+class EffectFactory{
+    +SetSharing
+    +EnableNormalMapEffect
+    +SetDirectory
+}
+EffectFactory --> IEffectFactory
+class NPREffectFactory{
+    +SetSharing
+    +SetMode
+    +SetDefaultMatCap
+    +SetEmissiveAsMatCap
+    +SetDirectory
+}
+NPREffectFactory --> IEffectFactory
+class PBREffectFactory{
+    +SetSharing
+    +SetDirectory
+}
+PBREffectFactory --> IEffectFactory
 ```
 
 ```cpp
@@ -69,6 +88,10 @@ class DirectX::DGSLEffectFactory : public DirectX::IEffectFactory
 ```
 
 ```cpp
+class DirectX::NPREffectFactory : public DirectX::IEffectFactory
+```
+
+```cpp
 class DirectX::PBREffectFactory : public DirectX::IEffectFactory
 ```
 
@@ -80,7 +103,7 @@ class DirectX::PBREffectFactory : public DirectX::IEffectFactory
 # Usage
 
 ## Initialization
-The **EffectFactory**, **DGSLEffectFactory**, and **PBREffectFactory** constructor require a Direct3D 11 device.
+The **EffectFactory**, **DGSLEffectFactory**, **NPREffectFactory**, and **PBREffectFactory** constructor require a Direct3D 11 device.
 
 ```cpp
 std::unique_ptr<EffectFactory> fxFactory;
@@ -97,6 +120,12 @@ fxFactory = std::make_unique<DGSLEffectFactory>( device );
 -or-
 
 ```cpp
+std::unique_ptr<NPREffectFactory> fxFactory;
+fxFactory = std::make_unique<NPREffectFactory>( device );
+```
+-or-
+
+```cpp
 std::unique_ptr<PBREffectFactory> fxFactory;
 fxFactory = std::make_unique<PBREffectFactory>( device );
 ```
@@ -104,6 +133,7 @@ fxFactory = std::make_unique<PBREffectFactory>( device );
 For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 ## Creating effects
+
 Fill out the ``EffectInfo`` structure, then call **CreateEffect** to obtain an [[Effects]] instance. If the _info.name_ string is provided then any already created effect from the factory that has the same name will be returned as a shared instance rather than a new instance created. If there is a name match, then all the other parameters in the ``EffectInfo`` are ignored.
 
 Otherwise a new effect is created from the provided EffectInfo parameters, and **CreateTexture** is called automatically if the _info.diffuseTexture_, _info.specularTexture_, _info.normalTexture_ , and/or _info.emissiveTexture_ strings are provided. Remember that the use of a texture or _info.perVertexColor_ will result in a varying the input layout requirements for the resulting Effect.
@@ -130,6 +160,7 @@ These are kept in distinct 'sharing' lists since they have different input layou
 > ``NormalMapEffect`` or ``SkinnedNormalMapEffect`` are only created if the material defines a normal map texture, _info.enableNormalMaps_ is set, and **EnableNormalMapEffect** is true (the default).
 
 ## Creating DGSL Effects
+
 The **DGSLEffectFactory** extends the standard EffectFactory with support for the Visual Studio Shader Designer (DGSL) system used by ``.CMO`` files. It creates instances of [[DGSLEffect]] or [[SkinnedDGSLEffect|DGSLEffect]]. It also supports sharing the pixel shader instances required for DGSL shaders through the **CreatePixelShader** method.
 
 ```cpp
@@ -150,7 +181,18 @@ The DGSLEffect built-in supports the three default materials for all feature lev
 
 _DGSLEffect_ instances with and without skinning are kept in distinct 'sharing' lists since they have different input layout requirements.
 
+## Creating NPR Effects
+
+The **NPREffectFactory** replaces the standard EffectFactory. It creates instances of [[NPREffect]]. If _info.enableSkinning_ is true, it creates instances of [[SkinnedNPREffect|NPREffect]]. If _info.enableDualTexture_ is true, it returns a [[DualTextureEffect]] instance.
+
+The rendering mode is set by the factory via the **SetMode** method which defaults to cel shading.
+
+For material capture shading, there is a default material capture texture set by **SetDefaultMatCap** that is used unless the material information includes an emissive texture which is interpreted to be the lit-sphere texture--this behavior can be disabled via ``SetEmissiveAsMatCap(false)``.
+
+> Note that the matcap shares the same sampler slot as any base texture.
+
 ## Creating PBR Effects
+
 The **PBREffectFactory** replaces the standard EffectFactory. It creates instances of [[PBREffect]], and is intended for use with the ``.SDKMESH`` version 2 file variant which defines PBR materials. If _info.enableSkinning_ is true, it creates instances of [[SkinnedPBREffect|PBREffect]].
 
 ```cpp
@@ -176,6 +218,7 @@ You can also optionally provide an emissive channel texture as ``info.emissiveTe
 > Note that the resulting effects still need to have Image-Based-Lighting textures assigned which is typically done as part of rendering.
 
 ## Creating textures
+
 **CreateTexture** assumes the name given is the filename of the texture to load. If the name string provided matches an already returned texture from the factory, then the existing shader resource view is returned rather than a new texture instance being created. If the name contains the extension ``.dds``, then [[DDSTextureLoader]] is used to create the texture and return the shader resource view, otherwise it will attempt to use [[WICTextureLoader]].  The device context is not used by the DDSTextureLoader, only by the WICTextureLoader or can be null to skip auto-gen of mipmaps.
 
 ```cpp
@@ -193,9 +236,11 @@ fxFactory->SetDirectory( L".\\Assets" );
 > It will first look in the current working directory for the file, and then look in the specified path given in ``SetDirectory`` if set.
 
 # Interfaces
-The _EffectFactory_, _DGSLEffectFactory_, and _PBREffectFactory_ are concrete implementations of the _IEffectFactory_ interface, and provide a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, locating textures in packed archives, substituting special [[Effects]] triggered material name, etc.
+
+The _DGSLEffectFactory_, _EffectFactory_, _NPREffectFactory_, and _PBREffectFactory_ are concrete implementations of the _IEffectFactory_ interface, and provide a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, locating textures in packed archives, substituting special [[Effects]] triggered material name, etc.
 
 # Sharing
+
 You can control the sharing cache with two methods that are implemented for all the built-in effect factories.
 
 This method sets the sharing mode which defaults to true. By setting it to false, **CreateEffect**, **CreateTexture**, and **CreatePixelShader** calls will always return a new instance rather than returning a cached instance.
@@ -242,6 +287,7 @@ Error reporting uses standard C++ exceptions ``std::invalid_argument``, ``std::r
 Most accessor methods are marked `noexcept`, and do not throw C++ exceptions.
 
 # Threading model
+
 Creation of resources is fully asynchronous, so you can create many effects and textures at the same time. **CreateEffect** and **CreateTexture** take an optional immediate device context for use when loading WIC-based textures to make use of auto-generated mipmaps. Since use of a device context is not ‘free threaded’, an internal lock is used to keep multiple instances of the WIC loader from being used at the same time, but the user must still take precautions to ensure other users of the immediate context or Present do not occur while loading WIC textures and setting up auto-gen mipmaps.
 
 > Custom implementations of EffectFactory should also take care to be thread-safe.
