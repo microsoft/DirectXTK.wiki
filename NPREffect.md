@@ -3,6 +3,8 @@
 
 **NPREffect** implements *non-photorealistic rendering* techniques such as [cel shading](https://en.wikipedia.org/wiki/Cel_shading), [Gooch shading](https://en.wikipedia.org/wiki/Gooch_shading), and MatCap (material capture) rendering. It provides an optional rim-lighting Fresnel effect for cel and Gooch shading modes.
 
+**SkinnedNPREffect** extends *NPREffect* to support vertex skinning. The skinned effect does not support per-vertex colors or GPU instancing. Texturing is always enabled for the skinned effect as well.
+
 ![NPR effect](https://github.com/Microsoft/DirectXTK/wiki/images/npreffect.png)
 
 ```mermaid
@@ -42,6 +44,14 @@ class NPREffect{
 NPREffect--|> IEffect
 NPREffect--|> IEffectMatrices
 NPREffect--|> IEffectLights
+class IEffectSkinning{
+    <<Interface>>
+    +SetBoneTransforms()
+    +ResetBoneTransforms()
+}
+class SkinnedNPREffect
+NPREffect <|-- SkinnedNPREffect
+SkinnedNPREffect --|> IEffectSkinning
 ```
 
 ```cpp
@@ -49,6 +59,12 @@ class DirectX::NPREffect :
     public DirectX::IEffect,
     public DirectX::IEffectMatrices,
     public DirectX::IEffectLights
+```
+
+```cpp
+class DirectX::SkinnedNPREffect :
+    public DirectX::NPREffect,
+    public DirectX::IEffectSkinning
 ```
 
 # Header
@@ -64,12 +80,19 @@ std::unique_ptr<NPREffect> effect;
 effect = std::make_unique<NPREffect>(device);
 ```
 
+```cpp
+std::unique_ptr<SkinnedNPREffect> effect;
+effect = std::make_unique<SkinnedNPREffect>(device);
+```
+
 For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 # Interfaces
 NPREffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectLights]].
 
 Lighting is always enabled and `MaxDirectionalLights` is 1.
+
+SkinnedNPREffect also supports [[IEffectSkinning]]
 
 Fog settings are not supported.
 
@@ -83,6 +106,8 @@ If instancing is enabled, ``NPREffect`` also requires these vertex elements:
 "InstMatrix", 1, DXGI_FORMAT_R32G32B32A32_FLOAT
 "InstMatrix", 2, DXGI_FORMAT_R32G32B32A32_FLOAT
 ```
+
+If skinning is used, the vertex layout requires ``BLENDINDICES`` and ``BLENDWEIGHT``.
 
 # Properties
 
@@ -154,7 +179,9 @@ If instancing is enabled, ``NPREffect`` also requires these vertex elements:
 
 The ctor can throw ``std::bad_alloc``.
 
-The methods `SetSpecularThreshold`, `SetMode`, `SetCelShaderBands`, `SetRimLightingIntensity`, `SetRimLightingRange` can throw `std::invalid_argument`, 
+The methods `SetSpecularThreshold`, `SetMode`, `SetCelShaderBands`, `SetRimLightingIntensity`, `SetRimLightingRange` can throw `std::invalid_argument`.
+
+For *SkinnedNPREffect*, calling  ``SetTextureEnabled(false)``,  ``SetVertexColorEnabled(true)``, or ``SetInstancingEnabled(true)`` will throw `std::invalid_argument`.
 
 # Remarks
 
@@ -166,4 +193,3 @@ The cel and Gooch shading always uses 1 directional light, and material capture 
 
 [Unity Shaders|MatCap casestudy](https://thecuttlefish.github.io/matcap.html)   
 [MatCap Library on GitHub](https://github.com/nidorx/matcaps)
-
