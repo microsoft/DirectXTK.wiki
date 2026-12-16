@@ -12,52 +12,50 @@
 #include "SpriteBatch.h"
 #include "SpriteFont.h"
 
-
 namespace DX
 {
     enum class ControllerFont : wchar_t
     {
-        LeftThumb = L' ',
-        DPad = L'!',
-        RightThumb = L'\"',
-        View = L'#',    // Xbox One name
-        Back = L'#',    // Xbox 360 name
-        Nexus = L'$',   // Xbox One name
-        Guide = L'$',   // Xbox 360 name
-        Menu = L'%',    // Xbox One name
-        Start = L'%',   // Xbox 360 name
-        XButton = L'&',
-        AButton = L'\'',
-        YButton = L'(',
-        BButton = L')',
+        LeftThumb     = L' ',
+        DPad          = L'!',
+        RightThumb    = L'\"',
+        View          = L'#', // Xbox One name
+        Back          = L'#', // Xbox 360 name
+        Nexus         = L'$', // Xbox One name
+        Guide         = L'$', // Xbox 360 name
+        Menu          = L'%', // Xbox One name
+        Start         = L'%', // Xbox 360 name
+        XButton       = L'&',
+        AButton       = L'\'',
+        YButton       = L'(',
+        BButton       = L')',
         RightShoulder = L'*',
-        RightTrigger = L'+',
-        LeftTrigger = L',',
-        LeftShoulder = L'-',
+        RightTrigger  = L'+',
+        LeftTrigger   = L',',
+        LeftShoulder  = L'-',
     };
 
-    inline void XM_CALLCONV DrawControllerString(
-        _In_ DirectX::SpriteBatch* spriteBatch,
+    inline void XM_CALLCONV DrawControllerString(_In_ DirectX::SpriteBatch* spriteBatch,
         _In_ const DirectX::SpriteFont* textFont,
         _In_ const DirectX::SpriteFont* butnFont,
-        _In_z_ wchar_t const* text,
-        DirectX::XMFLOAT2 const& position,
-        DirectX::FXMVECTOR color = DirectX::Colors::White,
-        float scale = 1)
+        _In_z_ wchar_t const*           text,
+        DirectX::XMFLOAT2 const&        position,
+        DirectX::FXMVECTOR              color = DirectX::Colors::White,
+        float                           scale = 1)
     {
         using namespace DirectX;
 
-        const size_t textLen = wcslen(text);
+        size_t const textLen = wcslen(text);
         if (textLen >= 4096)
         {
             throw std::out_of_range("String is too long");
         }
 
-        const float buttonHeight = butnFont->GetLineSpacing();
-        const float buttonScale = (textFont->GetLineSpacing() * scale) / buttonHeight;
-        const float offsetY = buttonScale / 2.f;
+        float const buttonHeight = butnFont->GetLineSpacing();
+        float const buttonScale  = (textFont->GetLineSpacing() * scale) / buttonHeight;
+        float const offsetY      = buttonScale / 2.f;
 
-        size_t j = 0;
+        size_t  j               = 0;
         wchar_t strBuffer[4096] = {};
 
         bool buttonText = false;
@@ -133,12 +131,18 @@ namespace DX
 
                     if (*button)
                     {
-                        const float bsize = XMVectorGetX(butnFont->MeasureString(button));
-                        const float offsetX = (bsize * buttonScale / 2.f);
+                        float const bsize   = XMVectorGetX(butnFont->MeasureString(button));
+                        float const offsetX = (bsize * buttonScale / 2.f);
 
                         outPos.x += offsetX;
                         outPos.y -= offsetY;
-                        butnFont->DrawString(spriteBatch, button, outPos, Colors::White, 0.f, XMFLOAT2(0.f, 0.f), XMFLOAT2(buttonScale, buttonScale));
+                        butnFont->DrawString(spriteBatch,
+                            button,
+                            outPos,
+                            Colors::White,
+                            0.f,
+                            XMFLOAT2(0.f, 0.f),
+                            XMFLOAT2(buttonScale, buttonScale));
                         outPos.x += bsize * buttonScale;
                         outPos.y += offsetY;
                     }
@@ -153,8 +157,7 @@ namespace DX
             {
                 switch (text[ch])
                 {
-                case '\r':
-                    break;
+                case '\r': break;
 
                 case '[':
                     if (*strBuffer)
@@ -180,9 +183,7 @@ namespace DX
                     outPos.y += textFont->GetLineSpacing() * scale;
                     break;
 
-                default:
-                    strBuffer[j++] = text[ch];
-                    break;
+                default: strBuffer[j++] = text[ch]; break;
                 }
             }
         }
@@ -193,26 +194,25 @@ namespace DX
         }
     }
 
-    inline RECT XM_CALLCONV MeasureControllerDrawBounds(
-        _In_ const DirectX::SpriteFont* textFont,
+    inline RECT XM_CALLCONV MeasureControllerDrawBounds(_In_ const DirectX::SpriteFont* textFont,
         _In_ const DirectX::SpriteFont* butnFont,
-        _In_z_ wchar_t const* text,
-        DirectX::XMFLOAT2 const& position,
-        float scale = 1)
+        _In_z_ wchar_t const*           text,
+        DirectX::XMFLOAT2 const&        position,
+        float                           scale = 1)
     {
         using namespace DirectX;
 
-        const size_t textLen = wcslen(text);
+        size_t const textLen = wcslen(text);
         if (textLen >= 4096)
         {
             throw std::out_of_range("String is too long");
         }
 
-        const float buttonHeight = butnFont->GetLineSpacing();
-        const float buttonScale = (textFont->GetLineSpacing() * scale) / buttonHeight;
-        const float offsetY = buttonScale / 2.f;
+        float const buttonHeight = butnFont->GetLineSpacing();
+        float const buttonScale  = (textFont->GetLineSpacing() * scale) / buttonHeight;
+        float const offsetY      = buttonScale / 2.f;
 
-        size_t j = 0;
+        size_t  j               = 0;
         wchar_t strBuffer[4096] = {};
 
         bool buttonText = false;
@@ -289,8 +289,8 @@ namespace DX
 
                     if (*button)
                     {
-                        const float bsize = XMVectorGetX(butnFont->MeasureString(button));
-                        const float offsetX = (bsize * buttonScale / 2.f);
+                        float const bsize   = XMVectorGetX(butnFont->MeasureString(button));
+                        float const offsetX = (bsize * buttonScale / 2.f);
 
                         if (outPos.x < float(result.left))
                             result.left = long(outPos.x);
@@ -327,8 +327,7 @@ namespace DX
             {
                 switch (text[ch])
                 {
-                case '\r':
-                    break;
+                case '\r': break;
 
                 case '[':
                     if (*strBuffer)
@@ -379,9 +378,7 @@ namespace DX
                     outPos.y += textFont->GetLineSpacing() * scale;
                     break;
 
-                default:
-                    strBuffer[j++] = text[ch];
-                    break;
+                default: strBuffer[j++] = text[ch]; break;
                 }
             }
         }
@@ -406,9 +403,9 @@ namespace DX
         if (result.left == LONG_MAX)
         {
             result.left = 0;
-            result.top = 0;
+            result.top  = 0;
         }
 
         return result;
     }
-}
+} // namespace DX

@@ -19,17 +19,27 @@
 //---------------------------------------------------------------------------------
 namespace
 {
-    struct handle_closer { void operator()(HANDLE h) { if (h) CloseHandle(h); } };
+    struct handle_closer
+    {
+        void operator()(HANDLE h)
+        {
+            if (h)
+                CloseHandle(h);
+        }
+    };
 
     using ScopedHandle = std::unique_ptr<void, handle_closer>;
 
-    inline HANDLE safe_handle(HANDLE h) { return (h == INVALID_HANDLE_VALUE) ? nullptr : h; }
-}
+    inline HANDLE safe_handle(HANDLE h)
+    {
+        return (h == INVALID_HANDLE_VALUE) ? nullptr : h;
+    }
+} // namespace
 
 //--------------------------------------------------------------------------------------
 #pragma pack(push, 1)
 
-#pragma warning( disable : 4201 4203 )
+#pragma warning(disable : 4201 4203)
 
 namespace WaveBank
 {
@@ -45,8 +55,8 @@ namespace WaveBank
 
     struct REGION
     {
-        uint32_t    dwOffset;   // Region offset, in bytes.
-        uint32_t    dwLength;   // Region length, in bytes.
+        uint32_t dwOffset; // Region offset, in bytes.
+        uint32_t dwLength; // Region length, in bytes.
 
         void BigEndian()
         {
@@ -57,42 +67,42 @@ namespace WaveBank
 
     struct SAMPLEREGION
     {
-        uint32_t    dwStartSample;  // Start sample for the region.
-        uint32_t    dwTotalSamples; // Region length in samples.
+        uint32_t dwStartSample;  // Start sample for the region.
+        uint32_t dwTotalSamples; // Region length in samples.
 
         void BigEndian()
         {
-            dwStartSample = _byteswap_ulong(dwStartSample);
+            dwStartSample  = _byteswap_ulong(dwStartSample);
             dwTotalSamples = _byteswap_ulong(dwTotalSamples);
         }
     };
 
     struct HEADER
     {
-        static constexpr uint32_t SIGNATURE = MAKEFOURCC('W', 'B', 'N', 'D');
+        static constexpr uint32_t SIGNATURE    = MAKEFOURCC('W', 'B', 'N', 'D');
         static constexpr uint32_t BE_SIGNATURE = MAKEFOURCC('D', 'N', 'B', 'W');
-        static constexpr uint32_t VERSION = 44;
+        static constexpr uint32_t VERSION      = 44;
 
         enum SEGIDX
         {
-            SEGIDX_BANKDATA = 0,       // Bank data
-            SEGIDX_ENTRYMETADATA,      // Entry meta-data
-            SEGIDX_SEEKTABLES,         // Storage for seek tables for the encoded waves.
-            SEGIDX_ENTRYNAMES,         // Entry friendly names
-            SEGIDX_ENTRYWAVEDATA,      // Entry wave data
+            SEGIDX_BANKDATA = 0,  // Bank data
+            SEGIDX_ENTRYMETADATA, // Entry meta-data
+            SEGIDX_SEEKTABLES,    // Storage for seek tables for the encoded waves.
+            SEGIDX_ENTRYNAMES,    // Entry friendly names
+            SEGIDX_ENTRYWAVEDATA, // Entry wave data
             SEGIDX_COUNT
         };
 
-        uint32_t    dwSignature;            // File signature
-        uint32_t    dwVersion;              // Version of the tool that created the file
-        uint32_t    dwHeaderVersion;        // Version of the file format
-        REGION      Segments[SEGIDX_COUNT]; // Segment lookup table
+        uint32_t dwSignature;            // File signature
+        uint32_t dwVersion;              // Version of the tool that created the file
+        uint32_t dwHeaderVersion;        // Version of the file format
+        REGION   Segments[SEGIDX_COUNT]; // Segment lookup table
 
         void BigEndian()
         {
             // Leave dwSignature alone as indicator of BE vs. LE
 
-            dwVersion = _byteswap_ulong(dwVersion);
+            dwVersion       = _byteswap_ulong(dwVersion);
             dwHeaderVersion = _byteswap_ulong(dwHeaderVersion);
             for (size_t j = 0; j < SEGIDX_COUNT; ++j)
             {
@@ -103,31 +113,28 @@ namespace WaveBank
 
     union MINIWAVEFORMAT
     {
-        static constexpr uint32_t TAG_PCM = 0x0;
-        static constexpr uint32_t TAG_XMA = 0x1;
+        static constexpr uint32_t TAG_PCM   = 0x0;
+        static constexpr uint32_t TAG_XMA   = 0x1;
         static constexpr uint32_t TAG_ADPCM = 0x2;
-        static constexpr uint32_t TAG_WMA = 0x3;
+        static constexpr uint32_t TAG_WMA   = 0x3;
 
-        static constexpr uint32_t BITDEPTH_8 = 0x0; // PCM only
+        static constexpr uint32_t BITDEPTH_8  = 0x0; // PCM only
         static constexpr uint32_t BITDEPTH_16 = 0x1; // PCM only
 
         static constexpr size_t ADPCM_BLOCKALIGN_CONVERSION_OFFSET = 22;
 
         struct
         {
-            uint32_t       wFormatTag : 2;        // Format tag
-            uint32_t       nChannels : 3;         // Channel count (1 - 6)
-            uint32_t       nSamplesPerSec : 18;   // Sampling rate
-            uint32_t       wBlockAlign : 8;       // Block alignment.  For WMA, lower 6 bits block alignment index, upper 2 bits bytes-per-second index.
-            uint32_t       wBitsPerSample : 1;    // Bits per sample (8 vs. 16, PCM only); WMAudio2/WMAudio3 (for WMA)
+            uint32_t wFormatTag : 2;      // Format tag
+            uint32_t nChannels : 3;       // Channel count (1 - 6)
+            uint32_t nSamplesPerSec : 18; // Sampling rate
+            uint32_t wBlockAlign : 8; // Block alignment.  For WMA, lower 6 bits block alignment index, upper 2 bits bytes-per-second index.
+            uint32_t wBitsPerSample : 1; // Bits per sample (8 vs. 16, PCM only); WMAudio2/WMAudio3 (for WMA)
         };
 
-        uint32_t           dwValue;
+        uint32_t dwValue;
 
-        void BigEndian()
-        {
-            dwValue = _byteswap_ulong(dwValue);
-        }
+        void BigEndian() { dwValue = _byteswap_ulong(dwValue); }
 
         WORD BitsPerSample() const
         {
@@ -146,37 +153,15 @@ namespace WaveBank
         {
             switch (wFormatTag)
             {
-            case TAG_PCM:
-                return wBlockAlign;
+            case TAG_PCM:   return wBlockAlign;
 
-            case TAG_XMA:
-                return (nChannels * 16 / 8); // XMA_OUTPUT_SAMPLE_BITS = 16
+            case TAG_XMA:   return (nChannels * 16 / 8); // XMA_OUTPUT_SAMPLE_BITS = 16
 
-            case TAG_ADPCM:
-                return (wBlockAlign + ADPCM_BLOCKALIGN_CONVERSION_OFFSET) * nChannels;
+            case TAG_ADPCM: return (wBlockAlign + ADPCM_BLOCKALIGN_CONVERSION_OFFSET) * nChannels;
 
-            case TAG_WMA:
-            {
-                static const uint32_t aWMABlockAlign[17] =
-                {
-                    929,
-                    1487,
-                    1280,
-                    2230,
-                    8917,
-                    8192,
-                    4459,
-                    5945,
-                    2304,
-                    1536,
-                    1485,
-                    1008,
-                    2731,
-                    4096,
-                    6827,
-                    5462,
-                    1280
-                };
+            case TAG_WMA:   {
+                static uint32_t const aWMABlockAlign[17]
+                    = { 929, 1487, 1280, 2230, 8917, 8192, 4459, 5945, 2304, 1536, 1485, 1008, 2731, 4096, 6827, 5462, 1280 };
 
                 uint32_t dwBlockAlignIndex = wBlockAlign & 0x1F;
                 if (dwBlockAlignIndex < std::size(aWMABlockAlign))
@@ -192,31 +177,18 @@ namespace WaveBank
         {
             switch (wFormatTag)
             {
-            case TAG_PCM:
-                return nSamplesPerSec * wBlockAlign;
+            case TAG_PCM:   return nSamplesPerSec * wBlockAlign;
 
-            case TAG_XMA:
-                return nSamplesPerSec * BlockAlign();
+            case TAG_XMA:   return nSamplesPerSec * BlockAlign();
 
-            case TAG_ADPCM:
-            {
-                uint32_t blockAlign = BlockAlign();
+            case TAG_ADPCM: {
+                uint32_t blockAlign           = BlockAlign();
                 uint32_t samplesPerAdpcmBlock = AdpcmSamplesPerBlock();
                 return blockAlign * nSamplesPerSec / samplesPerAdpcmBlock;
             }
 
-            case TAG_WMA:
-            {
-                static const uint32_t aWMAAvgBytesPerSec[7] =
-                {
-                    12000,
-                    24000,
-                    4000,
-                    6000,
-                    8000,
-                    20000,
-                    2500
-                };
+            case TAG_WMA: {
+                static uint32_t const aWMAAvgBytesPerSec[7] = { 12000, 24000, 4000, 6000, 8000, 20000, 2500 };
                 // bitrate = entry * 8
 
                 uint32_t dwBytesPerSecIndex = wBlockAlign >> 5;
@@ -240,7 +212,7 @@ namespace WaveBank
             // These are fixed since we are always using MS ADPCM
             fmt->wNumCoef = 7; /* MSADPCM_NUM_COEFFICIENTS */
 
-            static ADPCMCOEFSET aCoef[7] = { { 256, 0}, {512, -256}, {0,0}, {192,64}, {240,0}, {460, -208}, {392,-232} };
+            static ADPCMCOEFSET aCoef[7] = { { 256, 0 }, { 512, -256 }, { 0, 0 }, { 192, 64 }, { 240, 0 }, { 460, -208 }, { 392, -232 } };
             memcpy(&fmt->aCoef, aCoef, sizeof(aCoef));
         }
     };
@@ -249,52 +221,52 @@ namespace WaveBank
     {
         static constexpr size_t BANKNAME_LENGTH = 64;
 
-        static constexpr uint32_t TYPE_BUFFER = 0x00000000;
+        static constexpr uint32_t TYPE_BUFFER    = 0x00000000;
         static constexpr uint32_t TYPE_STREAMING = 0x00000001;
-        static constexpr uint32_t TYPE_MASK = 0x00000001;
+        static constexpr uint32_t TYPE_MASK      = 0x00000001;
 
-        static constexpr uint32_t FLAGS_ENTRYNAMES = 0x00010000;
-        static constexpr uint32_t FLAGS_COMPACT = 0x00020000;
+        static constexpr uint32_t FLAGS_ENTRYNAMES    = 0x00010000;
+        static constexpr uint32_t FLAGS_COMPACT       = 0x00020000;
         static constexpr uint32_t FLAGS_SYNC_DISABLED = 0x00040000;
-        static constexpr uint32_t FLAGS_SEEKTABLES = 0x00080000;
-        static constexpr uint32_t FLAGS_MASK = 0x000F0000;
+        static constexpr uint32_t FLAGS_SEEKTABLES    = 0x00080000;
+        static constexpr uint32_t FLAGS_MASK          = 0x000F0000;
 
-        uint32_t        dwFlags;                        // Bank flags
-        uint32_t        dwEntryCount;                   // Number of entries in the bank
-        char            szBankName[BANKNAME_LENGTH];    // Bank friendly name
-        uint32_t        dwEntryMetaDataElementSize;     // Size of each entry meta-data element, in bytes
-        uint32_t        dwEntryNameElementSize;         // Size of each entry name element, in bytes
-        uint32_t        dwAlignment;                    // Entry alignment, in bytes
-        MINIWAVEFORMAT  CompactFormat;                  // Format data for compact bank
-        FILETIME        BuildTime;                      // Build timestamp
+        uint32_t       dwFlags;                     // Bank flags
+        uint32_t       dwEntryCount;                // Number of entries in the bank
+        char           szBankName[BANKNAME_LENGTH]; // Bank friendly name
+        uint32_t       dwEntryMetaDataElementSize;  // Size of each entry meta-data element, in bytes
+        uint32_t       dwEntryNameElementSize;      // Size of each entry name element, in bytes
+        uint32_t       dwAlignment;                 // Entry alignment, in bytes
+        MINIWAVEFORMAT CompactFormat;               // Format data for compact bank
+        FILETIME       BuildTime;                   // Build timestamp
 
         void BigEndian()
         {
-            dwFlags = _byteswap_ulong(dwFlags);
-            dwEntryCount = _byteswap_ulong(dwEntryCount);
+            dwFlags                    = _byteswap_ulong(dwFlags);
+            dwEntryCount               = _byteswap_ulong(dwEntryCount);
             dwEntryMetaDataElementSize = _byteswap_ulong(dwEntryMetaDataElementSize);
-            dwEntryNameElementSize = _byteswap_ulong(dwEntryNameElementSize);
-            dwAlignment = _byteswap_ulong(dwAlignment);
+            dwEntryNameElementSize     = _byteswap_ulong(dwEntryNameElementSize);
+            dwAlignment                = _byteswap_ulong(dwAlignment);
             CompactFormat.BigEndian();
-            BuildTime.dwLowDateTime = _byteswap_ulong(BuildTime.dwLowDateTime);
+            BuildTime.dwLowDateTime  = _byteswap_ulong(BuildTime.dwLowDateTime);
             BuildTime.dwHighDateTime = _byteswap_ulong(BuildTime.dwHighDateTime);
         }
     };
 
     struct ENTRY
     {
-        static constexpr uint32_t FLAGS_READAHEAD = 0x00000001;     // Enable stream read-ahead
-        static constexpr uint32_t FLAGS_LOOPCACHE = 0x00000002;     // One or more looping sounds use this wave
-        static constexpr uint32_t FLAGS_REMOVELOOPTAIL = 0x00000004;// Remove data after the end of the loop region
-        static constexpr uint32_t FLAGS_IGNORELOOP = 0x00000008;    // Used internally when the loop region can't be used
-        static constexpr uint32_t FLAGS_MASK = 0x00000008;
+        static constexpr uint32_t FLAGS_READAHEAD      = 0x00000001; // Enable stream read-ahead
+        static constexpr uint32_t FLAGS_LOOPCACHE      = 0x00000002; // One or more looping sounds use this wave
+        static constexpr uint32_t FLAGS_REMOVELOOPTAIL = 0x00000004; // Remove data after the end of the loop region
+        static constexpr uint32_t FLAGS_IGNORELOOP     = 0x00000008; // Used internally when the loop region can't be used
+        static constexpr uint32_t FLAGS_MASK           = 0x00000008;
 
         union
         {
             struct
             {
                 // Entry flags
-                uint32_t                   dwFlags : 4;
+                uint32_t dwFlags : 4;
 
                 // Duration of the wave, in units of one sample.
                 // For instance, a ten second long wave sampled
@@ -302,14 +274,14 @@ namespace WaveBank
                 // This value is not affected by the number of
                 // channels, the number of bits per sample, or the
                 // compression format of the wave.
-                uint32_t                   Duration : 28;
+                uint32_t Duration : 28;
             };
             uint32_t dwFlagsAndDuration;
         };
 
-        MINIWAVEFORMAT  Format;         // Entry format.
-        REGION          PlayRegion;     // Region within the wave data segment that contains this entry.
-        SAMPLEREGION    LoopRegion;     // Region within the wave data (in samples) that should loop.
+        MINIWAVEFORMAT Format;     // Entry format.
+        REGION         PlayRegion; // Region within the wave data segment that contains this entry.
+        SAMPLEREGION   LoopRegion; // Region within the wave data (in samples) that should loop.
 
         void BigEndian()
         {
@@ -322,16 +294,13 @@ namespace WaveBank
 
     struct ENTRYCOMPACT
     {
-        uint32_t       dwOffset : 21;          // Data offset, in multiplies of the bank alignment
-        uint32_t       dwLengthDeviation : 11; // Data length deviation, in bytes
+        uint32_t dwOffset : 21;          // Data offset, in multiplies of the bank alignment
+        uint32_t dwLengthDeviation : 11; // Data length deviation, in bytes
 
-        void BigEndian()
-        {
-            *reinterpret_cast<uint32_t*>(this) = _byteswap_ulong(*reinterpret_cast<uint32_t*>(this));
-        }
+        void BigEndian() { *reinterpret_cast<uint32_t*>(this) = _byteswap_ulong(*reinterpret_cast<uint32_t*>(this)); }
     };
 
-};
+}; // namespace WaveBank
 
 #pragma pack(pop)
 
@@ -348,14 +317,13 @@ using namespace WaveBank;
 
 namespace
 {
-    uint32_t GetDuration(uint32_t length, const MINIWAVEFORMAT* miniFmt, const uint32_t* seekTable)
+    uint32_t GetDuration(uint32_t length, const MINIWAVEFORMAT* miniFmt, uint32_t const* seekTable)
     {
         switch (miniFmt->wFormatTag)
         {
-        case MINIWAVEFORMAT::TAG_ADPCM:
-        {
+        case MINIWAVEFORMAT::TAG_ADPCM: {
             uint32_t duration = (length / miniFmt->BlockAlign()) * miniFmt->AdpcmSamplesPerBlock();
-            uint32_t partial = length % miniFmt->BlockAlign();
+            uint32_t partial  = length % miniFmt->BlockAlign();
             if (partial)
             {
                 if (partial >= (7 * miniFmt->nChannels))
@@ -386,11 +354,10 @@ namespace
             }
             return 0;
 
-        default:
-            return (length * 8) / (miniFmt->BitsPerSample() * miniFmt->nChannels);
+        default: return (length * 8) / (miniFmt->BitsPerSample() * miniFmt->nChannels);
         }
     }
-}
+} // namespace
 
 //--------------------------------------------------------------------------------------
 int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
@@ -404,19 +371,10 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
     }
 
 #if (_WIN32_WINNT >= 0x0602 /*_WIN32_WINNT_WIN8*/)
-    ScopedHandle hFile(safe_handle(CreateFile2(argv[1],
-        GENERIC_READ,
-        FILE_SHARE_READ,
-        OPEN_EXISTING,
-        nullptr)));
+    ScopedHandle hFile(safe_handle(CreateFile2(argv[1], GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, nullptr)));
 #else
-    ScopedHandle hFile(safe_handle(CreateFileW(argv[1],
-        GENERIC_READ,
-        FILE_SHARE_READ,
-        nullptr,
-        OPEN_EXISTING,
-        FILE_ATTRIBUTE_NORMAL,
-        nullptr)));
+    ScopedHandle hFile(
+        safe_handle(CreateFileW(argv[1], GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr)));
 #endif
 
     if (!hFile)
@@ -427,9 +385,8 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
 
     // Dump Header
     HEADER header = {};
-    DWORD bytes;
-    if (!ReadFile(hFile.get(), &header, sizeof(header), &bytes, nullptr)
-        || bytes != sizeof(header))
+    DWORD  bytes;
+    if (!ReadFile(hFile.get(), &header, sizeof(header), &bytes, nullptr) || bytes != sizeof(header))
     {
         wprintf(L"ERROR: File too small for valid wavebank\n");
         return 1;
@@ -453,26 +410,35 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
         return 1;
     }
 
-    wprintf(L"WAVEBANK - %ls\n%ls\nHeader: File version %u, Tool version %u\n\tBankData %u, length %u\n\tEntryMetadata %u, length %u\n\tSeekTables %u, length %u\n\tEntryNames %u, length %u\n\tEntryWaveData %u, length %u\n",
-        argv[1], (be) ? L"BigEndian (Xbox 360 wave bank)" : L"LittleEndian (Windows wave bank)",
-        header.dwHeaderVersion, header.dwVersion,
-        header.Segments[HEADER::SEGIDX_BANKDATA].dwOffset, header.Segments[HEADER::SEGIDX_BANKDATA].dwLength,
-        header.Segments[HEADER::SEGIDX_ENTRYMETADATA].dwOffset, header.Segments[HEADER::SEGIDX_ENTRYMETADATA].dwLength,
-        header.Segments[HEADER::SEGIDX_SEEKTABLES].dwOffset, header.Segments[HEADER::SEGIDX_SEEKTABLES].dwLength,
-        header.Segments[HEADER::SEGIDX_ENTRYNAMES].dwOffset, header.Segments[HEADER::SEGIDX_ENTRYNAMES].dwLength,
-        header.Segments[HEADER::SEGIDX_ENTRYWAVEDATA].dwOffset, header.Segments[HEADER::SEGIDX_ENTRYWAVEDATA].dwLength);
+    wprintf(
+        L"WAVEBANK - %ls\n%ls\nHeader: File version %u, Tool version %u\n\tBankData %u, length %u\n\tEntryMetadata %u, length "
+        L"%u\n\tSeekTables %u, length %u\n\tEntryNames %u, length %u\n\tEntryWaveData %u, length %u\n",
+        argv[1],
+        (be) ? L"BigEndian (Xbox 360 wave bank)" : L"LittleEndian (Windows wave bank)",
+        header.dwHeaderVersion,
+        header.dwVersion,
+        header.Segments[HEADER::SEGIDX_BANKDATA].dwOffset,
+        header.Segments[HEADER::SEGIDX_BANKDATA].dwLength,
+        header.Segments[HEADER::SEGIDX_ENTRYMETADATA].dwOffset,
+        header.Segments[HEADER::SEGIDX_ENTRYMETADATA].dwLength,
+        header.Segments[HEADER::SEGIDX_SEEKTABLES].dwOffset,
+        header.Segments[HEADER::SEGIDX_SEEKTABLES].dwLength,
+        header.Segments[HEADER::SEGIDX_ENTRYNAMES].dwOffset,
+        header.Segments[HEADER::SEGIDX_ENTRYNAMES].dwLength,
+        header.Segments[HEADER::SEGIDX_ENTRYWAVEDATA].dwOffset,
+        header.Segments[HEADER::SEGIDX_ENTRYWAVEDATA].dwLength);
 
     // Bank Data
     BANKDATA bank = {};
 
-    if (SetFilePointer(hFile.get(), static_cast<LONG>(header.Segments[HEADER::SEGIDX_BANKDATA].dwOffset), nullptr, SEEK_SET) == INVALID_SET_FILE_POINTER)
+    if (SetFilePointer(hFile.get(), static_cast<LONG>(header.Segments[HEADER::SEGIDX_BANKDATA].dwOffset), nullptr, SEEK_SET)
+        == INVALID_SET_FILE_POINTER)
     {
         wprintf(L"ERROR: Failed to seek to bank data %u\n", header.Segments[HEADER::SEGIDX_BANKDATA].dwOffset);
         return 1;
     }
 
-    if (!ReadFile(hFile.get(), &bank, sizeof(bank), &bytes, nullptr)
-        || bytes != sizeof(bank))
+    if (!ReadFile(hFile.get(), &bank, sizeof(bank), &bytes, nullptr) || bytes != sizeof(bank))
     {
         wprintf(L"ERROR: Failed reading bank data\n");
         return 1;
@@ -510,18 +476,21 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
     if (*bank.szBankName)
         wprintf(L"\tName \"%hs\"\n", bank.szBankName);
 
-    const wchar_t* aligndesc = L"";
+    wchar_t const* aligndesc = L"";
     if (bank.dwFlags & BANKDATA::TYPE_STREAMING)
     {
-        switch(bank.dwAlignment)
+        switch (bank.dwAlignment)
         {
-        case DVD_SECTOR_SIZE: aligndesc = L" (DVD/HDD)"; break;
+        case DVD_SECTOR_SIZE:           aligndesc = L" (DVD/HDD)"; break;
         case ALIGNMENT_ADVANCED_FORMAT: aligndesc = L" (4Kn)"; break;
         }
     }
 
     wprintf(L"\tEntry metadata size %u\n\tEntry name element size %u\n\tEntry alignment %u%ls\n",
-        bank.dwEntryMetaDataElementSize, bank.dwEntryNameElementSize, bank.dwAlignment, aligndesc);
+        bank.dwEntryMetaDataElementSize,
+        bank.dwEntryNameElementSize,
+        bank.dwAlignment,
+        aligndesc);
 
     if (bank.dwFlags & BANKDATA::FLAGS_COMPACT)
     {
@@ -598,14 +567,14 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
         {
             entryNames.reset(new char[namesBytes]);
 
-            if (SetFilePointer(hFile.get(), static_cast<LONG>(header.Segments[HEADER::SEGIDX_ENTRYNAMES].dwOffset), nullptr, SEEK_SET) == INVALID_SET_FILE_POINTER)
+            if (SetFilePointer(hFile.get(), static_cast<LONG>(header.Segments[HEADER::SEGIDX_ENTRYNAMES].dwOffset), nullptr, SEEK_SET)
+                == INVALID_SET_FILE_POINTER)
             {
                 wprintf(L"ERROR: Failed to seek to entry names data %u\n", header.Segments[HEADER::SEGIDX_ENTRYNAMES].dwOffset);
                 return 1;
             }
 
-            if (!ReadFile(hFile.get(), entryNames.get(), namesBytes, &bytes, nullptr)
-                || namesBytes != bytes)
+            if (!ReadFile(hFile.get(), entryNames.get(), namesBytes, &bytes, nullptr) || namesBytes != bytes)
             {
                 wprintf(L"ERROR: Failed reading entry names\n");
                 return 1;
@@ -621,7 +590,9 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
     {
         if (seekLen < (bank.dwEntryCount * sizeof(uint32_t)))
         {
-            wprintf(L"ERROR: Seek table is too small, needs at least %zu bytes; only %lu bytes\n", bank.dwEntryCount * sizeof(uint32_t), seekLen);
+            wprintf(L"ERROR: Seek table is too small, needs at least %zu bytes; only %lu bytes\n",
+                bank.dwEntryCount * sizeof(uint32_t),
+                seekLen);
         }
         else if ((seekLen % 4) != 0)
         {
@@ -633,14 +604,14 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
 
             seekTables.reset(new uint32_t[seekCount]);
 
-            if (SetFilePointer(hFile.get(), static_cast<LONG>(header.Segments[HEADER::SEGIDX_SEEKTABLES].dwOffset), nullptr, SEEK_SET) == INVALID_SET_FILE_POINTER)
+            if (SetFilePointer(hFile.get(), static_cast<LONG>(header.Segments[HEADER::SEGIDX_SEEKTABLES].dwOffset), nullptr, SEEK_SET)
+                == INVALID_SET_FILE_POINTER)
             {
                 wprintf(L"ERROR: Failed to seek to seek tables %u\n", header.Segments[HEADER::SEGIDX_SEEKTABLES].dwOffset);
                 return 1;
             }
 
-            if (!ReadFile(hFile.get(), seekTables.get(), seekLen, &bytes, nullptr)
-                || seekLen != bytes)
+            if (!ReadFile(hFile.get(), seekTables.get(), seekLen, &bytes, nullptr) || seekLen != bytes)
             {
                 wprintf(L"ERROR: Failed reading seek tables\n");
                 return 1;
@@ -668,14 +639,14 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
         entries.reset(reinterpret_cast<uint8_t*>(new ENTRY[bank.dwEntryCount]));
     }
 
-    if (SetFilePointer(hFile.get(), static_cast<LONG>(header.Segments[HEADER::SEGIDX_ENTRYMETADATA].dwOffset), nullptr, SEEK_SET) == INVALID_SET_FILE_POINTER)
+    if (SetFilePointer(hFile.get(), static_cast<LONG>(header.Segments[HEADER::SEGIDX_ENTRYMETADATA].dwOffset), nullptr, SEEK_SET)
+        == INVALID_SET_FILE_POINTER)
     {
         wprintf(L"ERROR: Failed to seek to entry metadata data %u\n", header.Segments[HEADER::SEGIDX_ENTRYMETADATA].dwOffset);
         return 1;
     }
 
-    if (!ReadFile(hFile.get(), entries.get(), metadataBytes, &bytes, nullptr)
-        || metadataBytes != bytes)
+    if (!ReadFile(hFile.get(), entries.get(), metadataBytes, &bytes, nullptr) || metadataBytes != bytes)
     {
         wprintf(L"ERROR: Failed reading entry metadata\n");
         return 1;
@@ -694,17 +665,17 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
     bool hasxma = false;
     for (DWORD j = 0; j < bank.dwEntryCount; ++j)
     {
-        DWORD dwOffset;
-        DWORD dwLength;
-        DWORD Duration = 0;
-        DWORD DurationCompact = 0;
+        DWORD                 dwOffset;
+        DWORD                 dwLength;
+        DWORD                 Duration        = 0;
+        DWORD                 DurationCompact = 0;
         const MINIWAVEFORMAT* miniFmt;
 
         uint32_t* seekTable = nullptr;
         if (seekTables)
         {
             uint32_t baseOffset = bank.dwEntryCount * sizeof(uint32_t);
-            uint32_t offset = seekTables[j];
+            uint32_t offset     = seekTables[j];
             if (offset != uint32_t(-1))
             {
                 if ((baseOffset + offset) >= seekLen)
@@ -732,12 +703,13 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
 
             wprintf(L"  Entry %lu\n", j);
 
-            miniFmt = &bank.CompactFormat;
+            miniFmt  = &bank.CompactFormat;
             dwOffset = entry.dwOffset * bank.dwAlignment;
 
             if (j < (bank.dwEntryCount - 1))
             {
-                dwLength = (reinterpret_cast<const ENTRYCOMPACT*>(entries.get())[j + 1].dwOffset * bank.dwAlignment) - dwOffset - entry.dwLengthDeviation;
+                dwLength = (reinterpret_cast<const ENTRYCOMPACT*>(entries.get())[j + 1].dwOffset * bank.dwAlignment) - dwOffset
+                           - entry.dwLengthDeviation;
             }
             else
             {
@@ -772,10 +744,10 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
                 wprintf(L"\tFLAGS_IGNORELOOP\n");
             }
 
-            miniFmt = &entry.Format;
-            dwOffset = entry.PlayRegion.dwOffset;
-            dwLength = entry.PlayRegion.dwLength;
-            Duration = entry.Duration;
+            miniFmt         = &entry.Format;
+            dwOffset        = entry.PlayRegion.dwOffset;
+            dwLength        = entry.PlayRegion.dwLength;
+            Duration        = entry.Duration;
             DurationCompact = GetDuration(entry.PlayRegion.dwLength, miniFmt, seekTable);
         }
 
@@ -788,7 +760,6 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
 
             wprintf(L"\t\"%hs\"\n", name);
         }
-
 
         if (bank.dwFlags & BANKDATA::FLAGS_COMPACT)
         {
@@ -813,7 +784,7 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
             }
         }
 
-        const char* fmtstr = nullptr;
+        char const* fmtstr = nullptr;
         switch (miniFmt->wFormatTag)
         {
         case MINIWAVEFORMAT::TAG_PCM:   fmtstr = "PCM"; break;
@@ -824,16 +795,18 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
 
         wprintf(L"\t%hs %u channels, %u-bit, %u Hz\n\tblockAlign %lu, avgBytesPerSec %lu\n",
             fmtstr,
-            miniFmt->nChannels, miniFmt->BitsPerSample(), miniFmt->nSamplesPerSec,
-            miniFmt->BlockAlign(), miniFmt->AvgBytesPerSec());
+            miniFmt->nChannels,
+            miniFmt->BitsPerSample(),
+            miniFmt->nSamplesPerSec,
+            miniFmt->BlockAlign(),
+            miniFmt->AvgBytesPerSec());
 
         if (!dwLength)
         {
             wprintf(L"ERROR: Entry length is 0\n");
         }
 
-        if (dwOffset > waveLen
-            || (dwOffset + dwLength) > waveLen)
+        if (dwOffset > waveLen || (dwOffset + dwLength) > waveLen)
         {
             wprintf(L"ERROR: Invalid wave data region for entry\n");
         }

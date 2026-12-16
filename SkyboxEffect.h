@@ -15,7 +15,6 @@
 
 #include <vector>
 
-
 namespace DX
 {
     class SkyboxEffect : public DirectX::IEffect, public DirectX::IEffectMatrices
@@ -23,16 +22,15 @@ namespace DX
     public:
         explicit SkyboxEffect(_In_ ID3D11Device* device);
 
-        SkyboxEffect(SkyboxEffect&&) = delete;
-        SkyboxEffect& operator= (SkyboxEffect&&) = delete;
+        SkyboxEffect(SkyboxEffect&&)            = delete;
+        SkyboxEffect& operator=(SkyboxEffect&&) = delete;
 
-        SkyboxEffect(SkyboxEffect const&) = delete;
-        SkyboxEffect& operator= (SkyboxEffect const&) = delete;
+        SkyboxEffect(SkyboxEffect const&)            = delete;
+        SkyboxEffect& operator=(SkyboxEffect const&) = delete;
 
         // IEffect methods.
         virtual void __cdecl Apply(_In_ ID3D11DeviceContext* deviceContext) override;
-        virtual void __cdecl GetVertexShaderBytecode(
-            _Out_ void const** pShaderByteCode, _Out_ size_t* pByteCodeLength) override;
+        virtual void __cdecl GetVertexShaderBytecode(_Out_ void const** pShaderByteCode, _Out_ size_t* pByteCodeLength) override;
 
         // Camera settings.
         void XM_CALLCONV SetWorld(DirectX::FXMMATRIX value) override;
@@ -44,8 +42,8 @@ namespace DX
         void __cdecl SetTexture(_In_opt_ ID3D11ShaderResourceView* value);
 
     private:
-        Microsoft::WRL::ComPtr<ID3D11VertexShader>  m_vs;
-        Microsoft::WRL::ComPtr<ID3D11PixelShader>   m_ps;
+        Microsoft::WRL::ComPtr<ID3D11VertexShader> m_vs;
+        Microsoft::WRL::ComPtr<ID3D11PixelShader>  m_ps;
 
         uint32_t m_dirtyFlags;
 
@@ -53,14 +51,11 @@ namespace DX
         DirectX::SimpleMath::Matrix m_proj;
         DirectX::SimpleMath::Matrix m_worldViewProj;
 
-        Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>    m_texture;
-        std::vector<uint8_t>                                m_vsBlob;
+        Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_texture;
+        std::vector<uint8_t>                             m_vsBlob;
 
-        XM_ALIGNED_STRUCT(16) SkyboxEffectConstants
-        {
-            DirectX::XMMATRIX worldViewProj;
-        };
+        XM_ALIGNED_STRUCT(16) SkyboxEffectConstants { DirectX::XMMATRIX worldViewProj; };
 
-        DirectX::ConstantBuffer<SkyboxEffectConstants>      m_constantBuffer;
+        DirectX::ConstantBuffer<SkyboxEffectConstants> m_constantBuffer;
     };
-}
+} // namespace DX

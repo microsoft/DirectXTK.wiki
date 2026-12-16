@@ -30,24 +30,24 @@
 class SpriteSheet
 {
 public:
-    SpriteSheet() = default;
+    SpriteSheet()  = default;
     ~SpriteSheet() = default;
 
-    SpriteSheet(SpriteSheet&&) = default;
-    SpriteSheet& operator= (SpriteSheet&&) = default;
+    SpriteSheet(SpriteSheet&&)            = default;
+    SpriteSheet& operator=(SpriteSheet&&) = default;
 
-    SpriteSheet(SpriteSheet const&) = delete;
-    SpriteSheet& operator= (SpriteSheet const&) = delete;
+    SpriteSheet(SpriteSheet const&)            = delete;
+    SpriteSheet& operator=(SpriteSheet const&) = delete;
 
     struct SpriteFrame
     {
-        RECT                sourceRect;
-        DirectX::XMFLOAT2   size;
-        DirectX::XMFLOAT2   origin;
-        bool                rotated;
+        RECT              sourceRect;
+        DirectX::XMFLOAT2 size;
+        DirectX::XMFLOAT2 origin;
+        bool              rotated;
     };
 
-    void Load(ID3D11ShaderResourceView* texture, const wchar_t* szFileName)
+    void Load(ID3D11ShaderResourceView* texture, wchar_t const* szFileName)
     {
         mSprites.clear();
 
@@ -81,11 +81,12 @@ public:
                 }
                 else
                 {
-                    // Parse lines of form: Name;rotatedInt;xInt;yInt;widthInt;heightInt;origWidthInt;origHeightInt;offsetXFloat;offsetYFloat
-                    static const wchar_t* delim = L";\n";
+                    // Parse lines of form:
+                    // Name;rotatedInt;xInt;yInt;widthInt;heightInt;origWidthInt;origHeightInt;offsetXFloat;offsetYFloat
+                    static wchar_t const* delim = L";\n";
 
                     wchar_t* context = nullptr;
-                    wchar_t* name = wcstok_s(strLine, delim, &context);
+                    wchar_t* name    = wcstok_s(strLine, delim, &context);
                     if (!name || !*name)
                         throw std::runtime_error("SpriteSheet encountered invalid .txt data");
 
@@ -112,13 +113,13 @@ public:
                     str = wcstok_s(nullptr, delim, &context);
                     if (!str)
                         throw std::runtime_error("SpriteSheet encountered invalid .txt data");
-                    LONG dx = _wtol(str);
+                    LONG dx                = _wtol(str);
                     frame.sourceRect.right = frame.sourceRect.left + dx;
 
                     str = wcstok_s(nullptr, delim, &context);
                     if (!str)
                         throw std::runtime_error("SpriteSheet encountered invalid .txt data");
-                    LONG dy = +_wtol(str);
+                    LONG dy                 = +_wtol(str);
                     frame.sourceRect.bottom = frame.sourceRect.top + dy;
 
                     str = wcstok_s(nullptr, delim, &context);
@@ -160,7 +161,7 @@ public:
         }
     }
 
-    const SpriteFrame* Find(const wchar_t* name) const
+    SpriteFrame const* Find(wchar_t const* name) const
     {
         auto it = mSprites.find(name);
         if (it == mSprites.cend())
@@ -170,9 +171,14 @@ public:
     }
 
     // Draw overloads specifying position and scale as XMFLOAT2.
-    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch, const SpriteFrame& frame, DirectX::XMFLOAT2 const& position,
-        DirectX::FXMVECTOR color = DirectX::Colors::White, float rotation = 0, float scale = 1,
-        DirectX::SpriteEffects effects = DirectX::SpriteEffects_None, float layerDepth = 0) const
+    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch,
+        SpriteFrame const&                      frame,
+        DirectX::XMFLOAT2 const&                position,
+        DirectX::FXMVECTOR                      color      = DirectX::Colors::White,
+        float                                   rotation   = 0,
+        float                                   scale      = 1,
+        DirectX::SpriteEffects                  effects    = DirectX::SpriteEffects_None,
+        float                                   layerDepth = 0) const
     {
         assert(batch != nullptr);
         using namespace DirectX;
@@ -182,26 +188,31 @@ public:
             rotation -= XM_PIDIV2;
             switch (effects)
             {
-            case SpriteEffects_FlipHorizontally:    effects = SpriteEffects_FlipVertically; break;
-            case SpriteEffects_FlipVertically:      effects = SpriteEffects_FlipHorizontally; break;
-            default: break;
+            case SpriteEffects_FlipHorizontally: effects = SpriteEffects_FlipVertically; break;
+            case SpriteEffects_FlipVertically:   effects = SpriteEffects_FlipHorizontally; break;
+            default:                             break;
             }
         }
 
         XMFLOAT2 origin = frame.origin;
         switch (effects)
         {
-        case SpriteEffects_FlipHorizontally:    origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
-        case SpriteEffects_FlipVertically:      origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
-        default: break;
+        case SpriteEffects_FlipHorizontally: origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
+        case SpriteEffects_FlipVertically:   origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
+        default:                             break;
         }
 
         batch->Draw(mTexture.Get(), position, &frame.sourceRect, color, rotation, origin, scale, effects, layerDepth);
     }
 
-    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch, const SpriteFrame& frame, DirectX::XMFLOAT2 const& position,
-        DirectX::FXMVECTOR color, float rotation, DirectX::XMFLOAT2 const& scale,
-        DirectX::SpriteEffects effects = DirectX::SpriteEffects_None, float layerDepth = 0) const
+    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch,
+        SpriteFrame const&                      frame,
+        DirectX::XMFLOAT2 const&                position,
+        DirectX::FXMVECTOR                      color,
+        float                                   rotation,
+        DirectX::XMFLOAT2 const&                scale,
+        DirectX::SpriteEffects                  effects    = DirectX::SpriteEffects_None,
+        float                                   layerDepth = 0) const
 
     {
         assert(batch != nullptr);
@@ -212,27 +223,32 @@ public:
             rotation -= XM_PIDIV2;
             switch (effects)
             {
-            case SpriteEffects_FlipHorizontally:    effects = SpriteEffects_FlipVertically; break;
-            case SpriteEffects_FlipVertically:      effects = SpriteEffects_FlipHorizontally; break;
-            default: break;
+            case SpriteEffects_FlipHorizontally: effects = SpriteEffects_FlipVertically; break;
+            case SpriteEffects_FlipVertically:   effects = SpriteEffects_FlipHorizontally; break;
+            default:                             break;
             }
         }
 
         XMFLOAT2 origin = frame.origin;
         switch (effects)
         {
-        case SpriteEffects_FlipHorizontally:    origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
-        case SpriteEffects_FlipVertically:      origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
-        default: break;
+        case SpriteEffects_FlipHorizontally: origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
+        case SpriteEffects_FlipVertically:   origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
+        default:                             break;
         }
 
         batch->Draw(mTexture.Get(), position, &frame.sourceRect, color, rotation, origin, scale, effects, layerDepth);
     }
 
     // Draw overloads specifying position and scale via the first two components of an XMVECTOR.
-    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch, const SpriteFrame& frame, DirectX::FXMVECTOR position,
-        DirectX::FXMVECTOR color = DirectX::Colors::White, float rotation = 0, float scale = 1,
-        DirectX::SpriteEffects effects = DirectX::SpriteEffects_None, float layerDepth = 0) const
+    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch,
+        SpriteFrame const&                      frame,
+        DirectX::FXMVECTOR                      position,
+        DirectX::FXMVECTOR                      color      = DirectX::Colors::White,
+        float                                   rotation   = 0,
+        float                                   scale      = 1,
+        DirectX::SpriteEffects                  effects    = DirectX::SpriteEffects_None,
+        float                                   layerDepth = 0) const
     {
         assert(batch != nullptr);
         using namespace DirectX;
@@ -242,27 +258,32 @@ public:
             rotation -= XM_PIDIV2;
             switch (effects)
             {
-            case SpriteEffects_FlipHorizontally:    effects = SpriteEffects_FlipVertically; break;
-            case SpriteEffects_FlipVertically:      effects = SpriteEffects_FlipHorizontally; break;
-            default: break;
+            case SpriteEffects_FlipHorizontally: effects = SpriteEffects_FlipVertically; break;
+            case SpriteEffects_FlipVertically:   effects = SpriteEffects_FlipHorizontally; break;
+            default:                             break;
             }
         }
 
         XMFLOAT2 origin = frame.origin;
         switch (effects)
         {
-        case SpriteEffects_FlipHorizontally:    origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
-        case SpriteEffects_FlipVertically:      origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
-        default: break;
+        case SpriteEffects_FlipHorizontally: origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
+        case SpriteEffects_FlipVertically:   origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
+        default:                             break;
         }
         XMVECTOR vorigin = XMLoadFloat2(&origin);
 
         batch->Draw(mTexture.Get(), position, &frame.sourceRect, color, rotation, vorigin, scale, effects, layerDepth);
     }
 
-    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch, const SpriteFrame& frame, DirectX::FXMVECTOR position,
-        DirectX::FXMVECTOR color, float rotation, DirectX::GXMVECTOR scale,
-        DirectX::SpriteEffects effects = DirectX::SpriteEffects_None, float layerDepth = 0) const
+    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch,
+        SpriteFrame const&                      frame,
+        DirectX::FXMVECTOR                      position,
+        DirectX::FXMVECTOR                      color,
+        float                                   rotation,
+        DirectX::GXMVECTOR                      scale,
+        DirectX::SpriteEffects                  effects    = DirectX::SpriteEffects_None,
+        float                                   layerDepth = 0) const
     {
         assert(batch != nullptr);
         using namespace DirectX;
@@ -272,18 +293,18 @@ public:
             rotation -= XM_PIDIV2;
             switch (effects)
             {
-            case SpriteEffects_FlipHorizontally:    effects = SpriteEffects_FlipVertically; break;
-            case SpriteEffects_FlipVertically:      effects = SpriteEffects_FlipHorizontally; break;
-            default: break;
+            case SpriteEffects_FlipHorizontally: effects = SpriteEffects_FlipVertically; break;
+            case SpriteEffects_FlipVertically:   effects = SpriteEffects_FlipHorizontally; break;
+            default:                             break;
             }
         }
 
         XMFLOAT2 origin = frame.origin;
         switch (effects)
         {
-        case SpriteEffects_FlipHorizontally:    origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
-        case SpriteEffects_FlipVertically:      origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
-        default: break;
+        case SpriteEffects_FlipHorizontally: origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
+        case SpriteEffects_FlipVertically:   origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
+        default:                             break;
         }
         XMVECTOR vorigin = XMLoadFloat2(&origin);
 
@@ -291,9 +312,13 @@ public:
     }
 
     // Draw overloads specifying position as a RECT.
-    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch, const SpriteFrame& frame, RECT const& destinationRectangle,
-        DirectX::FXMVECTOR color = DirectX::Colors::White, float rotation = 0,
-        DirectX::SpriteEffects effects = DirectX::SpriteEffects_None, float layerDepth = 0) const
+    void XM_CALLCONV Draw(DirectX::SpriteBatch* batch,
+        SpriteFrame const&                      frame,
+        RECT const&                             destinationRectangle,
+        DirectX::FXMVECTOR                      color      = DirectX::Colors::White,
+        float                                   rotation   = 0,
+        DirectX::SpriteEffects                  effects    = DirectX::SpriteEffects_None,
+        float                                   layerDepth = 0) const
     {
         assert(batch != nullptr);
         using namespace DirectX;
@@ -303,24 +328,24 @@ public:
             rotation -= XM_PIDIV2;
             switch (effects)
             {
-            case SpriteEffects_FlipHorizontally:    effects = SpriteEffects_FlipVertically; break;
-            case SpriteEffects_FlipVertically:      effects = SpriteEffects_FlipHorizontally; break;
-            default: break;
+            case SpriteEffects_FlipHorizontally: effects = SpriteEffects_FlipVertically; break;
+            case SpriteEffects_FlipVertically:   effects = SpriteEffects_FlipHorizontally; break;
+            default:                             break;
             }
         }
 
         XMFLOAT2 origin = frame.origin;
         switch (effects)
         {
-        case SpriteEffects_FlipHorizontally:    origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
-        case SpriteEffects_FlipVertically:      origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
-        default: break;
+        case SpriteEffects_FlipHorizontally: origin.x = float(frame.sourceRect.right - frame.sourceRect.left) - origin.x; break;
+        case SpriteEffects_FlipVertically:   origin.y = float(frame.sourceRect.bottom - frame.sourceRect.top) - origin.y; break;
+        default:                             break;
         }
 
         batch->Draw(mTexture.Get(), destinationRectangle, &frame.sourceRect, color, rotation, origin, effects, layerDepth);
     }
 
 private:
-    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>    mTexture;
-    std::map<std::wstring, SpriteFrame>                 mSprites;
+    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> mTexture;
+    std::map<std::wstring, SpriteFrame>              mSprites;
 };

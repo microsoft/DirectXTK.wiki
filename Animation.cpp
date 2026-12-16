@@ -22,10 +22,10 @@ using namespace DirectX;
 //--------------------------------------------------------------------------------------
 namespace
 {
-#pragma pack(push,8)
+#pragma pack(push, 8)
 
     constexpr uint32_t SDKMESH_FILE_VERSION = 101;
-    constexpr uint32_t MAX_FRAME_NAME = 100;
+    constexpr uint32_t MAX_FRAME_NAME       = 100;
 
     struct SDKANIMATION_FILE_HEADER
     {
@@ -55,7 +55,7 @@ namespace
         char FrameName[MAX_FRAME_NAME];
         union
         {
-            uint64_t DataOffset;
+            uint64_t           DataOffset;
             SDKANIMATION_DATA* pAnimationData;
         };
     };
@@ -63,13 +63,12 @@ namespace
     static_assert(sizeof(SDKANIMATION_FRAME_DATA) == 112, "SDK Mesh structure size incorrect");
 
 #pragma pack(pop)
-}
+} // namespace
 
-AnimationSDKMESH::AnimationSDKMESH() noexcept :
-    m_animTime(0.0),
-    m_animSize(0)
-{
-}
+AnimationSDKMESH::AnimationSDKMESH() noexcept
+    : m_animTime(0.0),
+      m_animSize(0)
+{}
 
 HRESULT AnimationSDKMESH::Load(_In_z_ const wchar_t* fileName)
 {
@@ -82,7 +81,7 @@ HRESULT AnimationSDKMESH::Load(_In_z_ const wchar_t* fileName)
     if (!inFile)
         return E_FAIL;
 
-    const std::streampos len = inFile.tellg();
+    std::streampos const len = inFile.tellg();
     if (!inFile)
         return E_FAIL;
 
@@ -108,12 +107,8 @@ HRESULT AnimationSDKMESH::Load(_In_z_ const wchar_t* fileName)
 
     auto header = reinterpret_cast<const SDKANIMATION_FILE_HEADER*>(blob.get());
 
-    if (header->Version != SDKMESH_FILE_VERSION
-        || header->IsBigEndian != 0
-        || header->FrameTransformType != 0 /*FTT_RELATIVE*/
-        || header->NumAnimationKeys == 0
-        || header->NumFrames == 0
-        || header->AnimationFPS == 0)
+    if (header->Version != SDKMESH_FILE_VERSION || header->IsBigEndian != 0 || header->FrameTransformType != 0 /*FTT_RELATIVE*/
+        || header->NumAnimationKeys == 0 || header->NumFrames == 0 || header->AnimationFPS == 0)
         return HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED);
 
     uint64_t dataSize = header->AnimationDataOffset + header->AnimationDataSize;
@@ -126,7 +121,7 @@ HRESULT AnimationSDKMESH::Load(_In_z_ const wchar_t* fileName)
     return S_OK;
 }
 
-bool AnimationSDKMESH::Bind(const Model& model)
+bool AnimationSDKMESH::Bind(Model const& model)
 {
     assert(m_animData && m_animSize > 0);
 
@@ -148,9 +143,8 @@ bool AnimationSDKMESH::Bind(const Model& model)
     for (size_t j = 0; j < header->NumFrames; ++j)
     {
         uint64_t offset = sizeof(SDKANIMATION_FILE_HEADER) + frameData[j].DataOffset;
-        uint64_t end = offset + sizeof(SDKANIMATION_DATA) * uint64_t(header->NumAnimationKeys);
-        if (end > UINT32_MAX
-            || end > m_animSize)
+        uint64_t end    = offset + sizeof(SDKANIMATION_DATA) * uint64_t(header->NumAnimationKeys);
+        if (end > UINT32_MAX || end > m_animSize)
             throw std::runtime_error("Animation file invalid");
 
         frameData[j].pAnimationData = reinterpret_cast<SDKANIMATION_DATA*>(m_animData.get() + offset);
@@ -159,12 +153,12 @@ bool AnimationSDKMESH::Bind(const Model& model)
         MultiByteToWideChar(CP_UTF8, 0, frameData[j].FrameName, -1, frameName, MAX_FRAME_NAME);
 
         size_t count = 0;
-        for (const auto& it : model.bones)
+        for (auto const& it : model.bones)
         {
             if (_wcsicmp(frameName, it.name.c_str()) == 0)
             {
                 m_boneToTrack[count] = static_cast<uint32_t>(j);
-                result = true;
+                result               = true;
                 break;
             }
 
@@ -182,11 +176,7 @@ void AnimationSDKMESH::Update(float delta)
     m_animTime += static_cast<double>(delta);
 }
 
-_Use_decl_annotations_
-void AnimationSDKMESH::Apply(
-    const DirectX::Model& model,
-    size_t nbones,
-    XMMATRIX* boneTransforms) const
+_Use_decl_annotations_ void AnimationSDKMESH::Apply(DirectX::Model const& model, size_t nbones, XMMATRIX* boneTransforms) const
 {
     assert(m_animData && m_animSize > 0);
 
@@ -224,7 +214,7 @@ void AnimationSDKMESH::Apply(
         else
         {
             auto frame = &frameData[m_boneToTrack[j]];
-            auto data = &frame->pAnimationData[tick];
+            auto data  = &frame->pAnimationData[tick];
 
             XMVECTOR quat = XMVectorSet(data->Orientation.x, data->Orientation.y, data->Orientation.z, data->Orientation.w);
             if (XMVector4Equal(quat, g_XMZero))
@@ -232,9 +222,9 @@ void AnimationSDKMESH::Apply(
             else
                 quat = XMQuaternionNormalize(quat);
 
-            XMMATRIX trans = XMMatrixTranslation(data->Translation.x, data->Translation.y, data->Translation.z);
+            XMMATRIX trans    = XMMatrixTranslation(data->Translation.x, data->Translation.y, data->Translation.z);
             XMMATRIX rotation = XMMatrixRotationQuaternion(quat);
-            XMMATRIX scale = XMMatrixScaling(data->Scaling.x, data->Scaling.y, data->Scaling.z);
+            XMMATRIX scale    = XMMatrixScaling(data->Scaling.x, data->Scaling.y, data->Scaling.z);
 
             m_animBones[j] = XMMatrixMultiply(XMMatrixMultiply(rotation, scale), trans);
         }
@@ -250,18 +240,17 @@ void AnimationSDKMESH::Apply(
     }
 }
 
-
 //--------------------------------------------------------------------------------------
 // Visual Studio Starter Kit CMO animation
 //--------------------------------------------------------------------------------------
 namespace
 {
-#pragma pack(push,1)
+#pragma pack(push, 1)
 
     struct Clip
     {
-        float StartTime;
-        float EndTime;
+        float    StartTime;
+        float    EndTime;
         uint32_t keys;
     };
 
@@ -269,25 +258,23 @@ namespace
 
     struct Keyframe
     {
-        uint32_t BoneIndex;
-        float Time;
+        uint32_t            BoneIndex;
+        float               Time;
         DirectX::XMFLOAT4X4 Transform;
     };
 
     static_assert(sizeof(Keyframe) == 72, "CMO Mesh structure size incorrect");
 
 #pragma pack(pop)
-}
+} // namespace
 
-AnimationCMO::AnimationCMO() noexcept :
-    m_animTime(0.f),
-    m_startTime(0.f),
-    m_endTime(0.f)
-{
-}
+AnimationCMO::AnimationCMO() noexcept
+    : m_animTime(0.f),
+      m_startTime(0.f),
+      m_endTime(0.f)
+{}
 
-_Use_decl_annotations_
-HRESULT AnimationCMO::Load(const wchar_t* fileName, size_t offset, const wchar_t* clipName)
+_Use_decl_annotations_ HRESULT AnimationCMO::Load(wchar_t const* fileName, size_t offset, wchar_t const* clipName)
 {
     if (!fileName || !offset)
         return E_INVALIDARG;
@@ -296,7 +283,7 @@ HRESULT AnimationCMO::Load(const wchar_t* fileName, size_t offset, const wchar_t
     if (!inFile)
         return E_FAIL;
 
-    const std::streampos len = inFile.tellg();
+    std::streampos const len = inFile.tellg();
     if (!inFile)
         return E_FAIL;
 
@@ -323,7 +310,7 @@ HRESULT AnimationCMO::Load(const wchar_t* fileName, size_t offset, const wchar_t
 
     inFile.close();
 
-    auto nClips = reinterpret_cast<const uint32_t*>(blob.get());
+    auto   nClips   = reinterpret_cast<uint32_t const*>(blob.get());
     size_t usedSize = sizeof(uint32_t);
     if (dataSize < usedSize)
         return HRESULT_FROM_WIN32(ERROR_HANDLE_EOF);
@@ -334,18 +321,18 @@ HRESULT AnimationCMO::Load(const wchar_t* fileName, size_t offset, const wchar_t
     for (size_t j = 0; j < *nClips; ++j)
     {
         // Clip name
-        auto nName = reinterpret_cast<const uint32_t*>(blob.get() + usedSize);
+        auto nName = reinterpret_cast<uint32_t const*>(blob.get() + usedSize);
         usedSize += sizeof(uint32_t);
         if (dataSize < usedSize)
             return HRESULT_FROM_WIN32(ERROR_HANDLE_EOF);
 
-        auto name = reinterpret_cast<const wchar_t*>(blob.get() + usedSize);
+        auto name = reinterpret_cast<wchar_t const*>(blob.get() + usedSize);
 
         usedSize += sizeof(wchar_t) * (*nName);
         if (dataSize < usedSize)
             return HRESULT_FROM_WIN32(ERROR_HANDLE_EOF);
 
-        auto clip = reinterpret_cast<const Clip*>(blob.get() + usedSize);
+        auto clip = reinterpret_cast<Clip const*>(blob.get() + usedSize);
         usedSize += sizeof(Clip);
         if (dataSize < usedSize)
             return HRESULT_FROM_WIN32(ERROR_HANDLE_EOF);
@@ -353,7 +340,7 @@ HRESULT AnimationCMO::Load(const wchar_t* fileName, size_t offset, const wchar_t
         if (!clip->keys)
             return HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED);
 
-        auto keys = reinterpret_cast<const Keyframe*>(blob.get() + usedSize);
+        auto keys = reinterpret_cast<Keyframe const*>(blob.get() + usedSize);
         usedSize += sizeof(Keyframe) * clip->keys;
         if (dataSize < usedSize)
             return HRESULT_FROM_WIN32(ERROR_HANDLE_EOF);
@@ -361,16 +348,16 @@ HRESULT AnimationCMO::Load(const wchar_t* fileName, size_t offset, const wchar_t
         if (!clipName || _wcsicmp(clipName, name) == 0)
         {
             m_startTime = clip->StartTime;
-            m_endTime = clip->EndTime;
+            m_endTime   = clip->EndTime;
 
             m_keys.resize(clip->keys);
             m_transforms = ModelBone::MakeArray(clip->keys);
 
             for (size_t k = 0; k < clip->keys; ++k)
             {
-                m_keys[k].first = keys[k].BoneIndex;
+                m_keys[k].first  = keys[k].BoneIndex;
                 m_keys[k].second = keys[k].Time;
-                m_transforms[k] = XMLoadFloat4x4(&keys[k].Transform);
+                m_transforms[k]  = XMLoadFloat4x4(&keys[k].Transform);
             }
 
             return S_OK;
@@ -380,7 +367,7 @@ HRESULT AnimationCMO::Load(const wchar_t* fileName, size_t offset, const wchar_t
     return E_FAIL;
 }
 
-void AnimationCMO::Bind(const Model& model)
+void AnimationCMO::Bind(Model const& model)
 {
     assert(!m_keys.empty());
 
@@ -396,11 +383,7 @@ void AnimationCMO::Update(float delta)
     }
 }
 
-_Use_decl_annotations_
-void AnimationCMO::Apply(
-    const Model& model,
-    size_t nbones,
-    XMMATRIX* boneTransforms) const
+_Use_decl_annotations_ void AnimationCMO::Apply(Model const& model, size_t nbones, XMMATRIX* boneTransforms) const
 {
     assert(!m_keys.empty());
 
@@ -421,7 +404,6 @@ void AnimationCMO::Apply(
 
     // Compute local bone transforms
     model.CopyBoneTransformsTo(nbones, m_animBones.get());
-
 
     // Apply keyframes
     if (m_animTime >= m_startTime)

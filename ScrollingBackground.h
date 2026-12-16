@@ -20,21 +20,20 @@
 class ScrollingBackground
 {
 public:
-    ScrollingBackground() noexcept :
-        mScreenHeight(0),
-        mTextureWidth(0),
-        mTextureHeight(0),
-        mScreenPos{},
-        mTextureSize{},
-        mOrigin{}
-    {
-    }
+    ScrollingBackground() noexcept
+        : mScreenHeight(0),
+          mTextureWidth(0),
+          mTextureHeight(0),
+          mScreenPos{},
+          mTextureSize{},
+          mOrigin{}
+    {}
 
-    ScrollingBackground(ScrollingBackground&&) = default;
-    ScrollingBackground& operator= (ScrollingBackground&&) = default;
+    ScrollingBackground(ScrollingBackground&&)            = default;
+    ScrollingBackground& operator=(ScrollingBackground&&) = default;
 
-    ScrollingBackground(ScrollingBackground const&) = default;
-    ScrollingBackground& operator= (ScrollingBackground const&) = default;
+    ScrollingBackground(ScrollingBackground const&)            = default;
+    ScrollingBackground& operator=(ScrollingBackground const&) = default;
 
     void Load(ID3D11ShaderResourceView* texture)
     {
@@ -57,7 +56,7 @@ public:
             D3D11_TEXTURE2D_DESC desc;
             tex2D->GetDesc(&desc);
 
-            mTextureWidth = int(desc.Width);
+            mTextureWidth  = int(desc.Width);
             mTextureHeight = int(desc.Height);
 
             mTextureSize.x = 0.f;
@@ -87,20 +86,18 @@ public:
         using namespace DirectX;
 
         XMVECTOR screenPos = XMLoadFloat2(&mScreenPos);
-        XMVECTOR origin = XMLoadFloat2(&mOrigin);
+        XMVECTOR origin    = XMLoadFloat2(&mOrigin);
 
         if (mScreenPos.y < float(mScreenHeight))
         {
-            batch->Draw(mTexture.Get(), screenPos, nullptr,
-                Colors::White, 0.f, origin, g_XMOne, SpriteEffects_None, 0.f);
+            batch->Draw(mTexture.Get(), screenPos, nullptr, Colors::White, 0.f, origin, g_XMOne, SpriteEffects_None, 0.f);
         }
 
         XMVECTOR textureSize = XMLoadFloat2(&mTextureSize);
 
         screenPos -= textureSize;
 
-        batch->Draw(mTexture.Get(), screenPos, nullptr,
-            Colors::White, 0.f, origin, g_XMOne, SpriteEffects_None, 0.f);
+        batch->Draw(mTexture.Get(), screenPos, nullptr, Colors::White, 0.f, origin, g_XMOne, SpriteEffects_None, 0.f);
 
         int pixels = static_cast<int>(XMVectorGetY(screenPos)) + mTextureHeight;
         while (pixels < mScreenHeight)
@@ -108,17 +105,16 @@ public:
             screenPos += textureSize;
             pixels += mTextureHeight;
 
-            batch->Draw(mTexture.Get(), screenPos, nullptr,
-                Colors::White, 0.f, origin, g_XMOne, SpriteEffects_None, 0.f);
+            batch->Draw(mTexture.Get(), screenPos, nullptr, Colors::White, 0.f, origin, g_XMOne, SpriteEffects_None, 0.f);
         }
     }
 
 private:
-    int                                                 mScreenHeight;
-    int                                                 mTextureWidth;
-    int                                                 mTextureHeight;
-    DirectX::XMFLOAT2                                   mScreenPos;
-    DirectX::XMFLOAT2                                   mTextureSize;
-    DirectX::XMFLOAT2                                   mOrigin;
-    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>    mTexture;
+    int                                              mScreenHeight;
+    int                                              mTextureWidth;
+    int                                              mTextureHeight;
+    DirectX::XMFLOAT2                                mScreenPos;
+    DirectX::XMFLOAT2                                mTextureSize;
+    DirectX::XMFLOAT2                                mOrigin;
+    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> mTexture;
 };

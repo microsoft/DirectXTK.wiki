@@ -21,7 +21,6 @@
 
 #include <wrl/client.h>
 
-
 namespace DX
 {
     class TextConsole
@@ -30,18 +29,18 @@ namespace DX
         TextConsole() noexcept;
         TextConsole(_In_ ID3D11DeviceContext* context, _In_z_ const wchar_t* fontName) noexcept(false);
 
-        TextConsole(TextConsole&&) = delete;
-        TextConsole& operator= (TextConsole&&) = delete;
+        TextConsole(TextConsole&&)            = delete;
+        TextConsole& operator=(TextConsole&&) = delete;
 
-        TextConsole(TextConsole const&) = delete;
-        TextConsole& operator= (TextConsole const&) = delete;
+        TextConsole(TextConsole const&)            = delete;
+        TextConsole& operator=(TextConsole const&) = delete;
 
         void Render();
 
         void Clear() noexcept;
 
-        void Write(_In_z_ const wchar_t *str);
-        void WriteLine(_In_z_ const wchar_t *str);
+        void Write(_In_z_ const wchar_t* str);
+        void WriteLine(_In_z_ const wchar_t* str);
         void Format(_In_z_ _Printf_format_string_ const wchar_t* strFormat, ...);
 
         void SetWindow(const RECT& layout);
@@ -61,24 +60,24 @@ namespace DX
         void ProcessString(_In_z_ const wchar_t* str);
         void IncrementLine();
 
-        RECT                                            m_layout;
-        DirectX::XMFLOAT4                               m_textColor;
+        RECT              m_layout;
+        DirectX::XMFLOAT4 m_textColor;
 
-        bool                                            m_debugOutput;
+        bool m_debugOutput;
 
-        unsigned int                                    m_columns;
-        unsigned int                                    m_rows;
-        unsigned int                                    m_currentColumn;
-        unsigned int                                    m_currentLine;
+        unsigned int m_columns;
+        unsigned int m_rows;
+        unsigned int m_currentColumn;
+        unsigned int m_currentLine;
 
-        std::unique_ptr<wchar_t[]>                      m_buffer;
-        std::unique_ptr<wchar_t*[]>                     m_lines;
-        std::vector<wchar_t>                            m_tempBuffer;
+        std::unique_ptr<wchar_t[]>  m_buffer;
+        std::unique_ptr<wchar_t*[]> m_lines;
+        std::vector<wchar_t>        m_tempBuffer;
 
-        std::unique_ptr<DirectX::SpriteBatch>           m_batch;
-        std::unique_ptr<DirectX::SpriteFont>            m_font;
-        Microsoft::WRL::ComPtr<ID3D11DeviceContext>     m_context;
+        std::unique_ptr<DirectX::SpriteBatch>       m_batch;
+        std::unique_ptr<DirectX::SpriteFont>        m_font;
+        Microsoft::WRL::ComPtr<ID3D11DeviceContext> m_context;
 
-        std::mutex                                      m_mutex;
+        std::mutex m_mutex;
     };
-}
+} // namespace DX

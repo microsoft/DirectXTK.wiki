@@ -23,12 +23,12 @@
 #include <memory>
 #include <new>
 
-#pragma comment(lib,"winmm.lib")
+#pragma comment(lib, "winmm.lib")
 
 #if !defined(WAVE_FORMAT_XMA2)
 #define WAVE_FORMAT_XMA2 0x166
 
-#pragma pack(push,1)
+#pragma pack(push, 1)
 typedef struct XMA2WAVEFORMATEX
 {
     WAVEFORMATEX wfx;
@@ -41,30 +41,32 @@ typedef struct XMA2WAVEFORMATEX
     //    wBitsPerSample;    // Bits per decoded mono sample; always 16 for XMA
     //    cbSize;            // Size in bytes of the rest of this structure (34)
 
-    WORD  NumStreams;        // Number of audio streams (1 or 2 channels each)
-    DWORD ChannelMask;       // Spatial positions of the channels in this file,
-                             // stored as SPEAKER_xxx values (see audiodefs.h)
-    DWORD SamplesEncoded;    // Total number of PCM samples per channel the file decodes to
-    DWORD BytesPerBlock;     // XMA block size (but the last one may be shorter)
-    DWORD PlayBegin;         // First valid sample in the decoded audio
-    DWORD PlayLength;        // Length of the valid part of the decoded audio
-    DWORD LoopBegin;         // Beginning of the loop region in decoded sample terms
-    DWORD LoopLength;        // Length of the loop region in decoded sample terms
-    BYTE  LoopCount;         // Number of loop repetitions; 255 = infinite
-    BYTE  EncoderVersion;    // Version of XMA encoder that generated the file
-    WORD  BlockCount;        // XMA blocks in file (and entries in its seek table)
+    WORD  NumStreams;     // Number of audio streams (1 or 2 channels each)
+    DWORD ChannelMask;    // Spatial positions of the channels in this file,
+                          // stored as SPEAKER_xxx values (see audiodefs.h)
+    DWORD SamplesEncoded; // Total number of PCM samples per channel the file decodes to
+    DWORD BytesPerBlock;  // XMA block size (but the last one may be shorter)
+    DWORD PlayBegin;      // First valid sample in the decoded audio
+    DWORD PlayLength;     // Length of the valid part of the decoded audio
+    DWORD LoopBegin;      // Beginning of the loop region in decoded sample terms
+    DWORD LoopLength;     // Length of the loop region in decoded sample terms
+    BYTE  LoopCount;      // Number of loop repetitions; 255 = infinite
+    BYTE  EncoderVersion; // Version of XMA encoder that generated the file
+    WORD  BlockCount;     // XMA blocks in file (and entries in its seek table)
 } XMA2WAVEFORMATEX;
 #pragma pack(pop)
 #endif
 
-static_assert(sizeof(XMA2WAVEFORMATEX) == 52, "Mismatch of XMA2 type" );
+static_assert(sizeof(XMA2WAVEFORMATEX) == 52, "Mismatch of XMA2 type");
 
 namespace
 {
     class ScopedMMHandle
     {
     public:
-        explicit ScopedMMHandle(HMMIO handle) noexcept : _handle(handle) {}
+        explicit ScopedMMHandle(HMMIO handle) noexcept
+            : _handle(handle)
+        {}
         ~ScopedMMHandle()
         {
             if (_handle != nullptr)
@@ -74,53 +76,52 @@ namespace
             }
         }
 
-        bool IsValid() const noexcept { return (_handle != nullptr); }
+        bool  IsValid() const noexcept { return (_handle != nullptr); }
         HMMIO Get() const noexcept { return _handle; }
 
     private:
         HMMIO _handle;
     };
 
-
-    const char* GetFormatTagName(WORD wFormatTag)
+    char const* GetFormatTagName(WORD wFormatTag)
     {
         switch (wFormatTag)
         {
-        case WAVE_FORMAT_PCM: return "PCM";
-        case WAVE_FORMAT_ADPCM: return "MS ADPCM";
-        case WAVE_FORMAT_EXTENSIBLE: return "EXTENSIBLE";
-        case WAVE_FORMAT_IEEE_FLOAT: return "IEEE float";
-        case WAVE_FORMAT_MPEGLAYER3: return "ISO/MPEG Layer3";
+        case WAVE_FORMAT_PCM:             return "PCM";
+        case WAVE_FORMAT_ADPCM:           return "MS ADPCM";
+        case WAVE_FORMAT_EXTENSIBLE:      return "EXTENSIBLE";
+        case WAVE_FORMAT_IEEE_FLOAT:      return "IEEE float";
+        case WAVE_FORMAT_MPEGLAYER3:      return "ISO/MPEG Layer3";
         case WAVE_FORMAT_DOLBY_AC3_SPDIF: return "Dolby Audio Codec 3 over S/PDIF";
-        case WAVE_FORMAT_WMAUDIO2: return "Windows Media Audio";
-        case WAVE_FORMAT_WMAUDIO3: return "Windows Media Audio Pro";
-        case WAVE_FORMAT_WMASPDIF: return "Windows Media Audio over S/PDIF";
-        case 0x165: /*WAVE_FORMAT_XMA*/ return "Xbox 360 XMA";
-        case WAVE_FORMAT_XMA2: return "Xbox 360/Xbox One XMA2";
-        default: return "*UNKNOWN*";
+        case WAVE_FORMAT_WMAUDIO2:        return "Windows Media Audio";
+        case WAVE_FORMAT_WMAUDIO3:        return "Windows Media Audio Pro";
+        case WAVE_FORMAT_WMASPDIF:        return "Windows Media Audio over S/PDIF";
+        case 0x165:                       /*WAVE_FORMAT_XMA*/ return "Xbox 360 XMA";
+        case WAVE_FORMAT_XMA2:            return "Xbox 360/Xbox One XMA2";
+        default:                          return "*UNKNOWN*";
         }
     }
 
-    const char* ChannelDesc(DWORD dwChannelMask)
+    char const* ChannelDesc(DWORD dwChannelMask)
     {
         switch (dwChannelMask)
         {
-        case SPEAKER_MONO: return "Mono";
-        case SPEAKER_STEREO: return "Stereo";
-        case SPEAKER_2POINT1: return "2.1";
-        case SPEAKER_SURROUND: return "Surround";
-        case SPEAKER_QUAD: return "Quad";
-        case SPEAKER_4POINT1: return "4.1";
-        case SPEAKER_5POINT1: return "5.1";
-        case SPEAKER_7POINT1: return "7.1";
+        case SPEAKER_MONO:             return "Mono";
+        case SPEAKER_STEREO:           return "Stereo";
+        case SPEAKER_2POINT1:          return "2.1";
+        case SPEAKER_SURROUND:         return "Surround";
+        case SPEAKER_QUAD:             return "Quad";
+        case SPEAKER_4POINT1:          return "4.1";
+        case SPEAKER_5POINT1:          return "5.1";
+        case SPEAKER_7POINT1:          return "7.1";
         case SPEAKER_5POINT1_SURROUND: return "Surround5.1";
         case SPEAKER_7POINT1_SURROUND: return "Surround7.1";
-        default: return "Custom";
+        default:                       return "Custom";
         }
     }
-}
+} // namespace
 
-int wmain(int argc, const wchar_t** argv)
+int wmain(int argc, wchar_t const** argv)
 {
     if (argc < 2 || argc > 2)
     {
@@ -275,14 +276,25 @@ int wmain(int argc, const wchar_t** argv)
             printf("extra bytes %u\n", ext->Format.cbSize);
             printf("valid bits-per-sample / samples per block / reserved %u\n", ext->Samples.wReserved);
             printf("channel mask %08lX (%s)\n", ext->dwChannelMask, ChannelDesc(ext->dwChannelMask));
-            printf("Subformat GUID %08lX-%04X-%04X-%02X%02X%02X%02X%02X%02X%02X%02X", ext->SubFormat.Data1, ext->SubFormat.Data2, ext->SubFormat.Data3,
-                ext->SubFormat.Data4[0], ext->SubFormat.Data4[1], ext->SubFormat.Data4[2], ext->SubFormat.Data4[3],
-                ext->SubFormat.Data4[4], ext->SubFormat.Data4[5], ext->SubFormat.Data4[6], ext->SubFormat.Data4[7]);
+            printf("Subformat GUID %08lX-%04X-%04X-%02X%02X%02X%02X%02X%02X%02X%02X",
+                ext->SubFormat.Data1,
+                ext->SubFormat.Data2,
+                ext->SubFormat.Data3,
+                ext->SubFormat.Data4[0],
+                ext->SubFormat.Data4[1],
+                ext->SubFormat.Data4[2],
+                ext->SubFormat.Data4[3],
+                ext->SubFormat.Data4[4],
+                ext->SubFormat.Data4[5],
+                ext->SubFormat.Data4[6],
+                ext->SubFormat.Data4[7]);
 
-            static const GUID s_wfexBase = { 0x00000000, 0x0000, 0x0010, { 0x80, 0x00, 0x00, 0xAA, 0x00, 0x38, 0x9B, 0x71} };
+            static const GUID s_wfexBase = { 0x00000000, 0x0000, 0x0010, { 0x80, 0x00, 0x00, 0xAA, 0x00, 0x38, 0x9B, 0x71 } };
 
             if (memcmp(reinterpret_cast<const BYTE*>(&ext->SubFormat) + sizeof(DWORD),
-                reinterpret_cast<const BYTE*>(&s_wfexBase) + sizeof(DWORD), sizeof(GUID) - sizeof(DWORD)) == 0)
+                    reinterpret_cast<const BYTE*>(&s_wfexBase) + sizeof(DWORD),
+                    sizeof(GUID) - sizeof(DWORD))
+                == 0)
             {
                 printf(" (%s)\n", GetFormatTagName(static_cast<WORD>(ext->SubFormat.Data1)));
             }
@@ -324,10 +336,10 @@ int wmain(int argc, const wchar_t** argv)
     cwsmp.ckid = mmioFOURCC('w', 's', 'm', 'p');
     if (mmioDescend(h.Get(), &cwsmp, &riff, MMIO_FINDCHUNK) == MMSYSERR_NOERROR)
     {
-        //static const uint32_t LOOP_TYPE_FORWARD = 0x00000000;
-        //static const uint32_t LOOP_TYPE_RELEASE = 0x00000001;
-        //static const uint32_t OPTIONS_NOTRUNCATION = 0x00000001;
-        //static const uint32_t OPTIONS_NOCOMPRESSION = 0x00000002;
+        // static const uint32_t LOOP_TYPE_FORWARD = 0x00000000;
+        // static const uint32_t LOOP_TYPE_RELEASE = 0x00000001;
+        // static const uint32_t OPTIONS_NOTRUNCATION = 0x00000001;
+        // static const uint32_t OPTIONS_NOCOMPRESSION = 0x00000002;
 
         struct DLSLoop
         {
@@ -340,12 +352,12 @@ int wmain(int argc, const wchar_t** argv)
 
         struct DLSSample
         {
-            uint32_t    size;
-            uint16_t    unityNote;
-            int16_t     fineTune;
-            int32_t     gain;
-            uint32_t    options;
-            uint32_t    loopCount;
+            uint32_t size;
+            uint16_t unityNote;
+            int16_t  fineTune;
+            int32_t  gain;
+            uint32_t options;
+            uint32_t loopCount;
         };
 
         if (cwsmp.cksize < sizeof(DLSSample))
@@ -367,14 +379,14 @@ int wmain(int argc, const wchar_t** argv)
             return 1;
         }
 
-        auto dlsSample = reinterpret_cast<const DLSSample*>(chunk.get());
+        auto dlsSample = reinterpret_cast<DLSSample const*>(chunk.get());
 
         if (cwsmp.cksize >= (dlsSample->size + dlsSample->loopCount * sizeof(DLSLoop)))
         {
             printf("Found DLS Sample WSMP chunk\n");
 
             printf("\tFound %u loop points\n", dlsSample->loopCount);
-            auto loops = reinterpret_cast<const DLSLoop*>(chunk.get() + dlsSample->size);
+            auto loops = reinterpret_cast<DLSLoop const*>(chunk.get() + dlsSample->size);
             for (uint32_t j = 0; j < dlsSample->loopCount; ++j)
             {
                 printf("\tType %u, start %u, length %u\n", loops[j].loopType, loops[j].loopStart, loops[j].loopLength);
@@ -404,9 +416,9 @@ int wmain(int argc, const wchar_t** argv)
     csmpl.ckid = mmioFOURCC('s', 'm', 'p', 'l');
     if (mmioDescend(h.Get(), &csmpl, &riff, MMIO_FINDCHUNK) == MMSYSERR_NOERROR)
     {
-        //static const uint32_t LOOP_TYPE_FORWARD     = 0x00000000;
-        //static const uint32_t LOOP_TYPE_ALTERNATING = 0x00000001;
-        //static const uint32_t LOOP_TYPE_BACKWARD    = 0x00000002;
+        // static const uint32_t LOOP_TYPE_FORWARD     = 0x00000000;
+        // static const uint32_t LOOP_TYPE_ALTERNATING = 0x00000001;
+        // static const uint32_t LOOP_TYPE_BACKWARD    = 0x00000002;
 
         struct MIDILoop
         {
@@ -420,15 +432,15 @@ int wmain(int argc, const wchar_t** argv)
 
         struct MIDISample
         {
-            uint32_t        manufacturerId;
-            uint32_t        productId;
-            uint32_t        samplePeriod;
-            uint32_t        unityNode;
-            uint32_t        pitchFraction;
-            uint32_t        SMPTEFormat;
-            uint32_t        SMPTEOffset;
-            uint32_t        loopCount;
-            uint32_t        samplerData;
+            uint32_t manufacturerId;
+            uint32_t productId;
+            uint32_t samplePeriod;
+            uint32_t unityNode;
+            uint32_t pitchFraction;
+            uint32_t SMPTEFormat;
+            uint32_t SMPTEOffset;
+            uint32_t loopCount;
+            uint32_t samplerData;
         };
 
         if (csmpl.cksize < sizeof(MIDISample))
@@ -450,13 +462,13 @@ int wmain(int argc, const wchar_t** argv)
             return 1;
         }
 
-        auto midiSample = reinterpret_cast<const MIDISample*>(chunk.get());
+        auto midiSample = reinterpret_cast<MIDISample const*>(chunk.get());
 
         if (csmpl.cksize >= (sizeof(MIDISample) + midiSample->loopCount * sizeof(MIDILoop)))
         {
             printf("Found MIDI Sample SMPL chunk\n");
             printf("\tFound %u loop points\n", midiSample->loopCount);
-            auto loops = reinterpret_cast<const MIDILoop*>(chunk.get() + sizeof(MIDISample));
+            auto loops = reinterpret_cast<MIDILoop const*>(chunk.get() + sizeof(MIDISample));
             for (uint32_t j = 0; j < midiSample->loopCount; ++j)
             {
                 printf("\tType %u, start %u, end %u\n", loops[j].type, loops[j].start, loops[j].end);
@@ -497,13 +509,14 @@ int wmain(int argc, const wchar_t** argv)
                 return 1;
             }
 
-            if (static_cast<DWORD>(mmioRead(h.Get(), reinterpret_cast<HPSTR>(chunk.get()), static_cast<LONG>(cdpds.cksize))) != cdpds.cksize)
+            if (static_cast<DWORD>(mmioRead(h.Get(), reinterpret_cast<HPSTR>(chunk.get()), static_cast<LONG>(cdpds.cksize)))
+                != cdpds.cksize)
             {
                 printf("\nFailed reading %lu bytes of dpds chunk from wave file %ls\n", cdpds.cksize, argv[1]);
                 return 1;
             }
 
-            auto table = reinterpret_cast<const uint32_t*>(chunk.get());
+            auto table = reinterpret_cast<uint32_t const*>(chunk.get());
             for (size_t k = 0; k < (cdpds.cksize / 4); ++k)
             {
                 if ((k % 6) == 0)
@@ -544,13 +557,14 @@ int wmain(int argc, const wchar_t** argv)
                 return 1;
             }
 
-            if (static_cast<DWORD>(mmioRead(h.Get(), reinterpret_cast<HPSTR>(chunk.get()), static_cast<LONG>(cseek.cksize))) != cseek.cksize)
+            if (static_cast<DWORD>(mmioRead(h.Get(), reinterpret_cast<HPSTR>(chunk.get()), static_cast<LONG>(cseek.cksize)))
+                != cseek.cksize)
             {
                 printf("\nFailed reading %lu bytes of seek chunk from wave file %ls\n", cseek.cksize, argv[1]);
                 return 1;
             }
 
-            auto table = reinterpret_cast<const uint32_t*>(chunk.get());
+            auto table = reinterpret_cast<uint32_t const*>(chunk.get());
             for (size_t k = 0; k < (cseek.cksize / 4); ++k)
             {
                 if ((k % 6) == 0)
@@ -570,4 +584,3 @@ int wmain(int argc, const wchar_t** argv)
 
     return 0;
 }
-
